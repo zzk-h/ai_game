@@ -1,0 +1,264 @@
+{
+  "draft": "residential-layout-v1",
+  "modified_ue": false,
+  "board": {
+    "radius": 4,
+    "cells": 61,
+    "axes": "axial q,r; north up (r decreases north)"
+  },
+  "shop": {
+    "model": "building_tavern_red",
+    "original_list_number": 2,
+    "at": [
+      0,
+      0
+    ],
+    "scale_note": "1.4-1.5x preview only"
+  },
+  "police": {
+    "key": "1,-2",
+    "model": "building_church_red",
+    "original_list_number": 3,
+    "role_options": [
+      "police",
+      "knight_order"
+    ]
+  },
+  "roads": [
+    "0,-1",
+    "1,-1",
+    "-1,0",
+    "1,0",
+    "-1,1",
+    "0,1",
+    "2,-2",
+    "2,-1",
+    "-2,2",
+    "-3,1",
+    "-3,2",
+    "2,0",
+    "0,2",
+    "0,-2",
+    "-3,0"
+  ],
+  "plaza_apron": [
+    "0,-1",
+    "1,-1",
+    "-1,0",
+    "1,0",
+    "-1,1",
+    "0,1"
+  ],
+  "homes": [
+    {
+      "id": "H01",
+      "q": 0,
+      "r": -3,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H02",
+      "q": 1,
+      "r": -3,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H03",
+      "q": 2,
+      "r": -3,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H04",
+      "q": 3,
+      "r": -3,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H05",
+      "q": -1,
+      "r": -2,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H06",
+      "q": 3,
+      "r": -2,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H07",
+      "q": -2,
+      "r": -1,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H08",
+      "q": -1,
+      "r": -1,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H09",
+      "q": 3,
+      "r": -1,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H10",
+      "q": -2,
+      "r": 0,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H11",
+      "q": 3,
+      "r": 0,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H12",
+      "q": -2,
+      "r": 1,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H13",
+      "q": 1,
+      "r": 1,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H14",
+      "q": 2,
+      "r": 1,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H15",
+      "q": -1,
+      "r": 2,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H16",
+      "q": 1,
+      "r": 2,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H17",
+      "q": -3,
+      "r": 3,
+      "kind": "A",
+      "source_model": "building_home_A_red",
+      "list_number": 5
+    },
+    {
+      "id": "H18",
+      "q": -2,
+      "r": 3,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H19",
+      "q": -1,
+      "r": 3,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    },
+    {
+      "id": "H20",
+      "q": 0,
+      "r": 3,
+      "kind": "B",
+      "source_model": "building_home_B_red",
+      "list_number": 6
+    }
+  ],
+  "water": [
+    "-4,0",
+    "-4,1",
+    "-4,2"
+  ],
+  "decorations": [
+    {
+      "key": "0,-4",
+      "list_number": 7,
+      "model_role": "风车",
+      "functional": false
+    },
+    {
+      "key": "4,-1",
+      "list_number": 4,
+      "model_role": "铁匠铺",
+      "functional": false
+    },
+    {
+      "key": "0,4",
+      "list_number": 1,
+      "model_role": "集市棚",
+      "functional": false
+    },
+    {
+      "key": "-3,4",
+      "list_number": 8,
+      "model_role": "水井",
+      "functional": false
+    }
+  ],
+  "landscape_reserve": [
+    "1,-4",
+    "2,-4",
+    "3,-4",
+    "4,-4",
+    "-1,-3",
+    "4,-3",
+    "-2,-2",
+    "4,-2",
+    "-3,-1",
+    "4,0",
+    "3,1",
+    "2,2",
+    "-4,3",
+    "1,3",
+    "-4,4",
+    "-2,4",
+    "-1,4"
+  ]
+}

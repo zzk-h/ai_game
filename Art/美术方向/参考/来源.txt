@@ -1,0 +1,48 @@
+# 风格对比参考图 · 来源与授权说明
+
+本目录图片全部是第三方作者的公开预览图或公有领域插图，只用于本项目的风格比较，**不是《AI 小镇》的实机画面，也不是可用的游戏素材文件**。图片仅做了等比缩小、JPEG 重编码，画面未改动。
+检索日期：2026-12-25（Asia/Shanghai）。
+
+## 方向 A｜Quaternius 新一代（官方页面标注 CC0 1.0）
+
+作者官网：https://quaternius.com/ 。官方页面写明个人、教育、商业项目均可免费使用。
+
+- `quaternius_village_scene.jpg`
+  Medieval Village MegaKit（2025-01）官方主预览图，展示完整版的手绘奇幻小镇。
+  页面：https://quaternius.com/packs/medievalvillagemegakit.html
+  原图：https://quaternius.com/assets/images/fullres/medievalvillagemegakit.jpg
+- `quaternius_outfits_free.jpg`
+  Modular Character Outfits – Fantasy（2025-11）官方 Standard 免费版预览图。图内注明“Ranger and Peasant models completely free”。画面中出现的其他造型属于付费版本，不代表全部免费。
+  页面：https://quaternius.com/packs/modularcharacteroutfitsfantasy.html
+  原图：https://quaternius.com/assets/images/fullres/modularcharacteroutfitsfantasy/standard.jpg
+
+## 方向 B｜KayKit（官方仓库标注 CC0 1.0）
+
+- `kaykit_adventurers.jpg`
+  KayKit Character Pack: Adventurers 官方封面图，由官方 GitHub 仓库的 icon.png 重编码。
+  仓库：https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0
+  商品页：https://kaylousberg.itch.io/kaykit-adventurers
+- `kaykit_hexagon_scene.jpg`
+  KayKit Medieval Hexagon Pack 官方宣传预览图（README 中链接的 itch 图片，经图片代理下载后重编码）。
+  仓库：https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0
+  商品页：https://kaylousberg.itch.io/kaykit-medieval-hexagon
+
+## 方向 C｜Quaternius 旧版 Medieval Village Pack（官方页面标注 CC0、免费）
+
+- `quaternius_old_village.jpg`
+  Medieval Village Pack（2020-12）官方主预览图。页面标注 44 个模型、静态、带贴图，FBX/OBJ/Blend。
+  页面：https://quaternius.com/packs/medievalvillage.html
+  原图：https://quaternius.com/assets/images/fullres/medievalvillage.jpg
+  注意：这是旧版独立素材包，与方向 A 的“MegaKit”不是同一套东西。对比板中方向 C 的角色部分拟借用方向 A 的免费角色与新动画库，属于跨代搭配设想，尚未在 UE 中实际渲染验证。
+
+## 方向 D｜公有领域文学作品插画（仅作气质参考）
+
+- `rackham_village.jpg`
+  插画：Arthur Rackham，为 Washington Irving《Rip Van Winkle》（1905 年插图本）所作插图之一，Project Gutenberg 电子书 #60976 的 `images/i027-s.jpg`。
+  来源：https://www.gutenberg.org/ebooks/60976
+  原图：https://www.gutenberg.org/cache/epub/60976/images/i027-s.jpg
+  Project Gutenberg 页面标注该书在美国属于公有领域；Rackham 于 1939 年去世。这里只作为“古典钢笔淡彩绘本”的气质参考，不是可直接放进游戏的素材，也不建议照搬某位画师的个人风格；实际 2D 画面需自己绘制或借助 AI 工具原创生成。
+
+## 未采用的图片来源（已从本目录清理）
+
+第一版未经确认的提案曾临时放入 Quaternius 的 MegaKit 零件图、道具包预览和服装全量图；这些图不对应最终对比板，已删除。其官方页面仍可在方向 A 的两个链接及 quaternius.com 首页查到。

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI 小镇 · 美术风格对照板 02｜四种气质，同一场砍价</title>
+<style>
+:root{
+  --paper:#F4F0E7; --ink:#211B17; --body:#40362E; --muted:#76695D; --line:#D9CEBD;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,calc(100% - 56px));margin:0 auto}
+h1,h2,h3,h4,p{margin-top:0}
+em{font-style:normal}
+
+/* ---------------- masthead ---------------- */
+.masthead{position:relative;overflow:hidden;background:radial-gradient(700px 360px at 9% -10%,rgba(196,123,55,.28),transparent 62%),radial-gradient(700px 380px at 96% 6%,rgba(46,138,150,.22),transparent 60%),linear-gradient(150deg,#221D19 0%,#1B1816 55%,#201B18 100%);color:#F5EFE2;padding:30px 0 68px}
+.masthead::after{content:"";position:absolute;right:-95px;top:-140px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,225,170,.12);box-shadow:0 0 0 30px rgba(255,225,170,.025),0 0 0 60px rgba(255,225,170,.018);pointer-events:none}
+.masthead .wrap{position:relative;z-index:1}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(245,235,215,.16);font-size:13px;letter-spacing:.1em;color:#CDBFA9}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#FFF4DD;font-weight:700;letter-spacing:.15em}
+.brand .stamp{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1.5px solid #E5B65F;color:#FFD680;font-size:12px;line-height:1}
+.brand i{font-style:normal;color:#E5B65F;font-weight:400}
+.edition{font-family:Georgia,serif;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end;padding-top:54px}
+.masthead .overline{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#E5B65F;font-size:13px;font-weight:700;letter-spacing:.18em}
+.masthead .overline::before{content:"";width:28px;height:1.5px;background:#E5B65F}
+.masthead h1{font-family:var(--serif);font-weight:900;font-size:clamp(48px,6.6vw,92px);line-height:1.14;letter-spacing:-.04em;margin:0;color:#FFF5E0}
+.masthead h1 em{display:inline-block;color:#FFD680;position:relative}
+.masthead h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.05em;height:.09em;background:linear-gradient(90deg,#E5B65F,transparent);border-radius:99px;opacity:.75}
+.hero-side{padding-bottom:8px}
+.hero-side p{font-size:16px;line-height:1.95;color:#D8CCB8;margin:0 0 18px}
+.hero-side p strong{color:#FFF3DA;font-weight:700}
+.reply-note{display:inline-flex;align-items:center;gap:9px;font-size:12px;color:#E9D6AC;border:1px solid rgba(229,182,95,.36);border-radius:99px;padding:4px 13px;letter-spacing:.04em;background:rgba(229,182,95,.07);margin-bottom:18px}
+.constraints{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.constraints li{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(247,236,215,.2);background:rgba(255,246,225,.06);border-radius:999px;padding:4px 13px;font-size:12.5px;line-height:1.8;color:#EEE2CC;letter-spacing:.01em}
+.constraints li b{font-weight:700;color:#FFD680;font-size:11px;letter-spacing:.05em}
+.constraints li.excluded{border-color:rgba(255,140,115,.35);background:rgba(255,120,90,.1);color:#FFD9CE;text-decoration:line-through;text-decoration-color:rgba(255,180,160,.55)}
+
+/* glance cards */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:46px}
+.glance a{display:flex;flex-direction:column;background:rgba(255,247,233,.06);border:1px solid rgba(255,240,212,.16);border-radius:18px;overflow:hidden;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.glance a:hover{transform:translateY(-4px);background:rgba(255,247,233,.1);border-color:rgba(255,225,170,.4)}
+.glance figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#111;position:relative}
+.glance img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.glance a:hover img{transform:scale(1.04)}
+.glance .g-a img{object-position:center 42%}
+.glance .g-b img{object-position:center 62%}
+.glance .g-c img{object-position:center 55%}
+.glance .g-d img{object-position:center 72%;filter:sepia(.2) saturate(.9)}
+.glance .gl-body{padding:14px 17px 16px;display:flex;gap:12px;align-items:flex-start}
+.glance .gl-letter{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-family:Georgia,serif;font-weight:700;font-size:15px;background:var(--gc);color:#1C1714;margin-top:2px}
+.glance .g-a{--gc:#F0B46F}.glance .g-b{--gc:#7AD8DE}.glance .g-c{--gc:#A9D56E}.glance .g-d{--gc:#D9BE90}
+.glance a.chosen{border-color:#FFD680;background:rgba(255,214,128,.13);box-shadow:0 0 0 1px rgba(255,214,128,.35),0 18px 30px -22px rgba(0,0,0,.7)}
+.chosen-pin{position:absolute;left:12px;top:12px;background:#FFD680;color:#2A1C0B;font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.9;padding:1px 10px;border-radius:99px;box-shadow:0 6px 12px -6px rgba(0,0,0,.4)}
+.chosen-pin::before{content:"";display:none}
+.glance h3{font-family:var(--serif);font-size:18px;line-height:1.5;margin:0 0 2px;color:#FFF2D9;letter-spacing:.01em}
+.glance p{margin:0;font-size:12px;line-height:1.7;color:#BBAA92}
+
+/* ---------------- direction sections ---------------- */
+.direction{padding:88px 0 92px;scroll-margin-top:0;position:relative;overflow:hidden}
+.direction+.direction{border-top:1px solid rgba(60,40,20,.1)}
+.direction.a{--accent:#AD5C27;--accent-deep:#7E4016;--tint:#FAF0E1;--soft:#F2DFC4;--mark:#FFE1B8}
+.direction.b{--accent:#128A98;--accent-deep:#0A6470;--tint:#EAF6F1;--soft:#CDEBE5;--mark:#B9EBEA}
+.direction.c{--accent:#56862F;--accent-deep:#3A611C;--tint:#F2F7E7;--soft:#DFEDCE;--mark:#E0F1C9}
+.direction.d{--accent:#81603E;--accent-deep:#5D4229;--tint:#F3EBDD;--soft:#E8DAC0;--mark:#F0E1C8}
+.direction.a{background:radial-gradient(900px 480px at 92% 2%,rgba(241,176,98,.22),transparent 65%),var(--tint)}
+.direction.b{background:radial-gradient(900px 480px at 6% 2%,rgba(97,205,213,.18),transparent 65%),var(--tint)}
+.direction.c{background:radial-gradient(900px 480px at 92% 2%,rgba(159,208,112,.24),transparent 65%),var(--tint)}
+.direction.d{background:radial-gradient(900px 480px at 8% 2%,rgba(192,162,110,.22),transparent 65%),var(--tint)}
+.dir-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.letter{flex:none;width:104px;height:104px;border-radius:26px;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:68px;line-height:1;color:#fff8e9;background:linear-gradient(145deg,var(--accent),var(--accent-deep));box-shadow:0 18px 28px -20px var(--accent-deep),inset 0 1px 0 rgba(255,255,255,.25);letter-spacing:-.03em}
+.dir-title .kicker{margin:0 0 3px;color:var(--accent-deep);font-weight:700;font-size:13.5px;letter-spacing:.14em}
+.dir-title h2{font-family:var(--serif);font-weight:900;font-size:clamp(36px,4.5vw,58px);line-height:1.25;letter-spacing:-.025em;margin:0 0 3px;color:#241B15}
+.dir-title .sub{font-family:var(--serif);font-size:18px;color:var(--accent-deep);letter-spacing:.02em}
+.dir-body{display:grid;grid-template-columns:1.04fr .96fr;gap:58px;align-items:start;margin-top:42px}
+.direction.reverse .visual{order:2}
+.direction.reverse .dir-copy{order:1}
+.visual{position:relative;padding-bottom:36px}
+.photo{position:relative;margin:0;background:#FFFBF2;border:1px solid rgba(70,45,20,.17);border-radius:19px;padding:9px 9px 0;box-shadow:0 30px 50px -36px rgba(55,32,14,.58);transform:rotate(-.65deg)}
+.photo>img{width:100%;height:auto;border-radius:11px}
+.photo figcaption{padding:9px 8px 10px;font-size:11.5px;line-height:1.7;color:#786555;display:flex;justify-content:space-between;gap:10px}
+.photo figcaption b{color:var(--accent-deep);font-weight:700}
+.inset{position:absolute;margin:0;background:#FFFBF2;border:1px solid rgba(70,45,20,.16);border-radius:15px;padding:7px 7px 7px;box-shadow:0 22px 34px -22px rgba(55,32,14,.62);transform:rotate(2.2deg)}
+.inset img{width:100%;height:auto;border-radius:9px}
+.inset figcaption{padding:5px 3px 3px;font-size:10.5px;line-height:1.65;color:#786555}
+.inset figcaption b{display:block;color:var(--accent-deep);font-size:11px}
+.a .inset{right:-13px;bottom:-3px;width:47%}
+.b .inset{left:-17px;bottom:-5px;width:39%;transform:rotate(-2.4deg)}
+.c .inset{right:-15px;bottom:-4px;width:43%;transform:rotate(2.4deg)}
+.visual-note{margin:10px 6px 0;font-size:11.5px;line-height:1.75;color:#786555}
+/* keep photo credits readable where an inset polaroid overlaps the caption */
+.a .photo figcaption,.c .photo figcaption{padding-right:calc(46% + 8px);flex-direction:column;gap:1px}
+.b .photo figcaption{padding-left:calc(39% + 14px);flex-direction:column;gap:1px}
+.dir-copy .lead-line{font-family:var(--serif);font-weight:700;font-size:clamp(23px,2.15vw,31px);line-height:1.55;letter-spacing:-.01em;margin:0 0 14px;color:#241B15;text-wrap:balance}
+.dir-copy .feel{font-size:15.5px;line-height:1.95;color:#493E34;margin:0 0 18px}
+.scene{margin:0 0 22px;padding:14px 19px 15px 20px;background:rgba(255,253,245,.63);border-left:3px solid var(--accent);border-radius:0 14px 14px 0}
+.scene b{display:block;font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--accent-deep);margin-bottom:3px}
+.scene p{margin:0;font-size:14.5px;line-height:1.9;color:#44372D}
+.facts{margin:0 0 20px;display:grid;gap:0;border-top:1px solid rgba(60,40,20,.17)}
+.facts>div{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid rgba(60,40,20,.14);align-items:start}
+.facts dt{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent-deep);padding-top:2px;white-space:nowrap}
+.facts dd{margin:0;font-size:13.5px;line-height:1.82;color:#4D4035}
+.facts dd b{font-weight:700;color:#2D231B}
+.facts dd .warn{background:linear-gradient(transparent 62%,var(--soft) 62%);padding:0 1px;color:#2D231B;font-weight:500}
+.facts dd code{font-family:var(--mono);font-size:.9em;background:rgba(60,40,20,.07);padding:1px 5px;border-radius:4px}
+.balance{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.balance>div{border-radius:15px;padding:13px 16px 14px;background:rgba(255,253,247,.62);border:1px solid rgba(70,45,20,.11)}
+.balance h4{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.08em;margin:0 0 5px;color:#3D5A35}
+.balance h4 i{font-style:normal;font-family:Georgia,serif;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#648F57;color:#fff;font-size:12px;line-height:1}
+.balance .minus h4{color:#95502F}
+.balance .minus h4 i{background:#B6653F}
+.balance p{margin:0;font-size:13px;line-height:1.82;color:#544639}
+.verdict{display:flex;gap:14px;align-items:baseline;margin:21px 0 0;padding-top:16px;border-top:1px solid rgba(60,40,20,.18)}
+.verdict .vlabel{flex:none;font-size:11px;font-weight:700;letter-spacing:.13em;color:#fff8e9;background:var(--accent);border-radius:99px;padding:2px 11px 2px 13px;line-height:1.9}
+.verdict p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.7;color:#2D2118;text-wrap:balance}
+
+/* D visual : book spread */
+.book-spread{display:grid;grid-template-columns:.84fr 1.16fr;gap:0;background:#F5EBD4;border:1px solid #C9B28B;border-radius:18px;overflow:hidden;box-shadow:0 30px 48px -34px rgba(65,42,20,.62);position:relative}
+.book-spread::after{content:"";position:absolute;left:calc(42% - 1px);top:0;bottom:0;width:2px;background:linear-gradient(transparent,#BFA77E 10%,#BFA77E 90%,transparent);opacity:.55}
+.book-left{padding:20px 18px 18px 20px;position:relative}
+.book-left figure{margin:0;background:#FBF4E2;padding:7px;border:1px solid #C8B28B;border-radius:4px;box-shadow:0 12px 18px -14px rgba(70,45,20,.55);transform:rotate(-1.2deg)}
+.book-left img{width:100%;height:auto;filter:sepia(.13) contrast(1.01)}
+.book-left figcaption{font-size:10px;line-height:1.7;color:#7A6148;margin-top:10px;padding:0 2px}
+.book-right{padding:28px 24px 22px 27px;display:flex;flex-direction:column;position:relative;background:radial-gradient(380px 240px at 80% 16%,#FFF9E8 0%,transparent 75%)}
+.book-right .bp-top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #CBB38B;padding-bottom:9px;font-size:10.5px;color:#8D6F4F;letter-spacing:.13em}
+.book-right .bp-top b{font-weight:700;color:#6D4D2D}
+.drop{font-family:var(--serif);font-weight:900;font-size:clamp(27px,2.65vw,38px);line-height:1.55;letter-spacing:-.015em;color:#3A281A;margin:24px 0 16px}
+.book-right .flourish{width:46px;height:1.5px;background:#9A7A51;border-radius:99px;margin-bottom:14px;position:relative}
+.book-right .flourish::after{content:"";position:absolute;left:52px;top:-2px;width:5px;height:5px;border-radius:50%;background:#9A7A51}
+.book-right .stage{font-family:var(--serif);font-size:14px;line-height:2.05;color:#5B4530;margin:0 0 auto;letter-spacing:.01em}
+.book-right .folio{align-self:flex-end;font-family:Georgia,serif;font-style:italic;font-size:12px;color:#947553;margin-top:24px}
+.book-tag{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:#7B6247}
+.book-tag b{font-weight:700;color:var(--accent-deep)}
+.d .visual{padding-bottom:0}
+.d .dir-copy code{font-family:var(--mono);font-size:.9em}
+
+/* ---------------- chooser ---------------- */
+.chooser{padding:86px 0 88px;border-top:1px solid var(--line);background:linear-gradient(180deg,#F4F0E7,#EEE8DB)}
+.ch-head{display:flex;justify-content:space-between;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:34px}
+.ch-head .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:#8A6A4D}
+.ch-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4vw,52px);line-height:1.3;letter-spacing:-.025em;margin:0}
+.ch-head p{margin:0;font-size:14px;line-height:1.85;color:var(--muted);max-width:400px}
+.choose-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.choice{background:#FFFBF2;border:1px solid var(--line);border-radius:17px;padding:21px 20px 20px;border-top:3px solid var(--cc)}
+.choice.a{--cc:#AD5C27}.choice.b{--cc:#128A98}.choice.c{--cc:#56862F}.choice.d{--cc:#81603E}
+.choice .if{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--cc);margin-bottom:7px}
+.choice h3{font-family:var(--serif);font-size:20px;line-height:1.55;margin:0 0 8px;letter-spacing:-.005em;text-wrap:balance}
+.choice p{margin:0;font-size:13.5px;line-height:1.88;color:#5B4B3D}
+.choice p b{color:#2D231B}
+.lean{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:19px;align-items:center;padding:22px 26px;background:linear-gradient(135deg,#201C19,#2B241E);color:#EADFCB;border-radius:19px;box-shadow:0 24px 40px -30px rgba(30,20,10,.7)}
+.lean .stamp{width:62px;height:62px;border-radius:50%;border:1.5px dashed #E5B65F;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-weight:700;font-size:13px;line-height:1.35;color:#FFD680;transform:rotate(-6deg);flex:none}
+.lean p{margin:0;font-size:14.5px;line-height:1.9}
+.lean p b{color:#FFD680;font-weight:700}
+.lean p .muted{color:#BFAF97}
+.ask{margin-top:22px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;font-size:14px;line-height:1.9;color:#5D4C3D}
+.ask strong{font-family:var(--serif);color:#241B15;font-size:17px}
+.ask .arrow{color:#AD5C27;font-size:18px;line-height:1.7}
+
+/* ---------------- footer ---------------- */
+footer{background:#1B1816;color:#BDAE9B;padding:38px 0 44px;font-size:12px;line-height:1.9}
+footer a{color:#E8D5AE;text-decoration:underline;text-decoration-color:rgba(232,213,174,.35);text-underline-offset:3px}
+footer a:hover{color:#FFD680}
+.foot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px}
+footer h5{margin:0 0 8px;color:#F2E5CF;font-size:12.5px;letter-spacing:.1em;font-weight:700}
+footer p{margin:0 0 7px}
+footer .fine{color:#8E8070;border-top:1px dashed rgba(230,210,175,.2);margin-top:16px;padding-top:13px}
+
+/* ---------------- responsive ---------------- */
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:28px;align-items:start}
+  .glance{grid-template-columns:repeat(2,1fr)}
+  .dir-body{grid-template-columns:1fr;gap:42px}
+  .direction.reverse .visual,.direction.reverse .dir-copy{order:initial}
+  .visual{max-width:720px}
+  .dir-copy{max-width:760px}
+  .choose-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:720px){
+  .wrap{width:min(100% - 34px,1220px)}
+  .masthead{padding:22px 0 46px}
+  .masthead h1{font-size:clamp(42px,12vw,62px)}
+  .hero-grid{padding-top:36px}
+  .glance{grid-template-columns:1fr;gap:11px}
+  .glance a{flex-direction:row;align-items:stretch}
+  .glance figure{width:40%;flex:none;aspect-ratio:auto;min-height:118px}
+  .glance .gl-body{padding:13px 14px}
+  .glance .gl-letter{width:26px;height:26px;font-size:13px}
+  .glance h3{font-size:17px}
+  .direction{padding:60px 0 66px}
+  .letter{width:72px;height:72px;font-size:48px;border-radius:19px}
+  .dir-head{gap:16px}
+  .dir-body{margin-top:31px;gap:32px}
+  .inset{position:static;width:auto!important;max-width:330px;margin:-8px auto 0;transform:rotate(-1.2deg)!important}
+  .visual{padding-bottom:0}
+  .visual .photo{padding:7px 7px 0}
+  .a .photo figcaption,.b .photo figcaption,.c .photo figcaption{padding:9px 8px 10px;flex-direction:column;gap:1px}
+  .balance{grid-template-columns:1fr}
+  .book-spread{grid-template-columns:1fr}
+  .book-spread::after{display:none}
+  .book-left{max-width:390px;margin:0 auto;padding-bottom:0}
+  .book-right{padding-top:24px}
+  .book-right .stage{margin-bottom:0}
+  .choose-grid{grid-template-columns:1fr}
+  .lean{grid-template-columns:1fr;gap:12px;padding:21px 21px}
+  .lean .stamp{width:52px;height:52px;font-size:12px}
+  .facts>div{grid-template-columns:74px 1fr;gap:10px}
+  .verdict{flex-direction:column;gap:8px;align-items:flex-start}
+  .verdict p{font-size:17px}
+  .chooser{padding:62px 0 64px}
+}
+@media print{
+  .masthead,.direction,.chooser,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .direction{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= MASTHEAD ================= -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand"><span class="stamp">✦</span> AI 小镇 <i>/</i> 美术方向</div>
+      <div class="edition">Style Comparison 02 · 2026.12.25</div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="overline">按你的回答重做的视觉对照</p>
+        <h1>四种气质，<br><em>同一场砍价。</em></h1>
+      </div>
+      <div class="hero-side">
+        <div class="reply-note">已选定　B · 玩具手办小镇　/　2026-12-25</div>
+        <p>你排除了<strong>体素／方块本身</strong>，在四个方向中选了 <strong>B「玩具手办小镇」</strong>：软萌黏土、圆润 Q 版角色、六边形桌游式场景。本页保留为选型记录；<strong>接下来按 B 落地，不再混入其他画风。</strong></p>
+        <ul class="constraints" aria-label="你告诉我的需求与约束">
+          <li class="excluded"><b>排除</b>体素 / 方块</li>
+          <li><b>预算</b>尽量免费 / 只用 CC0</li>
+          <li><b>引擎</b>Unreal Engine（目标 5.9）</li>
+          <li><b>产能</b>不建模不绘画 · 能改材质灯光</li>
+          <li><b>动画</b>要现成带骨骼的角色</li>
+          <li><b>规模</b>一个人 · 时间有限</li>
+          <li><b>辅助</b>愿意自绘或借助 AI 出图</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="glance" aria-label="四种方向速览">
+      <a class="g-a" href="#dir-a">
+        <figure><img src="参考/quaternius_village_scene.jpg" width="1600" height="900" alt="方向A缩略图：暖光手绘奇幻小镇"></figure>
+        <div class="gl-body"><span class="gl-letter">A</span><div><h3>暖光手绘奇幻</h3><p>手绘轻写实 · 成人比例</p></div></div>
+      </a>
+      <a class="g-b chosen" href="#dir-b" aria-current="true">
+        <figure><img src="参考/kaykit_hexagon_scene.jpg" width="1500" height="844" alt="方向B缩略图：软萌黏土感的六边形玩具小镇"><span class="chosen-pin">✓ 已选定</span></figure>
+        <div class="gl-body"><span class="gl-letter">B</span><div><h3>玩具手办小镇</h3><p>软萌黏土 · 桌游感</p></div></div>
+      </a>
+      <a class="g-c" href="#dir-c">
+        <figure><img src="参考/quaternius_old_village.jpg" width="1500" height="844" alt="方向C缩略图：清亮明快的低多边形中世纪村落"></figure>
+        <div class="gl-body"><span class="gl-letter">C</span><div><h3>明快模型镇</h3><p>清亮低多边形 · 现成村落</p></div></div>
+      </a>
+      <a class="g-d" href="#dir-d">
+        <figure><img src="参考/rackham_village.jpg" width="500" height="706" alt="方向D缩略图：古典钢笔淡彩绘本风格的村道插图"></figure>
+        <div class="gl-body"><span class="gl-letter">D</span><div><h3>古典绘本舞台</h3><p>原创手绘 2D · AI / 自绘</p></div></div>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= A ================= -->
+<section class="direction a" id="dir-a">
+  <div class="wrap">
+    <div class="dir-head">
+      <div class="letter">A</div>
+      <div class="dir-title">
+        <p class="kicker">手绘轻写实 · 成人比例 · 浪漫但不甜腻</p>
+        <h2>暖光手绘奇幻</h2>
+        <div class="sub">故事书里走出来的成年人。</div>
+      </div>
+    </div>
+    <div class="dir-body">
+      <div class="visual">
+        <figure class="photo">
+          <img src="参考/quaternius_village_scene.jpg" width="1600" height="900" alt="Quaternius Medieval Village MegaKit 官方完整版预览：暖金斜阳、陶瓦木屋、石塔、藤蔓、石板路与远山">
+          <figcaption><span><b>气质参考｜</b>手绘材质、蜜色斜阳、蓝绿冷影</span><span>官方完整版预览图 · 非实机</span></figcaption>
+        </figure>
+        <figure class="inset">
+          <img src="参考/quaternius_outfits_free.jpg" width="1600" height="900" alt="Quaternius 角色服装包官方免费版预览：有多套成人比例、有五官的奇幻角色，图内注明 Peasant 与 Ranger 完全免费">
+          <figcaption><b>角色参考 · Standard 免费版</b>官方注明 Peasant 与 Ranger 完全免费；其余为付费版造型。</figcaption>
+        </figure>
+      </div>
+      <div class="dir-copy">
+        <p class="lead-line">吉卜力式的手绘笔触、陶瓦木屋、金色斜阳，配上一群有五官、接近正常头身比的人。</p>
+        <p class="feel">它最像一款“认真讲故事”的独立游戏：有温度、有人情味，又不必写实到阴冷。放到 B 站，第一眼就有完成度。</p>
+        <blockquote class="scene"><b>它拍出来会是——</b><p>斜阳里，两个有皱纹、有表情的成年人站在摊前，为两枚金币较劲。观众会先把他们当人，而不是棋子。</p></blockquote>
+        <dl class="facts">
+          <div><dt>素材 / 授权</dt><dd><b>Quaternius 新一代</b>：Medieval Village MegaKit（2025）＋ Modular Character Outfits – Fantasy（2025）＋ Universal Animation Library 1/2。官方页面均标注 <b>CC0</b>。<span class="warn">Standard 免费版只含一部分</span>。</dd></div>
+          <div><dt>UE 怎么用</dt><dd>环境与角色是 <code>FBX / glTF</code>；角色是 Humanoid 骨架，官方称可重定向、兼容动画库。Source 的 MegaKit 自带 UE 示例但按 <b>UE 4.27.2</b> 编写；<b>UE 5.9 尚未实测</b>。</dd></div>
+          <div><dt>动画 / 费用</dt><dd>有现成身体动画（120+ 段那类），但免费版只含部分；<b>脸有没有表情绑定、口型官方未承诺</b>。完整环境 304 件模块、全部 12 套服装、完整动画库都要付费。</dd></div>
+          <div><dt>要花的时间</dt><dd><b>中等偏高。</b>新环境是模块化零件，一间木屋要自己拼；还要在 UE 里试免费素材够不够撑起首个镜头。</dd></div>
+        </dl>
+        <div class="balance">
+          <div class="plus"><h4><i>＋</i>对你有利</h4><p>气质和“有温度的严肃取舍”最契合；现成成人角色＋身体动画；CC0 可商用；你能靠灯光和材质把它调成自己的味道。</p></div>
+          <div class="minus"><h4><i>－</i>要接受的代价</h4><p>“纯免费”可能只够试片、不够一座镇；拼模块耗时；通用奇幻 RPG 味要靠策展和配色去洗掉。</p></div>
+        </div>
+        <div class="verdict"><span class="vlabel">一句话</span><p>质感上限最高，但先只下免费版试，别直接买。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="direction b reverse" id="dir-b">
+  <div class="wrap">
+    <div class="dir-head">
+      <div class="letter">B</div>
+      <div class="dir-title">
+        <p class="kicker">软萌黏土 · 桌游手办 · 第一眼就讨喜</p>
+        <h2>玩具手办小镇</h2>
+        <div class="sub">可爱到让观众想伸手捏一下。</div>
+      </div>
+    </div>
+    <div class="dir-body">
+      <div class="visual">
+        <figure class="photo">
+          <img src="参考/kaykit_hexagon_scene.jpg" width="1500" height="844" alt="KayKit Medieval Hexagon Pack 官方预览：绿色六边形草地、鲜艳蓝顶小房子、风车和玩具感城堡组成的手办式小镇">
+          <figcaption><span><b>环境参考｜</b>KayKit Medieval Hexagon Pack</span><span>官方宣传预览 · 非实机</span></figcaption>
+        </figure>
+        <figure class="inset">
+          <img src="参考/kaykit_adventurers.jpg" width="900" height="900" alt="KayKit Adventurers 官方封面：几个圆滚滚的大头Q版黏土风冒险者角色">
+          <figcaption><b>角色参考 · Adventurers</b>软萌圆润的黏土手办感。</figcaption>
+        </figure>
+      </div>
+      <div class="dir-copy">
+        <p class="lead-line">圆滚滚的大头小人、马卡龙色、像软陶手办站在六边形桌游棋盘上。</p>
+        <p class="feel">第一眼轻松、讨喜、有亲和力，是四种里最容易让人“哇好可爱”的方向；也最适合把 AI 小镇包装成轻松的桌游／经营喜剧。</p>
+        <blockquote class="scene"><b>它拍出来会是——</b><p>圆脸农民和圆脸商人像两个桌游棋子，站在玩具风车和六边形草地上；讨价还价看起来像一场可爱的过家家。</p></blockquote>
+        <dl class="facts">
+          <div><dt>素材 / 授权</dt><dd><b>KayKit Adventurers</b> 角色包 + <b>Medieval Hexagon Pack</b> 经典场景包。官方仓库与页面标明 <b>CC0</b>，免费可商用，不需要署名。</dd></div>
+          <div><dt>UE 怎么用</dt><dd>两者都提供 <code>FBX / glTF</code>；角色<b>自带骨架和动画</b>，导入可直接播，不用重定向。贴图是单张渐变图集，风格天然统一。</dd></div>
+          <div><dt>动画 / 费用</dt><dd><b>零成本。</b>免费 Adventurers 核心含 4 个角色（另 2 个在付费扩展）、<b>75 段动画</b>、25+ 配件；Hex 免费版有 200+ 地块与建筑模型（风车、市集、水井、房屋等），<span class="warn">角色单位在付费扩展</span>，正好用 Adventurers 扮演。</dd></div>
+          <div><dt>要花的时间</dt><dd><b>低。</b>Hex 像摆桌游拼地块，角色开箱即用，是“一个人、时间有限”时最快出画面的路线。</dd></div>
+        </dl>
+        <div class="balance">
+          <div class="plus"><h4><i>＋</i>对你有利</h4><p>完全免费、现成骨骼动画最齐全、无需建模、贴图和谐；可爱本身就是 B 站传播力。</p></div>
+          <div class="minus"><h4><i>－</i>要接受的代价</h4><p>免费角色是<b>骑士、蛮族、游荡者、法师等冒险者职业</b>，没有农民／商人专用模型；圆脸 Q 版容易把“吃不起午饭”变成可爱喜剧，和稀缺的严肃感相冲。</p></div>
+        </div>
+        <div class="verdict"><span class="vlabel">一句话</span><p>最省事最稳的保底；但你得真心接受可爱路线。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="direction c" id="dir-c">
+  <div class="wrap">
+    <div class="dir-head">
+      <div class="letter">C</div>
+      <div class="dir-title">
+        <p class="kicker">清亮低多边形 · 完整建筑 · 零成本务实派</p>
+        <h2>明快模型镇</h2>
+        <div class="sub">先把小镇完整摆起来，再谈镜头。</div>
+      </div>
+    </div>
+    <div class="dir-body">
+      <div class="visual">
+        <figure class="photo">
+          <img src="参考/quaternius_old_village.jpg" width="1500" height="844" alt="Quaternius 旧版 Medieval Village Pack 官方预览：绿地上的整排红蓝屋顶木屋、石塔、风车、市集摊位、水井和树木，画面明亮，低多边形风格">
+          <figcaption><span><b>环境参考｜</b>Quaternius 旧版 Medieval Village Pack（2020）</span><span>官方预览 · 非实机</span></figcaption>
+        </figure>
+        <figure class="inset">
+          <img src="参考/quaternius_outfits_free.jpg" width="1600" height="900" alt="拟借用的新版免费成人比例角色预览：Peasant 与 Ranger 等造型">
+          <figcaption><b>角色拟借用 · 不是同一套官方预览</b>新版免费 Peasant / Ranger + 新版动画库；与旧场景搭配效果尚未实测。</figcaption>
+        </figure>
+      </div>
+      <div class="dir-copy">
+        <p class="lead-line">低多边形、干净色面、明快的草绿与红蓝屋顶，像经营策略游戏的 3D 版。</p>
+        <p class="feel">它不如 A 梦幻，也不如 B 软萌，但有一个硬优势：<b>现成的完整小村落，几乎零成本。形象清亮、干净，已经离开体素世界。</b></p>
+        <blockquote class="scene"><b>它拍出来会是——</b><p>木屋、风车、市集摊、水井和石板路已经整整齐齐摆好，你把新版成人比例的免费农民和商人放进去。像一款好玩的模拟游戏——清楚、顺眼，但未必惊艳。</p></blockquote>
+        <dl class="facts">
+          <div><dt>素材 / 授权</dt><dd><b>环境：Quaternius 旧版 Medieval Village Pack</b>（2020-12，44 个静态模型），官方页面 <b>CC0、免费</b>。它和 A 的 MegaKit 不是同一套。<br><b>角色：拟借 A 线的新版免费 Peasant / Ranger</b>＋新版免费动画。</dd></div>
+          <div><dt>UE 怎么用</dt><dd>旧村落是 <code>FBX / OBJ / Blend</code>，静态摆放即可，不用拼装。新角色 <code>FBX / glTF</code> ＋ Humanoid 骨骼。新角色配旧场景是跨代搭配，需要你用材质、灯光统一，<b>我没法保证它看起来协调</b>。</dd></div>
+          <div><dt>动画 / 费用</dt><dd><b>全免费路线。</b>环境静态无动画；角色带骨骼和现成动画（免费版部分动作），对白戏主要靠 Idle、走动、简单手势已够开场。</dd></div>
+          <div><dt>要花的时间</dt><dd><b>低到中。</b>建筑完整即放即用；主要时间花在把新旧两代质感调到一起、以及至少拍一组同机位样张。</dd></div>
+        </dl>
+        <div class="balance">
+          <div class="plus"><h4><i>＋</i>对你有利</h4><p>零成本、现成完整小镇、成人比例角色有骨骼动画、不建模；四条 3D 路线里最快能拍到“屋前站着农民”。</p></div>
+          <div class="minus"><h4><i>－</i>要接受的代价</h4><p>旧素材更“手游经营感”，精致度和表现力低于 A；新旧混搭可能显得像两个游戏；辨识度、作者性最弱，不保证解决你“不够满意”的核心。</p></div>
+        </div>
+        <div class="verdict"><span class="vlabel">一句话</span><p>预算和时间最紧时的保底，不一定是让你心动的那一个。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= D ================= -->
+<section class="direction d reverse" id="dir-d">
+  <div class="wrap">
+    <div class="dir-head">
+      <div class="letter">D</div>
+      <div class="dir-title">
+        <p class="kicker">原创手绘 2D · AI / 自绘辅助 · 作者性最高</p>
+        <h2>古典绘本舞台</h2>
+        <div class="sub">把每一句台词，画成一页书。</div>
+      </div>
+    </div>
+    <div class="dir-body">
+      <div class="visual">
+        <div class="book-spread">
+          <div class="book-left">
+            <figure>
+              <img src="参考/rackham_village.jpg" width="500" height="706" alt="Arthur Rackham 为 Rip Van Winkle 所作钢笔淡彩插画：乡间木屋、村道、树与行走的村民，偏棕灰色调">
+              <figcaption>公有领域插画 · Arthur Rackham，Rip Van Winkle（1905）<br>只作“古典钢笔淡彩绘本”气质参考，非本作画面／素材。</figcaption>
+            </figure>
+          </div>
+          <div class="book-right" aria-label="绘本舞台风格的概念排版示意">
+            <div class="bp-top"><span>第一页 · 午饭前</span><span>01 / 05</span></div>
+            <p class="drop">“两枚，<br>不能再多了。”</p>
+            <div class="flourish"></div>
+            <p class="stage">商人把两枚铜币按在柜台上。<br>农民没有伸手，只把麦袋往怀里拢了拢。</p>
+            <span class="folio">— 12 —</span>
+          </div>
+        </div>
+        <p class="book-tag"><b>左侧是真实艺术史参考；右侧是我用排版做的气质示意，不是成品画面。</b></p>
+      </div>
+      <div class="dir-copy">
+        <p class="lead-line">钢笔线、淡水彩、旧羊皮纸色。<br>不是买一套素材，而是长相由你决定。</p>
+        <p class="feel">把每句关键台词画成一页绘本：一个表情、一只按住铜钱的手、一袋麦。它沉静、有文学气，和市面上任何 3D 素材演示都不一样——前提是你愿意承担创作量。</p>
+        <blockquote class="scene"><b>它拍出来会是——</b><p>像翻开一本会动的旧童话：农民站在手绘村道上，商人和金币在下一页；说到“两枚”时切一张手绘表情小像。风格独一无二，但每一个画面都要自己产。</p></blockquote>
+        <dl class="facts">
+          <div><dt>素材 / 授权</dt><dd>需要<b>自产</b>：AI 生成概念与素材＋自己筛选／重绘，或手绘；没有现成匹配这套气质的骨骼角色包。上图是公有领域插画，只借气质，<b>不照搬某位画师的个人风格</b>。</dd></div>
+          <div><dt>UE 怎么用</dt><dd>2D 贴图／序列帧可走 <code>UMG</code>（界面层）或 <code>Paper2D</code>；表情特写容易做。若坚持 3D 骨骼动画则不适用。</dd></div>
+          <div><dt>动画 / 费用</dt><dd><b>没有现成的。</b>要么逐帧／关键帧序列（工作量大），要么接受以立绘表情切换、呼吸、平移等简化动态为主；AI 工具可能有订阅费用，商用前要核对工具条款。</dd></div>
+          <div><dt>要花的时间</dt><dd><b>高。</b>每张图都要自产，最耗的是角色前后一致、同一场景不同角度、以及动作连续性。个人首作背这条线风险最大。</dd></div>
+        </dl>
+        <div class="balance">
+          <div class="plus"><h4><i>＋</i>对你有利</h4><p>辨识度和作者性最高；不依赖 3D 素材包；表情、配色、气质完全可控；你的 AI／自绘意愿正好派上用场。</p></div>
+          <div class="minus"><h4><i>－</i>要接受的代价</h4><p>不满足你“需要现成带骨骼动画角色”的条件；制作量最大；AI 风格一致性和可商用授权要花精力把关；口播视频里做“实际运行游戏画面”难。</p></div>
+        </div>
+        <div class="verdict"><span class="vlabel">一句话</span><p>不适合独挑整条主线；很适合作为 A／C 的对话立绘增强层，或等你愿意接受 2D 动态时再转。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHOOSER ================= -->
+<section class="chooser" id="choose">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <p class="eyebrow">看完图，再回到你的条件</p>
+        <h2>如果只按你的约束来选</h2>
+      </div>
+      <p>没有唯一正确答案。先凭第一眼选出“想多看两眼”的，再用下面的条件筛。</p>
+    </div>
+    <div class="choose-grid">
+      <article class="choice a">
+        <span class="if">如果你想要的是</span>
+        <h3>“像一款认真讲故事的游戏”</h3>
+        <p>先试 <b>A 的免费版</b>：只下官方 Standard CC0 内容，用 Peasant / Ranger 摆一个木屋前的镜头。免费层够拍小样再考虑后续；如果不够、又不愿付费，转 C 或 B。</p>
+      </article>
+      <article class="choice b">
+        <span class="if">如果最急的是</span>
+        <h3>“一个人尽快出画面”</h3>
+        <p><b>B 最稳</b>：全免费，角色骨骼动画开箱即用，但接受 Q 版冒险者。或者用 <b>C 的环境＋新版免费成人角色</b>试一组样张；C 更贴近你的题材，但要先看混搭顺不顺眼。</p>
+      </article>
+      <article class="choice c">
+        <span class="if">如果你其实希望</span>
+        <h3>“可爱、轻松、观众看着开心”</h3>
+        <p><b>B 直接可行。</b>把 AI 小镇做成桌游手办风，用一种不自讨苦吃的轻松语气讲交易与博弈；“午饭钱”可以变成赌约、挑战或经营目标。</p>
+      </article>
+      <article class="choice d">
+        <span class="if">如果你的底线是</span>
+        <h3>“不能像任何素材包，要有作者味”</h3>
+        <p>选 <b>D</b>，但要接受放弃现成动画、花大量时间产图；更稳的是 <b>A 或 C 的 3D 小镇＋D 式手绘表情立绘</b>，只把 2D 当增强层，不背整套美术债。</p>
+      </article>
+    </div>
+    <div class="lean">
+      <div class="stamp">我的<br>倾向</div>
+      <p><b>如果这张问卷让我替你先排一个试片顺序：A → C → B。</b> 因为 A 最接近你“想升级气质又不想要体素”的动机，而且能先用 CC0 免费版验证；但它有“免费额度不够、模块耗工”的风险，所以不把话说死。<span class="muted">D 不列入首轮 3D 试片——除非你明确愿意放弃现成骨骼动画，或只把它当作立绘／UI 增强。</span> 这是我根据你的回答先给的判断，不是拍板。你看完图更想靠近哪一边，我们就往哪边深挖。</p>
+    </div>
+    <div class="ask">
+      <span class="arrow">→</span>
+      <div><strong>你可以这样回我：</strong>① 哪几张图让你想“再多看点”或“明确不要”？② 最打动你的是画面里的什么——质感、颜色、人物，还是气质？③ 如果只能先试一个，选 A / B / C / D？</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h5>参考图来源（检索于 2026-12-25）</h5>
+      <p>方向 A：Quaternius 官方 <a href="https://quaternius.com/packs/medievalvillagemegakit.html" target="_blank" rel="noopener">Medieval Village MegaKit</a>（完整版预览）与 <a href="https://quaternius.com/packs/modularcharacteroutfitsfantasy.html" target="_blank" rel="noopener">Modular Character Outfits – Fantasy</a>（Standard 免费版预览）；动画库：<a href="https://quaternius.com/packs/universalanimationlibrary.html" target="_blank" rel="noopener">Universal Animation Library</a>（2025-03，120+ 段）。</p>
+      <p>方向 B：KayKit 官方仓库 <a href="https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0" target="_blank" rel="noopener">Character Pack: Adventurers</a> 与 <a href="https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0" target="_blank" rel="noopener">Medieval Hexagon Pack</a>。免费版角色 4 个＋75 段动画、25+ 配件；Hex 包 200+ 模型、免费版不含单位（付费扩展才有）。</p>
+      <p>方向 C：Quaternius 旧版 <a href="https://quaternius.com/packs/medievalvillage.html" target="_blank" rel="noopener">Medieval Village Pack</a>（2020-12，44 个静态模型，CC0）；角色拟借方向 A 的免费内容，非官方组合。</p>
+      <p>方向 D：Arthur Rackham 为《Rip Van Winkle》所作插图，<a href="https://www.gutenberg.org/ebooks/60976" target="_blank" rel="noopener">Project Gutenberg 电子书 #60976</a>，美国公有领域；仅作气质参考。图中“第一页”文字为本页原创示意，不是游戏脚本定稿。</p>
+    </div>
+    <div>
+      <h5>请这样理解这四张图</h5>
+      <p>全部是第三方官方预览或公有领域插画，<b style="color:#F2E5CF">不是《AI 小镇》的实机画面，也没有任何一个素材文件被导入本项目</b>。各包免费版只含完整套件的一部分；付费版的内容展示在图中仅用于说明该路线的气质上限。</p>
+      <p class="fine">本页未购买或实测任何素材；UE 兼容性、免费版文件清单、角色面部表情能力与实际搭建工时，都以你在 UE 5.9 中的免费版试片为准。图片与原始链接清单见 <a href="参考/来源.txt">参考/来源.txt</a>。主理人已于 2026-12-25 选定方向 B「玩具手办小镇」；本页保留为选型记录，后续落地见 <a href="方向B-玩具手办小镇.md">方向 B 美术定案</a>。</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

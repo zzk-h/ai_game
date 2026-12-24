@@ -1,0 +1,97 @@
+{
+  "format": "dsh-drawai",
+  "schemaVersion": 1,
+  "id": "878a523a-40fb-400e-825f-359091d60150",
+  "pages": [
+    {
+      "id": "90d9b044-595a-4044-93e1-d2fb4517db7b",
+      "name": "第 1 页",
+      "doc": {
+        "version": 2,
+        "meta": {
+          "layout": "none",
+          "pageIndex": 0,
+          "pageCount": 1,
+          "pageNames": [
+            "第 1 页"
+          ]
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI 小镇 · 第 00 期｜验收稿 v1.0（待主理人验收）\n手办片场 · 暖光轻叙事\n\n规格：1920×1080 · 30fps · 02:00.0（120s / 3600 帧）\n声音：克制的男声旁白 + 烧录中文字幕 + 原创轻量 BGM\n口径：玩法设想／当前进度 · 美术素材演绎（非实机）\n素材：KayKit Adventurers + Medieval Hexagon（CC0）\n\n本轮仅交付：定稿分镜（18 镜）· 旁白稿 · 字幕文本（33 条 / SRT）\n状态：未生成配音、图片、BGM 或成片。验收通过前不进入制作。\n评审文档：验收-01-定稿分镜-旁白-字幕.md",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;text=1;align=center;verticalAlign=middle;",
+            "w": 760,
+            "h": 330,
+            "x": 80,
+            "y": 80
+          },
+          {
+            "id": "n2",
+            "label": "01 钩子｜午饭前\n00:00.0–00:22.8\n\nS01 小镇定场\nS02 农民：3 枚 vs 午饭 5 枚\nS03 最后一袋麦 vs 商人出价 2 枚\nS04 大字：换你，卖吗？\n\n口径：玩法设想 · 美术素材演绎（非实机）",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;text=1;align=center;verticalAlign=middle;",
+            "w": 440,
+            "h": 280,
+            "x": 80,
+            "y": 460
+          },
+          {
+            "id": "n3",
+            "label": "02 为什么做\n00:22.8–00:42.9\n\nS05 五年 MMO：写活动 → 奖励 → 积分 → 规则明确\nS06 把买家和卖家都交给 AI，能不能自己谈成一笔生意？\n\n关键词：从确定规则，到自主谈判",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;text=1;align=center;verticalAlign=middle;",
+            "w": 440,
+            "h": 280,
+            "x": 560,
+            "y": 460
+          },
+          {
+            "id": "n4",
+            "label": "03 玩家的一句话\n00:42.9–01:07.1\n\nS07 谈判是活的：可还价、走开、接受、拒绝\nS08 你路过：街另一头有人出四枚\nS09 可能真、可能想支开；他接眼前两枚吗？\n\n关键词：信任与算计",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;text=1;align=center;verticalAlign=middle;",
+            "w": 440,
+            "h": 280,
+            "x": 1040,
+            "y": 460
+          },
+          {
+            "id": "n5",
+            "label": "04 现在到哪一步\n01:07.1–01:36.5\n\nS10 刚才是想做的玩法\nS11 已选定的 B 手办小镇；新居民还没搬进 UE\nS12 本机 C++ 编译已跑通；两套免费素材包已下载校验\nS13–S14 下一步进 UE5：木屋 + 农民 + 商人同框；验证比例、贴图、脚底落地\n\n口径：当前进度 · 美术素材演绎（非实机）",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;text=1;align=center;verticalAlign=middle;",
+            "w": 620,
+            "h": 300,
+            "x": 80,
+            "y": 800
+          },
+          {
+            "id": "n6",
+            "label": "05 留给观众\n01:36.5–02:00.0\n\nS15 眼前两枚的安稳 vs 街那头四枚的赌注\nS16 什么证据，才肯相信陌生人？\nS17 下期：先把这个农民，放进小镇\nS18 片尾落款：换你，卖吗？＋非实机声明\n\n无旁白片尾 3 秒，BGM 收束",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;text=1;align=center;verticalAlign=middle;",
+            "w": 520,
+            "h": 300,
+            "x": 760,
+            "y": 800
+          },
+          {
+            "id": "n7",
+            "label": "待你验收 5 件事\n\n□ 时长 02:00.0 是否合适\n□ 旁白文本（尤其第 04 段进度更新）\n□ 33 条字幕的断句与用词\n□ 18 镜画面安排与“非实机”口径\n□ 暖光轻叙事包装与原创轻 BGM 设定\n\n文件：验收-01-定稿分镜-旁白-字幕.md\n字幕：验收-旁白字幕.srt",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;text=1;align=center;verticalAlign=middle;",
+            "w": 440,
+            "h": 300,
+            "x": 1340,
+            "y": 800
+          }
+        ],
+        "edges": [],
+        "layers": [
+          {
+            "id": "1",
+            "name": "",
+            "visible": true,
+            "locked": false
+          }
+        ],
+        "labels": []
+      }
+    }
+  ]
+}

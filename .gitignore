@@ -53,3 +53,11 @@ Builds/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local copies of large third-party source packs (download/checksums are documented in Art/KayKit/README.md)
+/Art/KayKit/Adventurers/
+/Art/KayKit/MedievalHexagon/
+
+# DrawAI generated working/cache directories (final delivery notes/small artifacts live in docs/)
+/.drawai-motion/
+/.drawai-cache/

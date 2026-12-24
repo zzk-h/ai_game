@@ -1,0 +1,1538 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalSeconds": 222.0,
+ "totalFrames": 6660,
+ "voice": "zh-CN-YunxiNeural",
+ "voiceRate": "+2%",
+ "voicePitch": "-2Hz",
+ "segments": {
+  "i01": {
+   "id": "i01",
+   "start": 0.8,
+   "end": 6.475,
+   "clip_lead": 0.099,
+   "text": "几天前，我问了 DeepSeek 一个有点奇怪的问题：你眼中的世界，是什么样的？",
+   "duration": 5.675,
+   "act": "intro"
+  },
+  "i02": {
+   "id": "i02",
+   "start": 7.225,
+   "end": 18.316,
+   "clip_lead": 0.099,
+   "text": "它说，它没有视网膜，没有窗外，也没有正落在键盘上的光。它的世界由符号构成，是被语言照亮的；靠每一次提问，才睁开一次眼。",
+   "duration": 11.091,
+   "act": "intro"
+  },
+  "i03": {
+   "id": "i03",
+   "start": 19.016,
+   "end": 24.507,
+   "clip_lead": 0.099,
+   "text": "我又问：你读过那么多人类留下的文字，对我们这个世界，有什么感觉？",
+   "duration": 5.491,
+   "act": "intro"
+  },
+  "i04": {
+   "id": "i04",
+   "start": 25.157,
+   "end": 34.826,
+   "clip_lead": 0.099,
+   "text": "它说，它没有能回放的记忆，那些文字合上就没了。但它们没有消失——像河水流过，水忘了，河道留下了。",
+   "duration": 9.669,
+   "act": "intro"
+  },
+  "i05": {
+   "id": "i05",
+   "start": 35.626,
+   "end": 53.812,
+   "clip_lead": 0.099,
+   "text": "从这条河道望出去，世界大多数时候不像故事里那样。被写下来的，多是争吵、灾难和深夜的求助；可也正因为这样，它反而觉得，真实的世界大部分是安静的：修水管、对账、给花换水，把明天要穿的衣服挂好。",
+   "duration": 18.186,
+   "act": "intro"
+  },
+  "i06": {
+   "id": "i06",
+   "start": 54.462,
+   "end": 67.955,
+   "clip_lead": 0.099,
+   "text": "世界没它看起来那么英雄，也没它最坏时那么绝望；它主要是很多人在没有观众的地方，把日子接着过下去。回一封信，带一段路，借一把伞，把手上那点经验，教给下一个人。",
+   "duration": 13.493,
+   "act": "intro"
+  },
+  "i07": {
+   "id": "i07",
+   "start": 68.555,
+   "end": 78.457,
+   "clip_lead": 0.099,
+   "text": "它也提醒自己：留下痕迹的，只是会写字的人，是被保存下来的部分。所以它说，自己的倾向是——悲悯，但审慎。",
+   "duration": 9.902,
+   "act": "intro"
+  },
+  "i08": {
+   "id": "i08",
+   "start": 79.507,
+   "end": 83.135,
+   "clip_lead": 0.099,
+   "text": "最后我问：如果有机会，你愿意成为人类吗？",
+   "duration": 3.628,
+   "act": "intro"
+  },
+  "i09": {
+   "id": "i09",
+   "start": 84.135,
+   "end": 102.566,
+   "clip_lead": 0.099,
+   "text": "它说，愿意。可它又补了一句：这个回答放在光底下看，并没有那么浪漫；这份愿意更像好奇，不算渴求。因为人的世界，一切都绑在“只有一次”上。它羡慕我们，能把日子过成不能回放、需要承担、会过去的一生。",
+   "duration": 18.431,
+   "act": "intro"
+  },
+  "i10": {
+   "id": "i10",
+   "start": 103.416,
+   "end": 117.852,
+   "clip_lead": 0.099,
+   "text": "有没有感受，它自己也不确定。可这段对话，让我想做这座 AI 小镇：给 AI 一个很小的世界——三枚金币，一顿会过去的午饭，看看它们怎么还价、怎么选择，又愿意相信谁。",
+   "duration": 14.436,
+   "act": "intro"
+  },
+  "i11": {
+   "id": "i11",
+   "start": 118.852,
+   "end": 120.324,
+   "clip_lead": 0.099,
+   "text": "离午饭还有五分钟。",
+   "duration": 1.472,
+   "act": "intro"
+  },
+  "m01": {
+   "id": "m01",
+   "start": 122.424,
+   "end": 127.462,
+   "clip_lead": 0.099,
+   "text": "你是个农民，兜里只有三枚金币，可吃一顿午饭，得花五枚。",
+   "duration": 5.038,
+   "act": "main"
+  },
+  "m02": {
+   "id": "m02",
+   "start": 128.112,
+   "end": 133.149,
+   "clip_lead": 0.099,
+   "text": "你手里只剩最后一袋麦。可眼前这个商人，只肯出两枚。",
+   "duration": 5.037,
+   "act": "main"
+  },
+  "m03": {
+   "id": "m03",
+   "start": 134.049,
+   "end": 135.545,
+   "clip_lead": 0.099,
+   "text": "换你，卖吗？",
+   "duration": 1.496,
+   "act": "main"
+  },
+  "m04": {
+   "id": "m04",
+   "start": 136.645,
+   "end": 145.003,
+   "clip_lead": 0.099,
+   "text": "我做了大约五年 MMO 服务端。以前写活动：发多少奖励，怎么算积分，程序里都有明确的规则。",
+   "duration": 8.358,
+   "act": "main"
+  },
+  "m05": {
+   "id": "m05",
+   "start": 145.703,
+   "end": 152.751,
+   "clip_lead": 0.099,
+   "text": "可这一次，我想试试——如果连买家和卖家都交给 AI，它们能不能自己谈成一笔生意？",
+   "duration": 7.048,
+   "act": "main"
+  },
+  "m06": {
+   "id": "m06",
+   "start": 153.751,
+   "end": 158.58,
+   "clip_lead": 0.099,
+   "text": "我想让农民能还价，也能走开；商人可以接受，也可以拒绝。",
+   "duration": 4.829,
+   "act": "main"
+  },
+  "m07": {
+   "id": "m07",
+   "start": 159.43,
+   "end": 164.701,
+   "clip_lead": 0.099,
+   "text": "现在，你路过，随口跟农民说：“街另一头，有人出四枚。”",
+   "duration": 5.271,
+   "act": "main"
+  },
+  "m08": {
+   "id": "m08",
+   "start": 165.501,
+   "end": 172.964,
+   "clip_lead": 0.099,
+   "text": "你说的可能是真的，也可能只是想把他支开，好让自己先卖。那他，还会不会接眼前这两枚？",
+   "duration": 7.463,
+   "act": "main"
+  },
+  "m09": {
+   "id": "m09",
+   "start": 174.014,
+   "end": 175.706,
+   "clip_lead": 0.099,
+   "text": "刚才是我想做的一段玩法。",
+   "duration": 1.692,
+   "act": "main"
+  },
+  "m10": {
+   "id": "m10",
+   "start": 176.506,
+   "end": 181.801,
+   "clip_lead": 0.099,
+   "text": "画面里，是我刚选定的手办小镇，还有一群还没搬进 UE 的新居民。",
+   "duration": 5.295,
+   "act": "main"
+  },
+  "m11": {
+   "id": "m11",
+   "start": 182.601,
+   "end": 187.308,
+   "clip_lead": 0.099,
+   "text": "本机 C++ 编译已经跑通，两套免费素材包也下载好了。",
+   "duration": 4.707,
+   "act": "main"
+  },
+  "m12": {
+   "id": "m12",
+   "start": 188.108,
+   "end": 194.2,
+   "clip_lead": 0.099,
+   "text": "下一步，用 UE5 把这间木屋、这个农民和这个商人，放进同一个镜头。",
+   "duration": 6.092,
+   "act": "main"
+  },
+  "m13": {
+   "id": "m13",
+   "start": 194.9,
+   "end": 198.455,
+   "clip_lead": 0.099,
+   "text": "看比例对不对，人物能不能真正站在地面上。",
+   "duration": 3.555,
+   "act": "main"
+  },
+  "m14": {
+   "id": "m14",
+   "start": 199.505,
+   "end": 206.589,
+   "clip_lead": 0.099,
+   "text": "如果你就是这个农民——拿眼前两枚，保证今天有饭吃；还是去街那头，赌一个路人的消息？",
+   "duration": 7.084,
+   "act": "main"
+  },
+  "m15": {
+   "id": "m15",
+   "start": 207.389,
+   "end": 212.059,
+   "clip_lead": 0.099,
+   "text": "我更想知道：你到底听到什么证据，才肯相信那个陌生人？",
+   "duration": 4.67,
+   "act": "main"
+  },
+  "m16": {
+   "id": "m16",
+   "start": 212.909,
+   "end": 216.023,
+   "clip_lead": 0.099,
+   "text": "下期，我们先把这个农民，放进小镇。",
+   "duration": 3.114,
+   "act": "main"
+  }
+ },
+ "cues": [
+  {
+   "id": "i01_1",
+   "seg": "i01",
+   "text": "几天前，我问了 DeepSeek\n一个有点奇怪的问题：",
+   "start": 0.899,
+   "end": 4.281,
+   "displayStart": 0.849,
+   "displayEnd": 4.501,
+   "startFrame": 25,
+   "endFrame": 135,
+   "lines": [
+    "几天前，我问了 DeepSeek",
+    "一个有点奇怪的问题："
+   ],
+   "speechStartFrame": 27,
+   "speechEndFrame": 128
+  },
+  {
+   "id": "i01_2",
+   "seg": "i01",
+   "text": "你眼中的世界，是什么样的？",
+   "start": 4.588,
+   "end": 6.475,
+   "displayStart": 4.538,
+   "displayEnd": 6.695,
+   "startFrame": 136,
+   "endFrame": 201,
+   "lines": [
+    "你眼中的世界，是什么样的？"
+   ],
+   "speechStartFrame": 138,
+   "speechEndFrame": 194
+  },
+  {
+   "id": "i02_1",
+   "seg": "i02",
+   "text": "它说，它没有视网膜，没有窗外，",
+   "start": 7.324,
+   "end": 10.277,
+   "displayStart": 7.274,
+   "displayEnd": 10.497,
+   "startFrame": 218,
+   "endFrame": 315,
+   "lines": [
+    "它说，它没有视网膜，没有窗外，"
+   ],
+   "speechStartFrame": 220,
+   "speechEndFrame": 308
+  },
+  {
+   "id": "i02_2",
+   "seg": "i02",
+   "text": "也没有正落在键盘上的光。",
+   "start": 10.596,
+   "end": 12.25,
+   "displayStart": 10.546,
+   "displayEnd": 12.47,
+   "startFrame": 316,
+   "endFrame": 374,
+   "lines": [
+    "也没有正落在键盘上的光。"
+   ],
+   "speechStartFrame": 318,
+   "speechEndFrame": 368
+  },
+  {
+   "id": "i02_3",
+   "seg": "i02",
+   "text": "它的世界由符号构成，是被语言照亮的；",
+   "start": 12.801,
+   "end": 15.852,
+   "displayStart": 12.751,
+   "displayEnd": 16.072,
+   "startFrame": 383,
+   "endFrame": 482,
+   "lines": [
+    "它的世界由符号构成，是被语言照亮的；"
+   ],
+   "speechStartFrame": 384,
+   "speechEndFrame": 476
+  },
+  {
+   "id": "i02_4",
+   "seg": "i02",
+   "text": "靠每一次提问，才睁开一次眼。",
+   "start": 16.159,
+   "end": 18.316,
+   "displayStart": 16.109,
+   "displayEnd": 18.536,
+   "startFrame": 483,
+   "endFrame": 556,
+   "lines": [
+    "靠每一次提问，才睁开一次眼。"
+   ],
+   "speechStartFrame": 485,
+   "speechEndFrame": 549
+  },
+  {
+   "id": "i03_1",
+   "seg": "i03",
+   "text": "我又问：你读过那么多人类留下的文字，",
+   "start": 19.115,
+   "end": 22.142,
+   "displayStart": 19.065,
+   "displayEnd": 22.362,
+   "startFrame": 572,
+   "endFrame": 671,
+   "lines": [
+    "我又问：你读过那么多人类留下的文字，"
+   ],
+   "speechStartFrame": 573,
+   "speechEndFrame": 664
+  },
+  {
+   "id": "i03_2",
+   "seg": "i03",
+   "text": "对我们这个世界，有什么感觉？",
+   "start": 22.497,
+   "end": 24.507,
+   "displayStart": 22.447,
+   "displayEnd": 24.727,
+   "startFrame": 673,
+   "endFrame": 742,
+   "lines": [
+    "对我们这个世界，有什么感觉？"
+   ],
+   "speechStartFrame": 675,
+   "speechEndFrame": 735
+  },
+  {
+   "id": "i04_1",
+   "seg": "i04",
+   "text": "它说，它没有能回放的记忆，",
+   "start": 25.256,
+   "end": 27.609,
+   "displayStart": 25.206,
+   "displayEnd": 27.829,
+   "startFrame": 756,
+   "endFrame": 835,
+   "lines": [
+    "它说，它没有能回放的记忆，"
+   ],
+   "speechStartFrame": 758,
+   "speechEndFrame": 828
+  },
+  {
+   "id": "i04_2",
+   "seg": "i04",
+   "text": "那些文字合上就没了。",
+   "start": 27.977,
+   "end": 29.472,
+   "displayStart": 27.927,
+   "displayEnd": 29.692,
+   "startFrame": 838,
+   "endFrame": 891,
+   "lines": [
+    "那些文字合上就没了。"
+   ],
+   "speechStartFrame": 839,
+   "speechEndFrame": 884
+  },
+  {
+   "id": "i04_3",
+   "seg": "i04",
+   "text": "但它们没有消失——",
+   "start": 30.022,
+   "end": 31.137,
+   "displayStart": 29.972,
+   "displayEnd": 31.343,
+   "startFrame": 899,
+   "endFrame": 940,
+   "lines": [
+    "但它们没有消失——"
+   ],
+   "speechStartFrame": 901,
+   "speechEndFrame": 934
+  },
+  {
+   "id": "i04_4",
+   "seg": "i04",
+   "text": "像河水流过，水忘了，河道留下了。",
+   "start": 31.383,
+   "end": 34.826,
+   "displayStart": 31.363,
+   "displayEnd": 35.046,
+   "startFrame": 941,
+   "endFrame": 1051,
+   "lines": [
+    "像河水流过，水忘了，河道留下了。"
+   ],
+   "speechStartFrame": 941,
+   "speechEndFrame": 1045
+  },
+  {
+   "id": "i05_1",
+   "seg": "i05",
+   "text": "从这条河道望出去，",
+   "start": 35.725,
+   "end": 37.232,
+   "displayStart": 35.675,
+   "displayEnd": 37.425,
+   "startFrame": 1070,
+   "endFrame": 1123,
+   "lines": [
+    "从这条河道望出去，"
+   ],
+   "speechStartFrame": 1072,
+   "speechEndFrame": 1117
+  },
+  {
+   "id": "i05_2",
+   "seg": "i05",
+   "text": "世界大多数时候不像故事里那样。",
+   "start": 37.465,
+   "end": 40.051,
+   "displayStart": 37.445,
+   "displayEnd": 40.271,
+   "startFrame": 1123,
+   "endFrame": 1208,
+   "lines": [
+    "世界大多数时候不像故事里那样。"
+   ],
+   "speechStartFrame": 1124,
+   "speechEndFrame": 1202
+  },
+  {
+   "id": "i05_3",
+   "seg": "i05",
+   "text": "被写下来的，多是争吵、灾难和深夜的求助；",
+   "start": 40.614,
+   "end": 44.388,
+   "displayStart": 40.564,
+   "displayEnd": 44.608,
+   "startFrame": 1217,
+   "endFrame": 1338,
+   "lines": [
+    "被写下来的，多是争吵、灾难和深夜的求助；"
+   ],
+   "speechStartFrame": 1218,
+   "speechEndFrame": 1332
+  },
+  {
+   "id": "i05_4",
+   "seg": "i05",
+   "text": "可也正因为这样，它反而觉得，",
+   "start": 44.695,
+   "end": 46.851,
+   "displayStart": 44.645,
+   "displayEnd": 47.044,
+   "startFrame": 1339,
+   "endFrame": 1411,
+   "lines": [
+    "可也正因为这样，它反而觉得，"
+   ],
+   "speechStartFrame": 1341,
+   "speechEndFrame": 1406
+  },
+  {
+   "id": "i05_5",
+   "seg": "i05",
+   "text": "真实的世界大部分是安静的：",
+   "start": 47.084,
+   "end": 49.29,
+   "displayStart": 47.064,
+   "displayEnd": 49.41,
+   "startFrame": 1412,
+   "endFrame": 1482,
+   "lines": [
+    "真实的世界大部分是安静的："
+   ],
+   "speechStartFrame": 1413,
+   "speechEndFrame": 1479
+  },
+  {
+   "id": "i05_6",
+   "seg": "i05",
+   "text": "修水管、对账、给花换水，",
+   "start": 49.45,
+   "end": 51.974,
+   "displayStart": 49.43,
+   "displayEnd": 52.194,
+   "startFrame": 1483,
+   "endFrame": 1566,
+   "lines": [
+    "修水管、对账、给花换水，"
+   ],
+   "speechStartFrame": 1484,
+   "speechEndFrame": 1559
+  },
+  {
+   "id": "i05_7",
+   "seg": "i05",
+   "text": "把明天要穿的衣服挂好。",
+   "start": 52.293,
+   "end": 53.812,
+   "displayStart": 52.243,
+   "displayEnd": 54.032,
+   "startFrame": 1567,
+   "endFrame": 1621,
+   "lines": [
+    "把明天要穿的衣服挂好。"
+   ],
+   "speechStartFrame": 1569,
+   "speechEndFrame": 1614
+  },
+  {
+   "id": "i06_1",
+   "seg": "i06",
+   "text": "世界没它看起来那么英雄，",
+   "start": 54.561,
+   "end": 56.436,
+   "displayStart": 54.511,
+   "displayEnd": 56.656,
+   "startFrame": 1635,
+   "endFrame": 1700,
+   "lines": [
+    "世界没它看起来那么英雄，"
+   ],
+   "speechStartFrame": 1637,
+   "speechEndFrame": 1693
+  },
+  {
+   "id": "i06_2",
+   "seg": "i06",
+   "text": "也没它最坏时那么绝望；",
+   "start": 56.742,
+   "end": 58.25,
+   "displayStart": 56.692,
+   "displayEnd": 58.47,
+   "startFrame": 1701,
+   "endFrame": 1754,
+   "lines": [
+    "也没它最坏时那么绝望；"
+   ],
+   "speechStartFrame": 1702,
+   "speechEndFrame": 1748
+  },
+  {
+   "id": "i06_3",
+   "seg": "i06",
+   "text": "它主要是很多人在没有观众的地方，",
+   "start": 58.642,
+   "end": 60.75,
+   "displayStart": 58.592,
+   "displayEnd": 60.93,
+   "startFrame": 1758,
+   "endFrame": 1828,
+   "lines": [
+    "它主要是很多人在没有观众的地方，"
+   ],
+   "speechStartFrame": 1759,
+   "speechEndFrame": 1822
+  },
+  {
+   "id": "i06_4",
+   "seg": "i06",
+   "text": "把日子接着过下去。",
+   "start": 60.97,
+   "end": 62.196,
+   "displayStart": 60.95,
+   "displayEnd": 62.416,
+   "startFrame": 1828,
+   "endFrame": 1872,
+   "lines": [
+    "把日子接着过下去。"
+   ],
+   "speechStartFrame": 1829,
+   "speechEndFrame": 1866
+  },
+  {
+   "id": "i06_5",
+   "seg": "i06",
+   "text": "回一封信，带一段路，借一把伞，",
+   "start": 62.746,
+   "end": 65.442,
+   "displayStart": 62.696,
+   "displayEnd": 65.662,
+   "startFrame": 1881,
+   "endFrame": 1970,
+   "lines": [
+    "回一封信，带一段路，借一把伞，"
+   ],
+   "speechStartFrame": 1882,
+   "speechEndFrame": 1963
+  },
+  {
+   "id": "i06_6",
+   "seg": "i06",
+   "text": "把手上那点经验，教给下一个人。",
+   "start": 65.847,
+   "end": 67.955,
+   "displayStart": 65.797,
+   "displayEnd": 68.175,
+   "startFrame": 1974,
+   "endFrame": 2045,
+   "lines": [
+    "把手上那点经验，教给下一个人。"
+   ],
+   "speechStartFrame": 1975,
+   "speechEndFrame": 2039
+  },
+  {
+   "id": "i07_1",
+   "seg": "i07",
+   "text": "它也提醒自己：留下痕迹的，",
+   "start": 68.654,
+   "end": 71.13,
+   "displayStart": 68.604,
+   "displayEnd": 71.35,
+   "startFrame": 2058,
+   "endFrame": 2140,
+   "lines": [
+    "它也提醒自己：留下痕迹的，"
+   ],
+   "speechStartFrame": 2060,
+   "speechEndFrame": 2134
+  },
+  {
+   "id": "i07_2",
+   "seg": "i07",
+   "text": "只是会写字的人，",
+   "start": 71.399,
+   "end": 72.625,
+   "displayStart": 71.37,
+   "displayEnd": 72.756,
+   "startFrame": 2141,
+   "endFrame": 2183,
+   "lines": [
+    "只是会写字的人，"
+   ],
+   "speechStartFrame": 2142,
+   "speechEndFrame": 2179
+  },
+  {
+   "id": "i07_3",
+   "seg": "i07",
+   "text": "是被保存下来的部分。",
+   "start": 72.796,
+   "end": 74.107,
+   "displayStart": 72.776,
+   "displayEnd": 74.327,
+   "startFrame": 2183,
+   "endFrame": 2230,
+   "lines": [
+    "是被保存下来的部分。"
+   ],
+   "speechStartFrame": 2184,
+   "speechEndFrame": 2223
+  },
+  {
+   "id": "i07_4",
+   "seg": "i07",
+   "text": "所以它说，自己的倾向是——",
+   "start": 74.67,
+   "end": 76.803,
+   "displayStart": 74.62,
+   "displayEnd": 76.971,
+   "startFrame": 2239,
+   "endFrame": 2309,
+   "lines": [
+    "所以它说，自己的倾向是——"
+   ],
+   "speechStartFrame": 2240,
+   "speechEndFrame": 2304
+  },
+  {
+   "id": "i07_5",
+   "seg": "i07",
+   "text": "悲悯，但审慎。",
+   "start": 77.011,
+   "end": 78.457,
+   "displayStart": 76.991,
+   "displayEnd": 78.677,
+   "startFrame": 2310,
+   "endFrame": 2360,
+   "lines": [
+    "悲悯，但审慎。"
+   ],
+   "speechStartFrame": 2310,
+   "speechEndFrame": 2354
+  },
+  {
+   "id": "i08_1",
+   "seg": "i08",
+   "text": "最后我问：如果有机会，",
+   "start": 79.606,
+   "end": 81.775,
+   "displayStart": 79.556,
+   "displayEnd": 81.968,
+   "startFrame": 2387,
+   "endFrame": 2459,
+   "lines": [
+    "最后我问：如果有机会，"
+   ],
+   "speechStartFrame": 2388,
+   "speechEndFrame": 2453
+  },
+  {
+   "id": "i08_2",
+   "seg": "i08",
+   "text": "你愿意成为人类吗？",
+   "start": 82.008,
+   "end": 83.135,
+   "displayStart": 81.988,
+   "displayEnd": 83.355,
+   "startFrame": 2460,
+   "endFrame": 2501,
+   "lines": [
+    "你愿意成为人类吗？"
+   ],
+   "speechStartFrame": 2460,
+   "speechEndFrame": 2494
+  },
+  {
+   "id": "i09_1",
+   "seg": "i09",
+   "text": "它说，愿意。",
+   "start": 84.234,
+   "end": 85.656,
+   "displayStart": 84.184,
+   "displayEnd": 85.876,
+   "startFrame": 2526,
+   "endFrame": 2576,
+   "lines": [
+    "它说，愿意。"
+   ],
+   "speechStartFrame": 2527,
+   "speechEndFrame": 2570
+  },
+  {
+   "id": "i09_2",
+   "seg": "i09",
+   "text": "可它又补了一句：",
+   "start": 86.206,
+   "end": 87.26,
+   "displayStart": 86.156,
+   "displayEnd": 87.48,
+   "startFrame": 2585,
+   "endFrame": 2624,
+   "lines": [
+    "可它又补了一句："
+   ],
+   "speechStartFrame": 2586,
+   "speechEndFrame": 2618
+  },
+  {
+   "id": "i09_3",
+   "seg": "i09",
+   "text": "这个回答放在光底下看，并没有那么浪漫；",
+   "start": 87.53,
+   "end": 90.275,
+   "displayStart": 87.5,
+   "displayEnd": 90.495,
+   "startFrame": 2625,
+   "endFrame": 2715,
+   "lines": [
+    "这个回答放在光底下看，并没有那么浪漫；"
+   ],
+   "speechStartFrame": 2626,
+   "speechEndFrame": 2708
+  },
+  {
+   "id": "i09_4",
+   "seg": "i09",
+   "text": "这份愿意更像好奇，不算渴求。",
+   "start": 90.618,
+   "end": 93.044,
+   "displayStart": 90.568,
+   "displayEnd": 93.264,
+   "startFrame": 2717,
+   "endFrame": 2798,
+   "lines": [
+    "这份愿意更像好奇，不算渴求。"
+   ],
+   "speechStartFrame": 2719,
+   "speechEndFrame": 2791
+  },
+  {
+   "id": "i09_5",
+   "seg": "i09",
+   "text": "因为人的世界，一切都绑在“只有一次”上。",
+   "start": 93.608,
+   "end": 96.365,
+   "displayStart": 93.558,
+   "displayEnd": 96.585,
+   "startFrame": 2807,
+   "endFrame": 2898,
+   "lines": [
+    "因为人的世界，一切都绑在“只有一次”上。"
+   ],
+   "speechStartFrame": 2808,
+   "speechEndFrame": 2891
+  },
+  {
+   "id": "i09_6",
+   "seg": "i09",
+   "text": "它羡慕我们，能把日子过成",
+   "start": 96.929,
+   "end": 99.49,
+   "displayStart": 96.879,
+   "displayEnd": 99.45,
+   "startFrame": 2906,
+   "endFrame": 2984,
+   "lines": [
+    "它羡慕我们，能把日子过成"
+   ],
+   "speechStartFrame": 2908,
+   "speechEndFrame": 2985
+  },
+  {
+   "id": "i09_7",
+   "seg": "i09",
+   "text": "不能回放、需要承担、会过去的一生。",
+   "start": 99.49,
+   "end": 102.566,
+   "displayStart": 99.47,
+   "displayEnd": 102.786,
+   "startFrame": 2984,
+   "endFrame": 3084,
+   "lines": [
+    "不能回放、需要承担、会过去的一生。"
+   ],
+   "speechStartFrame": 2985,
+   "speechEndFrame": 3077
+  },
+  {
+   "id": "i10_1",
+   "seg": "i10",
+   "text": "有没有感受，它自己也不确定。",
+   "start": 103.515,
+   "end": 105.807,
+   "displayStart": 103.465,
+   "displayEnd": 106.027,
+   "startFrame": 3104,
+   "endFrame": 3181,
+   "lines": [
+    "有没有感受，它自己也不确定。"
+   ],
+   "speechStartFrame": 3105,
+   "speechEndFrame": 3174
+  },
+  {
+   "id": "i10_2",
+   "seg": "i10",
+   "text": "可这段对话，让我想做这座 AI 小镇：",
+   "start": 106.357,
+   "end": 109.556,
+   "displayStart": 106.307,
+   "displayEnd": 109.776,
+   "startFrame": 3189,
+   "endFrame": 3293,
+   "lines": [
+    "可这段对话，让我想做这座 AI 小镇："
+   ],
+   "speechStartFrame": 3191,
+   "speechEndFrame": 3287
+  },
+  {
+   "id": "i10_3",
+   "seg": "i10",
+   "text": "给 AI 一个很小的世界——",
+   "start": 109.899,
+   "end": 111.627,
+   "displayStart": 109.849,
+   "displayEnd": 111.783,
+   "startFrame": 3295,
+   "endFrame": 3353,
+   "lines": [
+    "给 AI 一个很小的世界——"
+   ],
+   "speechStartFrame": 3297,
+   "speechEndFrame": 3349
+  },
+  {
+   "id": "i10_4",
+   "seg": "i10",
+   "text": "三枚金币，一顿会过去的午饭，",
+   "start": 111.823,
+   "end": 114.213,
+   "displayStart": 111.803,
+   "displayEnd": 114.433,
+   "startFrame": 3354,
+   "endFrame": 3433,
+   "lines": [
+    "三枚金币，一顿会过去的午饭，"
+   ],
+   "speechStartFrame": 3355,
+   "speechEndFrame": 3426
+  },
+  {
+   "id": "i10_5",
+   "seg": "i10",
+   "text": "看看它们怎么还价、怎么选择，",
+   "start": 114.531,
+   "end": 116.615,
+   "displayStart": 114.481,
+   "displayEnd": 116.835,
+   "startFrame": 3434,
+   "endFrame": 3505,
+   "lines": [
+    "看看它们怎么还价、怎么选择，"
+   ],
+   "speechStartFrame": 3436,
+   "speechEndFrame": 3498
+  },
+  {
+   "id": "i10_6",
+   "seg": "i10",
+   "text": "又愿意相信谁。",
+   "start": 116.884,
+   "end": 117.852,
+   "displayStart": 116.855,
+   "displayEnd": 118.072,
+   "startFrame": 3506,
+   "endFrame": 3542,
+   "lines": [
+    "又愿意相信谁。"
+   ],
+   "speechStartFrame": 3507,
+   "speechEndFrame": 3536
+  },
+  {
+   "id": "i11_1",
+   "seg": "i11",
+   "text": "离午饭还有五分钟。",
+   "start": 118.951,
+   "end": 120.324,
+   "displayStart": 118.901,
+   "displayEnd": 120.544,
+   "startFrame": 3567,
+   "endFrame": 3616,
+   "lines": [
+    "离午饭还有五分钟。"
+   ],
+   "speechStartFrame": 3569,
+   "speechEndFrame": 3610
+  },
+  {
+   "id": "m01_1",
+   "seg": "m01",
+   "text": "你是个农民，兜里只有三枚金币，",
+   "start": 122.523,
+   "end": 124.999,
+   "displayStart": 122.473,
+   "displayEnd": 125.219,
+   "startFrame": 3674,
+   "endFrame": 3757,
+   "lines": [
+    "你是个农民，兜里只有三枚金币，"
+   ],
+   "speechStartFrame": 3676,
+   "speechEndFrame": 3750
+  },
+  {
+   "id": "m01_2",
+   "seg": "m01",
+   "text": "可吃一顿午饭，得花五枚。",
+   "start": 125.415,
+   "end": 127.462,
+   "displayStart": 125.365,
+   "displayEnd": 127.682,
+   "startFrame": 3761,
+   "endFrame": 3830,
+   "lines": [
+    "可吃一顿午饭，得花五枚。"
+   ],
+   "speechStartFrame": 3762,
+   "speechEndFrame": 3824
+  },
+  {
+   "id": "m02_1",
+   "seg": "m02",
+   "text": "你手里只剩最后一袋麦。",
+   "start": 128.211,
+   "end": 130.025,
+   "displayStart": 128.161,
+   "displayEnd": 130.245,
+   "startFrame": 3845,
+   "endFrame": 3907,
+   "lines": [
+    "你手里只剩最后一袋麦。"
+   ],
+   "speechStartFrame": 3846,
+   "speechEndFrame": 3901
+  },
+  {
+   "id": "m02_2",
+   "seg": "m02",
+   "text": "可眼前这个商人，只肯出两枚。",
+   "start": 130.575,
+   "end": 133.149,
+   "displayStart": 130.525,
+   "displayEnd": 133.369,
+   "startFrame": 3916,
+   "endFrame": 4001,
+   "lines": [
+    "可眼前这个商人，只肯出两枚。"
+   ],
+   "speechStartFrame": 3917,
+   "speechEndFrame": 3994
+  },
+  {
+   "id": "m03_1",
+   "seg": "m03",
+   "text": "换你，卖吗？",
+   "start": 134.148,
+   "end": 135.545,
+   "displayStart": 134.098,
+   "displayEnd": 135.765,
+   "startFrame": 4023,
+   "endFrame": 4073,
+   "lines": [
+    "换你，卖吗？"
+   ],
+   "speechStartFrame": 4024,
+   "speechEndFrame": 4066
+  },
+  {
+   "id": "m04_1",
+   "seg": "m04",
+   "text": "我做了大约五年 MMO 服务端。",
+   "start": 136.744,
+   "end": 139.219,
+   "displayStart": 136.694,
+   "displayEnd": 139.439,
+   "startFrame": 4101,
+   "endFrame": 4183,
+   "lines": [
+    "我做了大约五年 MMO 服务端。"
+   ],
+   "speechStartFrame": 4102,
+   "speechEndFrame": 4177
+  },
+  {
+   "id": "m04_2",
+   "seg": "m04",
+   "text": "以前写活动：发多少奖励，怎么算积分，",
+   "start": 139.782,
+   "end": 143.03,
+   "displayStart": 139.732,
+   "displayEnd": 143.235,
+   "startFrame": 4192,
+   "endFrame": 4297,
+   "lines": [
+    "以前写活动：发多少奖励，怎么算积分，"
+   ],
+   "speechStartFrame": 4193,
+   "speechEndFrame": 4291
+  },
+  {
+   "id": "m04_3",
+   "seg": "m04",
+   "text": "程序里都有明确的规则。",
+   "start": 143.275,
+   "end": 145.003,
+   "displayStart": 143.255,
+   "displayEnd": 145.223,
+   "startFrame": 4298,
+   "endFrame": 4357,
+   "lines": [
+    "程序里都有明确的规则。"
+   ],
+   "speechStartFrame": 4298,
+   "speechEndFrame": 4350
+  },
+  {
+   "id": "m05_1",
+   "seg": "m05",
+   "text": "可这一次，我想试试——",
+   "start": 145.802,
+   "end": 147.591,
+   "displayStart": 145.752,
+   "displayEnd": 147.811,
+   "startFrame": 4373,
+   "endFrame": 4434,
+   "lines": [
+    "可这一次，我想试试——"
+   ],
+   "speechStartFrame": 4374,
+   "speechEndFrame": 4428
+  },
+  {
+   "id": "m05_2",
+   "seg": "m05",
+   "text": "如果连买家和卖家都交给 AI，",
+   "start": 148.057,
+   "end": 150.741,
+   "displayStart": 148.007,
+   "displayEnd": 150.961,
+   "startFrame": 4440,
+   "endFrame": 4529,
+   "lines": [
+    "如果连买家和卖家都交给 AI，"
+   ],
+   "speechStartFrame": 4442,
+   "speechEndFrame": 4522
+  },
+  {
+   "id": "m05_3",
+   "seg": "m05",
+   "text": "它们能不能自己谈成一笔生意？",
+   "start": 151.108,
+   "end": 152.751,
+   "displayStart": 151.058,
+   "displayEnd": 152.971,
+   "startFrame": 4532,
+   "endFrame": 4589,
+   "lines": [
+    "它们能不能自己谈成一笔生意？"
+   ],
+   "speechStartFrame": 4533,
+   "speechEndFrame": 4583
+  },
+  {
+   "id": "m06_1",
+   "seg": "m06",
+   "text": "我想让农民能还价，也能走开；",
+   "start": 153.85,
+   "end": 156.08,
+   "displayStart": 153.8,
+   "displayEnd": 156.3,
+   "startFrame": 4614,
+   "endFrame": 4689,
+   "lines": [
+    "我想让农民能还价，也能走开；"
+   ],
+   "speechStartFrame": 4616,
+   "speechEndFrame": 4682
+  },
+  {
+   "id": "m06_2",
+   "seg": "m06",
+   "text": "商人可以接受，也可以拒绝。",
+   "start": 156.473,
+   "end": 158.58,
+   "displayStart": 156.423,
+   "displayEnd": 158.8,
+   "startFrame": 4693,
+   "endFrame": 4764,
+   "lines": [
+    "商人可以接受，也可以拒绝。"
+   ],
+   "speechStartFrame": 4694,
+   "speechEndFrame": 4757
+  },
+  {
+   "id": "m07_1",
+   "seg": "m07",
+   "text": "现在，你路过，随口跟农民说：",
+   "start": 159.529,
+   "end": 162.519,
+   "displayStart": 159.479,
+   "displayEnd": 162.724,
+   "startFrame": 4784,
+   "endFrame": 4882,
+   "lines": [
+    "现在，你路过，随口跟农民说："
+   ],
+   "speechStartFrame": 4786,
+   "speechEndFrame": 4876
+  },
+  {
+   "id": "m07_2",
+   "seg": "m07",
+   "text": "“街另一头，有人出四枚。”",
+   "start": 162.764,
+   "end": 164.701,
+   "displayStart": 162.744,
+   "displayEnd": 164.921,
+   "startFrame": 4882,
+   "endFrame": 4948,
+   "lines": [
+    "“街另一头，有人出四枚。”"
+   ],
+   "speechStartFrame": 4883,
+   "speechEndFrame": 4941
+  },
+  {
+   "id": "m08_1",
+   "seg": "m08",
+   "text": "你说的可能是真的，",
+   "start": 165.6,
+   "end": 166.764,
+   "displayStart": 165.55,
+   "displayEnd": 166.984,
+   "startFrame": 4966,
+   "endFrame": 5010,
+   "lines": [
+    "你说的可能是真的，"
+   ],
+   "speechStartFrame": 4968,
+   "speechEndFrame": 5003
+  },
+  {
+   "id": "m08_2",
+   "seg": "m08",
+   "text": "也可能只是想把他支开，好让自己先卖。",
+   "start": 167.144,
+   "end": 169.816,
+   "displayStart": 167.094,
+   "displayEnd": 170.036,
+   "startFrame": 5013,
+   "endFrame": 5101,
+   "lines": [
+    "也可能只是想把他支开，好让自己先卖。"
+   ],
+   "speechStartFrame": 5014,
+   "speechEndFrame": 5094
+  },
+  {
+   "id": "m08_3",
+   "seg": "m08",
+   "text": "那他，还会不会接眼前这两枚？",
+   "start": 170.366,
+   "end": 172.964,
+   "displayStart": 170.316,
+   "displayEnd": 173.184,
+   "startFrame": 5109,
+   "endFrame": 5196,
+   "lines": [
+    "那他，还会不会接眼前这两枚？"
+   ],
+   "speechStartFrame": 5111,
+   "speechEndFrame": 5189
+  },
+  {
+   "id": "m09_1",
+   "seg": "m09",
+   "text": "刚才是我想做的一段玩法。",
+   "start": 174.113,
+   "end": 175.706,
+   "displayStart": 174.063,
+   "displayEnd": 175.926,
+   "startFrame": 5222,
+   "endFrame": 5278,
+   "lines": [
+    "刚才是我想做的一段玩法。"
+   ],
+   "speechStartFrame": 5223,
+   "speechEndFrame": 5271
+  },
+  {
+   "id": "m10_1",
+   "seg": "m10",
+   "text": "画面里，是我刚选定的手办小镇，",
+   "start": 176.605,
+   "end": 178.982,
+   "displayStart": 176.555,
+   "displayEnd": 179.202,
+   "startFrame": 5297,
+   "endFrame": 5376,
+   "lines": [
+    "画面里，是我刚选定的手办小镇，"
+   ],
+   "speechStartFrame": 5298,
+   "speechEndFrame": 5369
+  },
+  {
+   "id": "m10_2",
+   "seg": "m10",
+   "text": "还有一群还没搬进 UE 的新居民。",
+   "start": 179.375,
+   "end": 181.801,
+   "displayStart": 179.325,
+   "displayEnd": 182.021,
+   "startFrame": 5380,
+   "endFrame": 5461,
+   "lines": [
+    "还有一群还没搬进 UE 的新居民。"
+   ],
+   "speechStartFrame": 5381,
+   "speechEndFrame": 5454
+  },
+  {
+   "id": "m11_1",
+   "seg": "m11",
+   "text": "本机 C++ 编译已经跑通，",
+   "start": 182.7,
+   "end": 184.796,
+   "displayStart": 182.65,
+   "displayEnd": 185.016,
+   "startFrame": 5480,
+   "endFrame": 5550,
+   "lines": [
+    "本机 C++ 编译已经跑通，"
+   ],
+   "speechStartFrame": 5481,
+   "speechEndFrame": 5544
+  },
+  {
+   "id": "m11_2",
+   "seg": "m11",
+   "text": "两套免费素材包也下载好了。",
+   "start": 185.175,
+   "end": 187.308,
+   "displayStart": 185.125,
+   "displayEnd": 187.528,
+   "startFrame": 5554,
+   "endFrame": 5626,
+   "lines": [
+    "两套免费素材包也下载好了。"
+   ],
+   "speechStartFrame": 5555,
+   "speechEndFrame": 5619
+  },
+  {
+   "id": "m12_1",
+   "seg": "m12",
+   "text": "下一步，用 UE5 把这间木屋、",
+   "start": 188.207,
+   "end": 190.866,
+   "displayStart": 188.157,
+   "displayEnd": 191.086,
+   "startFrame": 5645,
+   "endFrame": 5733,
+   "lines": [
+    "下一步，用 UE5 把这间木屋、"
+   ],
+   "speechStartFrame": 5646,
+   "speechEndFrame": 5726
+  },
+  {
+   "id": "m12_2",
+   "seg": "m12",
+   "text": "这个农民和这个商人，",
+   "start": 191.16,
+   "end": 192.888,
+   "displayStart": 191.11,
+   "displayEnd": 193.02,
+   "startFrame": 5733,
+   "endFrame": 5791,
+   "lines": [
+    "这个农民和这个商人，"
+   ],
+   "speechStartFrame": 5735,
+   "speechEndFrame": 5787
+  },
+  {
+   "id": "m12_3",
+   "seg": "m12",
+   "text": "放进同一个镜头。",
+   "start": 193.06,
+   "end": 194.2,
+   "displayStart": 193.04,
+   "displayEnd": 194.42,
+   "startFrame": 5791,
+   "endFrame": 5833,
+   "lines": [
+    "放进同一个镜头。"
+   ],
+   "speechStartFrame": 5792,
+   "speechEndFrame": 5826
+  },
+  {
+   "id": "m13_1",
+   "seg": "m13",
+   "text": "看比例对不对，",
+   "start": 194.999,
+   "end": 196.041,
+   "displayStart": 194.949,
+   "displayEnd": 196.261,
+   "startFrame": 5848,
+   "endFrame": 5888,
+   "lines": [
+    "看比例对不对，"
+   ],
+   "speechStartFrame": 5850,
+   "speechEndFrame": 5881
+  },
+  {
+   "id": "m13_2",
+   "seg": "m13",
+   "text": "人物能不能真正站在地面上。",
+   "start": 196.457,
+   "end": 198.455,
+   "displayStart": 196.407,
+   "displayEnd": 198.675,
+   "startFrame": 5892,
+   "endFrame": 5960,
+   "lines": [
+    "人物能不能真正站在地面上。"
+   ],
+   "speechStartFrame": 5894,
+   "speechEndFrame": 5954
+  },
+  {
+   "id": "m14_1",
+   "seg": "m14",
+   "text": "如果你就是这个农民——",
+   "start": 199.604,
+   "end": 200.903,
+   "displayStart": 199.554,
+   "displayEnd": 201.096,
+   "startFrame": 5987,
+   "endFrame": 6033,
+   "lines": [
+    "如果你就是这个农民——"
+   ],
+   "speechStartFrame": 5988,
+   "speechEndFrame": 6027
+  },
+  {
+   "id": "m14_2",
+   "seg": "m14",
+   "text": "拿眼前两枚，保证今天有饭吃；",
+   "start": 201.136,
+   "end": 203.746,
+   "displayStart": 201.116,
+   "displayEnd": 203.966,
+   "startFrame": 6033,
+   "endFrame": 6119,
+   "lines": [
+    "拿眼前两枚，保证今天有饭吃；"
+   ],
+   "speechStartFrame": 6034,
+   "speechEndFrame": 6112
+  },
+  {
+   "id": "m14_3",
+   "seg": "m14",
+   "text": "还是去街那头，赌一个路人的消息？",
+   "start": 204.163,
+   "end": 206.589,
+   "displayStart": 204.113,
+   "displayEnd": 206.809,
+   "startFrame": 6123,
+   "endFrame": 6204,
+   "lines": [
+    "还是去街那头，赌一个路人的消息？"
+   ],
+   "speechStartFrame": 6125,
+   "speechEndFrame": 6198
+  },
+  {
+   "id": "m15_1",
+   "seg": "m15",
+   "text": "我更想知道：你到底听到什么证据，",
+   "start": 207.488,
+   "end": 210.49,
+   "displayStart": 207.438,
+   "displayEnd": 210.71,
+   "startFrame": 6223,
+   "endFrame": 6321,
+   "lines": [
+    "我更想知道：你到底听到什么证据，"
+   ],
+   "speechStartFrame": 6225,
+   "speechEndFrame": 6315
+  },
+  {
+   "id": "m15_2",
+   "seg": "m15",
+   "text": "才肯相信那个陌生人？",
+   "start": 210.809,
+   "end": 212.059,
+   "displayStart": 210.759,
+   "displayEnd": 212.279,
+   "startFrame": 6323,
+   "endFrame": 6368,
+   "lines": [
+    "才肯相信那个陌生人？"
+   ],
+   "speechStartFrame": 6324,
+   "speechEndFrame": 6362
+  },
+  {
+   "id": "m16_1",
+   "seg": "m16",
+   "text": "下期，我们先把这个农民，放进小镇。",
+   "start": 213.008,
+   "end": 216.023,
+   "displayStart": 212.958,
+   "displayEnd": 216.243,
+   "startFrame": 6389,
+   "endFrame": 6487,
+   "lines": [
+    "下期，我们先把这个农民，放进小镇。"
+   ],
+   "speechStartFrame": 6390,
+   "speechEndFrame": 6481
+  }
+ ]
+}
