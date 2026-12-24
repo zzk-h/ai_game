@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 小镇 #00 · 录制画面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111e23;color:#ffefd0;font:16px "Microsoft YaHei UI","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh}
+main{width:min(96vw,calc((100vh - 86px)*16/9));min-width:320px}
+#film{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#173b3d}
+#film:fullscreen{width:100vw;height:100vh;background:#101b1c;display:grid;place-items:center}
+#film:fullscreen #frame{width:min(100vw,177.77778vh);height:auto;aspect-ratio:16/9;position:relative}
+#frame{height:100%;width:100%;overflow:hidden;container-type:inline-size}
+section{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,#385c52,transparent 58%),linear-gradient(115deg,#122d30,#254942);isolation:isolate}
+section:nth-of-type(even){background:radial-gradient(ellipse at 76% 56%,#66564d,transparent 57%),linear-gradient(110deg,#261f31,#453548)}
+section[hidden]{display:none}section:before{content:"";position:absolute;inset:0;opacity:.2;background:linear-gradient(#ebdba925 1px,transparent 1px),linear-gradient(90deg,#ebdba925 1px,transparent 1px);background-size:3.6cqw 3.6cqw;z-index:-2}
+header,footer{position:absolute;left:5.5%;right:5.5%;display:flex;align-items:center;justify-content:space-between;z-index:4}
+header{top:8%;font-weight:700;letter-spacing:.14cqw;font-size:1.7cqw}
+header b{color:#f9cc67} header span{font-size:1.35cqw;letter-spacing:.08cqw;border:1px solid #e3e6bf80;padding:.5cqw 1.15cqw;border-radius:.4cqw}
+footer{bottom:6%;font:1.1cqw Consolas,monospace;letter-spacing:.09cqw;color:#deebd9}
+article{position:absolute;left:6%;top:23%;width:56%;z-index:3}small{font-size:1.8cqw;color:#bedac8;letter-spacing:.12cqw}
+h1{font-size:6.5cqw;color:#fff4d8;font-weight:900;line-height:1.16;letter-spacing:-.14cqw;margin:1.6cqw 0 2.3cqw;text-shadow:0 .4cqw 0 #15242266}
+h1 em{font-style:normal;color:#ffd36e}p{font-size:2.1cqw;font-weight:600;line-height:1.55;margin:0;white-space:nowrap}
+aside{position:absolute;left:50%;top:10%;bottom:9%;width:49%}
+aside:before{position:absolute;content:"";bottom:8%;left:8%;width:84%;height:23%;border-radius:50%;background:#10282680;box-shadow:0 1.2cqw #0d22225c,inset 0 0 0 .15cqw #efd88766}
+aside:after{content:"";position:absolute;width:31cqw;height:31cqw;top:9%;left:18%;border-radius:100%;background:linear-gradient(155deg,#fad46e,#b66f46);opacity:.95;z-index:-1}
+img{image-rendering:pixelated;position:absolute;width:var(--w);left:var(--x);bottom:var(--y);filter:drop-shadow(0 1cqw 0 #11262148)}
+nav{margin-top:14px;display:flex;align-items:center;gap:8px}button{cursor:pointer;border:1px solid #637f7b;color:#ecf1e6;background:#1e343a;padding:7px 14px;border-radius:5px;font:inherit}button[aria-current=true]{background:#fcd579;color:#1d3030}button:last-child{margin-left:auto}nav span{margin-left:8px;color:#bbcfca;font-size:14px}@media(max-width:780px){nav span{display:none}button{padding:6px}}
+</style>
+<main><div id="film"><div id="frame">
+<header><div><b>✦</b>　AI 小镇　/　开发日记　00</div><span id="state">玩法设想 · 素材预览</span></header>
+<section><article><small>午饭前 5 分钟</small><h1>这袋麦，<br><em>卖不卖？</em></h1><p>饭钱差 2 枚，商人只出 2 枚。</p></article><aside><img alt="market-stall" src="assets/market-stall.png" style="--w:51%;--x:44%;--y:19%"><img alt="farmer" src="assets/farmer.png" style="--w:78%;--x:-9%;--y:10%"><img alt="merchant" src="assets/merchant.png" style="--w:55%;--x:37%;--y:9%"></aside></section>
+<section hidden><article><small>五年 MMO 服务端开发</small><h1>想做一座<br><em>AI 小镇</em></h1><p>两个 NPC 能谈成一笔生意吗？</p></article><aside><img alt="windmill" src="assets/windmill.png" style="--w:78%;--x:19%;--y:14%"><img alt="timber-house" src="assets/timber-house.png" style="--w:53%;--x:0%;--y:11%"><img alt="oak-tree" src="assets/oak-tree.png" style="--w:37%;--x:53%;--y:7%"></aside></section>
+<section hidden><article><small>玩家路过，留下一句话</small><h1 style="font-size:5.7cqw">“街那头，<br><em>有人出四枚。”</em></h1><p>他在帮忙，还是想抢生意？</p></article><aside><img alt="market-stall" src="assets/market-stall.png" style="--w:63%;--x:23%;--y:18%"><img alt="merchant" src="assets/merchant.png" style="--w:47%;--x:38%;--y:11%"><img alt="farmer" src="assets/farmer.png" style="--w:57%;--x:-3%;--y:7%"></aside></section>
+<section hidden><article><small>第一步　/　UE5 + C++</small><h1 style="font-size:5.8cqw">先让农民<br><em>站在屋前</em></h1><p>模型比例　·　贴图　·　脚底落地</p></article><aside><img alt="timber-house" src="assets/timber-house.png" style="--w:80%;--x:12%;--y:13%"><img alt="farmer" src="assets/farmer.png" style="--w:36%;--x:2%;--y:8%"></aside></section>
+<section hidden><article><small>换你来做这个农民</small><h1 style="font-size:5.6cqw">现在拿两枚，<br><em>还是赌四枚？</em></h1><p>你想先问路人什么？</p></article><aside><img alt="farmer" src="assets/farmer.png" style="--w:80%;--x:9%;--y:9%"></aside></section>
+<footer><div>BLOCKIMAGINE　/　MEDIEVAL VILLAGE　·　CC0</div><div id="count">01 / 05</div></footer>
+</div></div>
+<nav><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><span>← → 换画面　·　F 全屏　·　Esc 退出</span><button id="full">全屏录制视图</button></nav></main>
+<script>
+const scenes=[...document.querySelectorAll("section")],btn=[...document.querySelectorAll("button")],film=document.getElementById('film');let n=0;
+function show(k){n=Math.min(4,Math.max(0,k));scenes.forEach((s,i)=>{s.hidden=n!==i;btn[i].setAttribute('aria-current',String(n===i))});document.getElementById('count').textContent='0'+(n+1)+' / 05';document.getElementById('state').textContent=['玩法设想 · 素材预览','立项目标 · 素材预览','玩法设想 · 素材预览','下期目标 · 素材预览','观众选择 · 素材预览'][n]}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else film.requestFullscreen()}
+btn.forEach((b,i)=>b.onclick=i===5?full:()=>show(i));document.addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='ArrowLeft')show(n-1);else if(e.key==='ArrowRight')show(n+1);else if(/^[1-5]$/.test(e.key))show(Number(e.key)-1);else if(e.key.toLowerCase()==='f')full()});show(0)
+</script></html>
