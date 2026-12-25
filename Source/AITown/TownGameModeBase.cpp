@@ -2,6 +2,8 @@
 #include "Algo/AllOf.h"
 #include "TownPlayerPawn.h"
 #include "TownPlayerController.h"
+#include "TownGameState.h"
+#include "TownWorldRuntime.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/GameStateBase.h"
@@ -14,6 +16,10 @@ ATownGameModeBase::ATownGameModeBase()
 	DefaultPawnClass = ATownPlayerPawn::StaticClass();
 	PlayerControllerClass = ATownPlayerController::StaticClass();
 	HUDClass = ATownHUD::StaticClass();
+	GameStateClass = ATownGameState::StaticClass();
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = true;
+	PrimaryActorTick.bTickEvenWhenPaused = true;
 }
 
 void ATownGameModeBase::InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage)
@@ -30,6 +36,37 @@ void ATownGameModeBase::InitGame(const FString& MapName, const FString& Options,
 	}
 	UE_LOG(LogTemp, Display, TEXT("[Town] InitGame mode=%s map=%s worldId=%u"),
 		*ToString(GetNetMode()), *MapName, World->GetUniqueID());
+}
+
+void ATownGameModeBase::StartPlay()
+{
+	Super::StartPlay();
+	if (HasAuthority() && !WorldRuntime)
+	{
+		WorldRuntime = NewObject<UTownWorldRuntime>(this, TEXT("TownWorldRuntime"));
+		WorldRuntime->Start(GetWorld());
+	}
+}
+
+void ATownGameModeBase::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	// The runtime derives fixed steps from its own monotonic wall clock. The
+	// engine delta is not the authority for simulation time.
+	if (HasAuthority() && WorldRuntime)
+	{
+		WorldRuntime->AdvanceWallClock(FPlatformTime::Seconds());
+	}
+}
+
+void ATownGameModeBase::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (WorldRuntime)
+	{
+		WorldRuntime->Shutdown();
+		WorldRuntime = nullptr;
+	}
+	Super::EndPlay(EndPlayReason);
 }
 
 void ATownGameModeBase::PostLogin(APlayerController* NewPlayer)

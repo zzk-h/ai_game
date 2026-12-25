@@ -15,10 +15,11 @@
 ## 当前必须知道的事实
 
 - **当前默认与已保存关卡**：`/Game/AITown/Maps/L_ToyTown_Residential_v3`，配置见 [DefaultEngine.ini](Config/DefaultEngine.ini)。
-- 这是 **静态美术场景**：已有半径 7、169 格小镇，建筑/路砖/植被/灯光与相机；但还 **没有可运行的游戏玩法、玩家角色、运行时 NPC AI、服务端逻辑或联网验证**。
-- [AITown.uproject](AITown.uproject) 与 [Source/AITown](Source/AITown) 目前只有 Runtime 模块骨架；Targets 只有 Game 与 Editor，**没有 Dedicated Server Target、复制/RPC 或存档系统**。
+- 地图底层是半径 7、169 格的静态美术场景；运行时已叠加 S1/S2 的本机测试登录/注册、玩家 Pawn、客户端寻路、CharacterMovement 移动与双端观察。P1 首版还实现了固定20Hz服务器主循环、权威时钟快照/客户端时间映射，以及 H01–H20 的自动生成/销毁与复制。背包和 `Vitals.Coins` 仍是预览；NPC 只有静止占位外观，无行为/交易/寻路；持久化未实现。
+- [Source/AITown](Source/AITown) 除 GameMode/PlayerController/PlayerPawn/WalkMap/PlayUI 外，已有 `TownSimClock.h`、`TownWorldRuntime`、`TownGameState`、`TownNpcBase`/`TownNpcPlaceholder`、`TownNpcManager`。已用 `UnrealEditor.exe … -server` + `-game` 验证专服模型与 P1 生命周期；**尚无独立 `AITownServer.exe`/Server Target 构建**，无正式持久化/压测/生产账号。
 - 历史关卡 `L_ToyTown_Residential_v2`、`L_ToyTown_MarketDay` 保留作对照，**不要覆盖或删除**。
 - 当前目标：把“玩家一句话能否改变两个 NPC 的交易”做成可验证的玩法，同时产出 **UE 服务端开发** 的学习证据与简历素材。任何方案先问：它是否服务于这个目标？
+- 当前工作基线：P1 首版已实现并用真实日志/截图验证，见 [P1 实现与实测记录](docs/02-学习计划/第一阶段/P1-实现与实测-权威时钟与NPC生命周期.md)。[服务端总体设计方案 v0.1](docs/02-学习计划/第一阶段/服务端总体设计方案-v0.1.md) 保留为设计基线，未落地的可选次日循环/运行期配置/独立打包/持久化不要写成已完成；下一步先与主理人定范围。
 
 ## 红线与工作习惯
 

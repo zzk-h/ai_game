@@ -1,6 +1,6 @@
 # ANPCBase · NPC 基类设计 v0.1（评审草案）
 
-> 日期：2026-12-25　·　状态：**仅设计，未实现**；需与主理人确认继承选型与字段边界后再落 C++。
+> 日期：2026-12-25　·　状态：**草案已按主理人确认的总体方案落为首版**。实现采用抽象 `ANpcBase : ACharacter` + `ANpcPlaceholderVillager`（复用已有KayKit Rogue外观）、`FName NpcId` H01–H20、复制身份结构等；真实构建/日志/截图及未实现边界见 [P1 实现与实测记录](P1-实现与实测-权威时钟与NPC生命周期.md)。本文保留设计推演，不再表示“尚未实现”。
 > 适用范围：UE5.9 Dedicated Server 权威的第一阶段。前半部分给评审结论，末尾给实现时可对应的 C++ 轮廓（示意，不是当前仓库代码）。
 
 ## 1. 设计目标
@@ -201,7 +201,7 @@ private:
 };
 ```
 
-实际 `.h/.cpp` 建议放 `Source/AITown/NPC/NPCBase.h/.cpp`，定义/注册表/Manager 分别放 `NPC/NPCDefinition.h`、`NPC/NPCDataRegistry.h`、`NPC/NPCManager.h`；**这些文件尚未创建**，等设计确认后与专用 Server Target 一起实现。
+首版实际落在 `Source/AITown/TownNpcBase.h/.cpp`、`TownNpcDefinition.h`、`TownNpcManager.h/.cpp`、`TownNpcPlaceholder.h/.cpp`（当前模块为扁平目录）。没有单独建立 `NPCDataRegistry`/独立 `NPC` 子目录；20条定义由 Manager 初始化。首版继续用 Editor `-server` 验证，独立 Server Target 未在本次实现范围内。
 
 ## 8. 网络与安全清单
 
@@ -230,11 +230,9 @@ private:
 - ❌ 把交易/金币/饥饿/信任/LLM 都塞进 `ANPCBase` 成为上帝类；它们属于后续独立系统/组件。
 - ❌ 把“销毁 Actor”当作“暂时不可见”；若以后要对象池/隐藏，另设计可见性与逻辑状态，不混同当前 Destroy 语义。
 
-## 11. 待评审确认
+## 11. 首版实现采用的取舍（原评审问题已定）
 
-1. **继承 `ACharacter`（推荐）**还是先 `AActor`？如无异议，本设计按 `ACharacter` 定稿。
-2. **抽象基类＋薄占位子类 `ANPCPlaceholderVillager`**：是否接受？第一版先用占位形体/名称牌验证生命周期，后续换 KayKit 手办外观不改基类接口。
-3. `FNPCReplicatedState` 第一阶段只带身份/外观索引/住宅槽位/Revision 是否够？是否现在就要公开“活动状态”字段（如 Idle/Working）供客户端显示？若没有明确日程就先不加。
-4. 是否认可“**服务器端的 Actor 只是 Manager 权威决策的可复制表现**；管理决定生成/销毁，Actor 不自行 tick 业务”的职责划分？
-
-确认这四点后再写 C++ 头文件与实现，并和专用 Server Target / 最小观察客户端一起接入验证。
+1. **继承 `ACharacter`**：已实现为抽象 `ANpcBase : public ACharacter`；静止占位，移动禁用，无独立 AIController。
+2. **抽象基类＋薄占位子类**：已实现 `ANpcPlaceholderVillager`，直接复用已导入的 KayKit Rogue `TownFarmer/TownTraveler` 两套骨骼网格与待机动画（不是灰色占位块）；基类不绑定任何美术资源。
+3. **`FTownNpcReplicatedState` 最小字段**：实际复制 `NpcId/ArchetypeId/VisualKey/HomeSlot/StateRevision`；没有公开 Idle/Working 等活动状态，生命周期仍由 Actor 存在/销毁表达。
+4. **职责划分**：已由 `UNpcManager` 单写生成/销毁，`ANpcBase` 无业务 Tick/无客户端 RPC；`ATownGameState` 只负责时钟快照。真实证据与限制见 [P1 实现与实测记录](P1-实现与实测-权威时钟与NPC生命周期.md)。

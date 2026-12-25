@@ -1,0 +1,83 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/GameStateBase.h"
+#include "TownGameState.generated.h"
+
+/**
+ * Authoritative time snapshot replicated from the dedicated server.
+ * All fields are integers so the clock can be verified without float drift.
+ */
+USTRUCT(BlueprintType)
+struct FTownClockSnapshot
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly, Category = "Town|Clock")
+	int64 ServerTick = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Town|Clock")
+	int64 TotalGameSeconds = 28800;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Town|Clock")
+	int64 ClockEpoch = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Town|Clock")
+	int32 SimulationHz = 20;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Town|Clock")
+	int32 GameSecondsPerTick = 3;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Town|Clock")
+	int64 StartGameSeconds = 28800;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Town|Clock")
+	int32 ConfigRevision = 1;
+};
+
+/**
+ * Public, server-owned snapshot carrier. The server writes ClockSnapshot.
+ * Clients never write it: they anchor local smooth extrapolation on receipt.
+ * Authority for NPC lifecycle remains the server simulation tick only.
+ */
+UCLASS()
+class AITOWN_API ATownGameState : public AGameStateBase
+{
+	GENERATED_BODY()
+
+public:
+	ATownGameState();
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+	/** Server only. Assigning the replicated property marks it dirty for connected clients. */
+	void ServerPublishClockSnapshot(const FTownClockSnapshot& InSnapshot);
+
+	/** Raw last authoritative values received from server (server itself: latest published). */
+	const FTownClockSnapshot& GetClockSnapshot() const { return ClockSnapshot; }
+	bool HasClockSnapshot() const { return bHasClockSnapshot; }
+
+	/**
+	 * Local presentation estimate in total game seconds. On clients this uses
+	 * the last replicated snapshot plus a short, bounded local extrapolation.
+	 * It is NEVER sent to the server or used for NPC decisions.
+	 * Returns -1 while no snapshot is available.
+	 */
+	double GetEstimatedGameSeconds() const;
+	int64 GetEstimatedServerTick() const;
+	double GetGameSecondsPerRealSecond() const;
+	static constexpr double MaxExtrapolationSeconds = 0.5;
+
+private:
+	UFUNCTION()
+	void OnRep_ClockSnapshot();
+
+	UPROPERTY(ReplicatedUsing = OnRep_ClockSnapshot)
+	FTownClockSnapshot ClockSnapshot;
+
+	bool bHasClockSnapshot = false;
+	double LocalAnchorPlatformSeconds = 0.0;
+
+	// Local logging only; never replicated and never used in the mapping.
+	int64 LastAnchorLogTick = -1;
+	int64 LastAnchorLogEpoch = -1;
+};

@@ -1,4 +1,5 @@
 #include "TownPlayerController.h"
+#include "TownGameState.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Camera/CameraActor.h"
 #include "Engine/Texture2D.h"
@@ -202,11 +203,16 @@ namespace TownPlay
 					+SHorizontalBox::Slot().AutoWidth().Padding(7,0).VAlign(VAlign_Center)
 					[
 						SNew(STextBlock).Font(Font(13)).ColorAndOpacity(Pine).Text_Lambda([this] {
-							const auto* GS = Player.IsValid() ? Player->GetWorld()->GetGameState() : nullptr;
-							if (!GS) return FText::FromString(TEXT("同步中"));
-							// Preview clock starts at 08:00 and advances one minute per real second.
-							const int32 Time = 480 + FMath::Max(0,FMath::FloorToInt32(GS->GetServerWorldTimeSeconds()));
-							return FText::FromString(FString::Printf(TEXT("第 %d 天   %02d:%02d"),Time/1440+1,(Time/60)%24,Time%60));
+							// Presentation only: the server publishes an authoritative
+							// clock snapshot; the GameState adds bounded local smoothing.
+							const auto* TownGS = Player.IsValid() ? Cast<ATownGameState>(Player->GetWorld()->GetGameState()) : nullptr;
+							if (!TownGS || !TownGS->HasClockSnapshot()) return FText::FromString(TEXT("同步中"));
+							const double Estimated = TownGS->GetEstimatedGameSeconds();
+							if (Estimated < 0.0) return FText::FromString(TEXT("同步中"));
+							const int32 Whole = static_cast<int32>(FMath::Clamp<double>(FMath::FloorToDouble(Estimated), 0.0, 2000000000.0));
+							const int32 Day = Whole / 86400 + 1;
+							const int32 SecondOfDay = Whole % 86400;
+							return FText::FromString(FString::Printf(TEXT("第 %d 天   %02d:%02d"), Day, SecondOfDay / 3600, (SecondOfDay % 3600) / 60));
 						})
 					]
 				]
