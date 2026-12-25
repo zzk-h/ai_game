@@ -1,32 +1,26 @@
 #include "TownNpcManager.h"
+#include "TownNpcCatalog.h"
+#include "TownNpcMovement.h"
 #include "TownNpcPlaceholder.h"
+#include "TownWalkMap.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 
 namespace
 {
-	struct FTownNpcSeed
+	const TCHAR* WorkPhaseName(ETownNpcWorkPhase Phase)
 	{
-		float X;
-		float Y;
-		float Yaw;
-	};
-
-	// One placeholder resident per home H01-H20. Positions are just outside the
-	// home's front door, facing the road; Z matches the existing player capsule.
-	// These are the first display positions, not final NPC gameplay homes.
-	const FTownNpcSeed GNpcSeeds[20] = {
-		{-257.8f, -437.9f, -27.30f}, {-147.2f, -440.7f, 30.90f}, {147.2f, -440.7f, -30.90f}, {257.8f, -437.9f, 27.30f},
-		{-308.3f, -353.6f, -94.50f}, {308.4f, -355.1f, 95.40f}, {-550.9f, -96.6f, 33.60f}, {-208.0f, -170.3f, -88.20f},
-		{454.0f, -93.5f, 30.00f}, {-443.5f, 81.1f, 28.20f}, {508.2f, 5.8f, 86.40f}, {-208.4f, 164.5f, -95.40f},
-		{260.4f, 90.2f, 154.50f}, {457.8f, 91.5f, 152.70f}, {-44.7f, 266.0f, 150.90f}, {308.0f, 347.9f, 89.10f},
-		{-257.8f, 437.9f, -152.70f}, {-152.1f, 443.8f, 145.50f}, {153.3f, 444.6f, -144.60f}, {259.1f, 437.2f, 153.60f},
-	};
-
-	constexpr float GNpcSpawnZ = 33.0f;
-	constexpr int64 GArrivalWaveOffsetSeconds = 0;
-	constexpr int64 GDepartureWaveOffsetSeconds = 1800; // demo: first departure 08:30 after 08:00 start
-	constexpr int64 GPerNpcStaggerSeconds = 60;
+		switch (Phase)
+		{
+		case ETownNpcWorkPhase::NotStarted: return TEXT("NotStarted");
+		case ETownNpcWorkPhase::Outbound: return TEXT("Outbound");
+		case ETownNpcWorkPhase::Working: return TEXT("Working");
+		case ETownNpcWorkPhase::Returning: return TEXT("Returning");
+		case ETownNpcWorkPhase::Returned: return TEXT("Returned");
+		case ETownNpcWorkPhase::Failed: return TEXT("Failed");
+		default: return TEXT("Unknown");
+		}
+	}
 }
 
 void UNpcManager::Initialize(UWorld* InWorld, int64 StartGameSeconds)
@@ -39,43 +33,80 @@ void UNpcManager::Initialize(UWorld* InWorld, int64 StartGameSeconds)
 	SpawnCount = 0;
 	DestroyCount = 0;
 
-	for (int32 i = 0; i < 20; ++i)
+	FString Error;
+	if (!FTownNpcCatalog::LoadFromContent(StartGameSeconds, Definitions, Error))
 	{
-		const int32 Slot = i + 1;
-		FTownNpcDefinition Def;
-		Def.NpcId = FName(*FString::Printf(TEXT("H%02d"), Slot));
-		Def.ArchetypeId = FName(TEXT("Villager.Placeholder"));
-		Def.VisualKey = FName((Slot % 2 == 0) ? TEXT("Traveler") : TEXT("Farmer"));
-		Def.HomeSlot = Slot;
-		Def.SpawnLocation = FVector(GNpcSeeds[i].X, GNpcSeeds[i].Y, GNpcSpawnZ);
-		Def.SpawnYaw = GNpcSeeds[i].Yaw;
-		Def.SpawnAtGameSeconds = StartGameSeconds + GArrivalWaveOffsetSeconds + static_cast<int64>(i) * GPerNpcStaggerSeconds;
-		Def.DespawnAtGameSeconds = StartGameSeconds + GDepartureWaveOffsetSeconds + static_cast<int64>(i) * GPerNpcStaggerSeconds;
-		Definitions.Add(Def);
+		UE_LOG(LogTemp, Error, TEXT("[Town][Npc][Server] event=CatalogLoadFailed path=%s error=%s"),
+			*FTownNpcCatalog::GetContentPath(), *Error);
+		return;
+	}
 
+	for (const FTownNpcDefinition& Def : Definitions)
+	{
 		FTownNpcRuntimeRecord Record;
 		Record.NpcId = Def.NpcId;
 		Records.Add(Record);
 	}
 
 	UE_LOG(LogTemp, Display,
-		TEXT("[Town][Npc][Server] event=ManagerInit roster=%d active=0 startGameSeconds=%lld firstSpawnAt=%lld lastSpawnAt=%lld firstDespawnAt=%lld lastDespawnAt=%lld"),
-		Definitions.Num(), StartGameSeconds, Definitions[0].SpawnAtGameSeconds, Definitions[19].SpawnAtGameSeconds,
-		Definitions[0].DespawnAtGameSeconds, Definitions[19].DespawnAtGameSeconds);
+		TEXT("[Town][Npc][Server] event=ManagerInit roster=%d active=0 catalog=%s startGameSeconds=%lld"),
+		Definitions.Num(), *FTownNpcCatalog::GetContentPath(), StartGameSeconds);
+	for (const FTownNpcDefinition& Def : Definitions)
+	{
+		if (Def.HasWorkTrip())
+		{
+			UE_LOG(LogTemp, Display,
+				TEXT("[Town][Npc][Server] event=ProfileLoaded id=%s name=%s archetype=%s spawnAt=%lld departAt=%lld leaveWorkAt=%lld despawnAt=%lld workplace=%s workplacePos=%s walkSpeed=%.1f"),
+				*Def.NpcId.ToString(), *Def.DisplayName, *Def.ArchetypeId.ToString(), Def.SpawnAtGameSeconds,
+				Def.DepartToWorkAtGameSeconds, Def.LeaveWorkAtGameSeconds, Def.DespawnAtGameSeconds,
+				*Def.WorkplaceId.ToString(), *Def.WorkplaceLocation.ToString(), Def.WalkSpeedCmPerSecond);
+		}
+	}
 }
 
-void UNpcManager::TickSchedule(int64 ServerTick, int64 TotalGameSeconds)
+void UNpcManager::TickSchedule(int64 ServerTick, int64 TotalGameSeconds, float FixedRealDeltaSeconds)
 {
-	if (!World)
+	if (!World || Records.Num() != Definitions.Num() || Records.IsEmpty())
 	{
 		return;
 	}
-	// Stable roster order. Each record changes state at most once per entry.
+
+	// One fixed simulation step, stable roster order:
+	// 1) due spawns, 2) start due outbound/return trips, 3) advance each trip through
+	// the NPC's fixed-step movement component, 4) destroy NPCs whose window ended.
 	for (int32 i = 0; i < Records.Num(); ++i)
 	{
 		if (Records[i].State == ETownNpcScheduleState::NotSpawned && TotalGameSeconds >= Definitions[i].SpawnAtGameSeconds)
 		{
 			SpawnNpc(i, ServerTick, TotalGameSeconds);
+		}
+	}
+	for (int32 i = 0; i < Records.Num(); ++i)
+	{
+		FTownNpcRuntimeRecord& Record = Records[i];
+		const FTownNpcDefinition& Def = Definitions[i];
+		if (Record.State != ETownNpcScheduleState::Active)
+		{
+			continue;
+		}
+		if (Def.HasWorkTrip() && Record.WorkPhase == ETownNpcWorkPhase::NotStarted &&
+			TotalGameSeconds >= Def.DepartToWorkAtGameSeconds)
+		{
+			BeginTrip(i, ETownNpcWorkPhase::Outbound, ServerTick, TotalGameSeconds);
+		}
+		if (Def.HasReturnTrip() && Record.WorkPhase == ETownNpcWorkPhase::Working &&
+			TotalGameSeconds >= Def.LeaveWorkAtGameSeconds)
+		{
+			BeginTrip(i, ETownNpcWorkPhase::Returning, ServerTick, TotalGameSeconds);
+		}
+	}
+	for (int32 i = 0; i < Records.Num(); ++i)
+	{
+		FTownNpcRuntimeRecord& Record = Records[i];
+		if (Record.State == ETownNpcScheduleState::Active &&
+			(Record.WorkPhase == ETownNpcWorkPhase::Outbound || Record.WorkPhase == ETownNpcWorkPhase::Returning))
+		{
+			AdvanceTrip(i, ServerTick, TotalGameSeconds, FixedRealDeltaSeconds);
 		}
 	}
 	for (int32 i = 0; i < Records.Num(); ++i)
@@ -113,14 +144,142 @@ bool UNpcManager::SpawnNpc(int32 Index, int64 ServerTick, int64 TotalGameSeconds
 
 	Records[Index].State = ETownNpcScheduleState::Active;
 	Records[Index].Actor = Actor;
+	Records[Index].WorkPhase = ETownNpcWorkPhase::NotStarted;
+	Records[Index].TripStartTick = -1;
 	LiveActors.Add(Actor);
 	++SpawnCount;
 
 	UE_LOG(LogTemp, Display,
-		TEXT("[Town][Npc][Server] event=SPAWNED tick=%lld gameSeconds=%lld id=%s actor=%s class=%s visual=%s slot=%d pos=%s reason=ScheduleArrival activeCount=%d"),
-		ServerTick, TotalGameSeconds, *Def.NpcId.ToString(), *Actor->GetName(), *Actor->GetClass()->GetName(),
+		TEXT("[Town][Npc][Server] event=SPAWNED tick=%lld gameSeconds=%lld id=%s name=%s actor=%s class=%s visual=%s slot=%d activity=AtHome pos=%s reason=ScheduleArrival activeCount=%d"),
+		ServerTick, TotalGameSeconds, *Def.NpcId.ToString(), *Def.DisplayName, *Actor->GetName(), *Actor->GetClass()->GetName(),
 		*Def.VisualKey.ToString(), Def.HomeSlot, *Def.SpawnLocation.ToString(), LiveActors.Num());
 	return true;
+}
+
+bool UNpcManager::BeginTrip(int32 Index, ETownNpcWorkPhase TripPhase, int64 ServerTick, int64 TotalGameSeconds)
+{
+	check(World);
+	FTownNpcRuntimeRecord& Record = Records[Index];
+	const FTownNpcDefinition& Def = Definitions[Index];
+	const bool bOutbound = TripPhase == ETownNpcWorkPhase::Outbound;
+	ANpcBase* Actor = Record.Actor.Get();
+	if (!IsValid(Actor))
+	{
+		Record.WorkPhase = ETownNpcWorkPhase::Failed;
+		UE_LOG(LogTemp, Warning, TEXT("[Town][Npc][Server] event=ROUTE_FAILED id=%s tick=%lld phase=%s reason=ActorInvalid"),
+			*Def.NpcId.ToString(), ServerTick, WorkPhaseName(TripPhase));
+		return false;
+	}
+
+	TArray<FVector> Points;
+	UTownWalkMap* WalkMap = World->GetSubsystem<UTownWalkMap>();
+	const FVector Goal = bOutbound ? Def.WorkplaceLocation : Def.SpawnLocation;
+	UTownNpcMovementComponent* Motion = Actor->GetLocomotion();
+	if (!WalkMap || !WalkMap->FindRoute(Actor->GetActorLocation(), Goal, Points) || Points.IsEmpty())
+	{
+		Record.WorkPhase = ETownNpcWorkPhase::Failed;
+		UE_LOG(LogTemp, Error,
+			TEXT("[Town][Npc][Server] event=ROUTE_FAILED id=%s tick=%lld phase=%s from=%s goal=%s reason=NoWalkRoute"),
+			*Def.NpcId.ToString(), ServerTick, WorkPhaseName(TripPhase), *Actor->GetActorLocation().ToString(), *Goal.ToString());
+		if (!bOutbound)
+		{
+			Actor->AuthoritySetActivity(ETownNpcActivity::Blocked, ServerTick);
+		}
+		return false;
+	}
+	if (!Motion || !Motion->StartRoute(Points, Def.WalkSpeedCmPerSecond))
+	{
+		Record.WorkPhase = ETownNpcWorkPhase::Failed;
+		UE_LOG(LogTemp, Error, TEXT("[Town][Npc][Server] event=ROUTE_FAILED id=%s tick=%lld phase=%s reason=MovementComponentRejectedRoute"),
+			*Def.NpcId.ToString(), ServerTick, WorkPhaseName(TripPhase));
+		if (!bOutbound)
+		{
+			Actor->AuthoritySetActivity(ETownNpcActivity::Blocked, ServerTick);
+		}
+		return false;
+	}
+
+	Record.WorkPhase = TripPhase;
+	Record.TripStartTick = static_cast<int32>(ServerTick);
+	float LengthCm = 0.0f;
+	FVector Previous = Actor->GetActorLocation();
+	for (const FVector& Point : Points)
+	{
+		LengthCm += static_cast<float>(FVector::Dist2D(Previous, Point));
+		Previous = Point;
+	}
+	const ETownNpcActivity TravelActivity = bOutbound ? ETownNpcActivity::HeadingToWork : ETownNpcActivity::HeadingHome;
+	Actor->AuthoritySetActivity(TravelActivity, ServerTick);
+	UE_LOG(LogTemp, Display,
+		TEXT("[Town][Npc][Server] event=ROUTE_PLANNED id=%s tick=%lld gameSeconds=%lld phase=%s target=%s from=%s goal=%s waypoints=%d lengthCm=%.1f speedCmPerSec=%.1f accelCmPerSec2=%.1f brakeCmPerSec2=%.1f turnDegPerSec=%.1f"),
+		*Def.NpcId.ToString(), ServerTick, TotalGameSeconds, WorkPhaseName(TripPhase),
+		bOutbound ? *Def.WorkplaceId.ToString() : TEXT("Home"), *Actor->GetActorLocation().ToString(), *Goal.ToString(),
+		Points.Num(), LengthCm, Def.WalkSpeedCmPerSecond, Motion->AccelerationCmPerSec2,
+		Motion->BrakingDecelerationCmPerSec2, Motion->MaxTurnRateDegPerSec);
+	return true;
+}
+
+void UNpcManager::AdvanceTrip(int32 Index, int64 ServerTick, int64 TotalGameSeconds, float FixedRealDeltaSeconds)
+{
+	FTownNpcRuntimeRecord& Record = Records[Index];
+	const FTownNpcDefinition& Def = Definitions[Index];
+	const bool bOutbound = Record.WorkPhase == ETownNpcWorkPhase::Outbound;
+	ANpcBase* Actor = Record.Actor.Get();
+	UTownNpcMovementComponent* Motion = Actor ? Actor->GetLocomotion() : nullptr;
+	const ETownNpcWorkPhase TripPhase = Record.WorkPhase;
+	if (!IsValid(Actor) || !Motion)
+	{
+		Record.WorkPhase = ETownNpcWorkPhase::Failed;
+		UE_LOG(LogTemp, Warning, TEXT("[Town][Npc][Server] event=MOVE_ABORTED id=%s tick=%lld phase=%s reason=ActorOrMovementInvalid"),
+			*Def.NpcId.ToString(), ServerTick, WorkPhaseName(TripPhase));
+		return;
+	}
+
+	const ETownNpcMotionResult Result = Motion->AdvanceFixedStep(FixedRealDeltaSeconds, ServerTick);
+	if (Result == ETownNpcMotionResult::Arrived)
+	{
+		const int32 TravelTicks = static_cast<int32>(ServerTick) - Record.TripStartTick;
+		if (bOutbound)
+		{
+			Record.WorkPhase = ETownNpcWorkPhase::Working;
+			Actor->AuthoritySetActivity(ETownNpcActivity::Working, ServerTick);
+			UE_LOG(LogTemp, Display,
+				TEXT("[Town][Npc][Server] event=WORK_ARRIVED id=%s tick=%lld gameSeconds=%lld workplace=%s pos=%s waypoints=%d travelTicks=%d"),
+				*Def.NpcId.ToString(), ServerTick, TotalGameSeconds, *Def.WorkplaceId.ToString(),
+				*Actor->GetActorLocation().ToString(), Motion->GetRoutePointCount(), TravelTicks);
+		}
+		else
+		{
+			Record.WorkPhase = ETownNpcWorkPhase::Returned;
+			Actor->AuthoritySetActivity(ETownNpcActivity::AtHome, ServerTick);
+			UE_LOG(LogTemp, Display,
+				TEXT("[Town][Npc][Server] event=HOME_ARRIVED id=%s tick=%lld gameSeconds=%lld pos=%s waypoints=%d travelTicks=%d"),
+				*Def.NpcId.ToString(), ServerTick, TotalGameSeconds, *Actor->GetActorLocation().ToString(),
+				Motion->GetRoutePointCount(), TravelTicks);
+		}
+	}
+	else if (Result == ETownNpcMotionResult::Stuck)
+	{
+		Record.WorkPhase = ETownNpcWorkPhase::Failed;
+		Actor->AuthoritySetActivity(ETownNpcActivity::Blocked, ServerTick);
+		UE_LOG(LogTemp, Error,
+			TEXT("[Town][Npc][Server] event=MOVE_STUCK id=%s tick=%lld phase=%s pos=%s stuckTimeoutSec=%.2f"),
+			*Def.NpcId.ToString(), ServerTick, WorkPhaseName(TripPhase), *Actor->GetActorLocation().ToString(), Motion->StuckTimeoutSeconds);
+	}
+	else if (Result == ETownNpcMotionResult::Moving && (ServerTick == 1 || ServerTick % 20 == 0))
+	{
+		UE_LOG(LogTemp, Display,
+			TEXT("[Town][Npc][Server] event=MOVING id=%s tick=%lld gameSeconds=%lld activity=%s pos=%s speedCmPerSec=%.2f remainingCm=%.1f nextWaypoint=%d/%d"),
+			*Def.NpcId.ToString(), ServerTick, TotalGameSeconds, WorkPhaseName(TripPhase), *Actor->GetActorLocation().ToString(),
+			Motion->GetCurrentSpeedCmPerSecond(), Motion->GetRemainingDistanceCm(),
+			Motion->GetNextWaypointIndex(), Motion->GetRoutePointCount());
+	}
+	else if (Result == ETownNpcMotionResult::Idle)
+	{
+		Record.WorkPhase = ETownNpcWorkPhase::Failed;
+		UE_LOG(LogTemp, Error, TEXT("[Town][Npc][Server] event=MOVE_ABORTED id=%s tick=%lld phase=%s reason=IdleWhileTripActive"),
+			*Def.NpcId.ToString(), ServerTick, WorkPhaseName(TripPhase));
+	}
 }
 
 void UNpcManager::DestroyNpc(int32 Index, int64 ServerTick, int64 TotalGameSeconds)
@@ -137,16 +296,20 @@ void UNpcManager::DestroyNpc(int32 Index, int64 ServerTick, int64 TotalGameSecon
 	}
 
 	const FString ActorName = Actor->GetName();
+	const ETownNpcActivity FinalActivity = Actor->GetReplicatedState().Activity;
+	const ETownNpcWorkPhase FinalPhase = Records[Index].WorkPhase;
 	Actor->AuthorityBeginTeardown(ETownNpcDestroyReason::ScheduleDeparture, ServerTick);
 	LiveActors.Remove(Actor);
 	Records[Index].State = ETownNpcScheduleState::Despawned;
 	Records[Index].Actor.Reset();
+	Records[Index].WorkPhase = ETownNpcWorkPhase::NotStarted;
 	++DestroyCount;
 	Actor->Destroy();
 
 	UE_LOG(LogTemp, Display,
-		TEXT("[Town][Npc][Server] event=DESTROYED tick=%lld gameSeconds=%lld id=%s actor=%s reason=ScheduleDeparture activeCount=%d"),
-		ServerTick, TotalGameSeconds, *NpcId.ToString(), *ActorName, LiveActors.Num());
+		TEXT("[Town][Npc][Server] event=DESTROYED tick=%lld gameSeconds=%lld id=%s actor=%s activity=%s workPhase=%s reason=ScheduleDeparture activeCount=%d"),
+		ServerTick, TotalGameSeconds, *NpcId.ToString(), *ActorName, *UEnum::GetValueAsString(FinalActivity),
+		WorkPhaseName(FinalPhase), LiveActors.Num());
 }
 
 void UNpcManager::Shutdown()

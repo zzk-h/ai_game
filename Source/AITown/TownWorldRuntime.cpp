@@ -83,7 +83,7 @@ void UTownWorldRuntime::StepOneSimulationTick()
 
 	if (NpcManager)
 	{
-		NpcManager->TickSchedule(ServerTick, TotalGameSeconds);
+		NpcManager->TickSchedule(ServerTick, TotalGameSeconds, 1.0f / static_cast<float>(Clock.GetSimulationHz()));
 	}
 
 	PublishClockSnapshot();

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "note": "P2/P3 first slices. Times are offsets in game seconds from the server's configured day start (default 08:00:00). H01 is the first role-backed resident with a work round trip; H02-H20 remain static placeholder residents with the P1 demo cadence.",
+  "npcs": [
+    {
+      "NpcId": "H01", "DisplayName": "阿禾", "ArchetypeId": "Farmer", "VisualKey": "Farmer", "HomeSlot": 1,
+      "SpawnLocation": [-257.8, -437.9, 29.0], "SpawnYaw": -27.30,
+      "SpawnOffsetSeconds": 0, "DespawnOffsetSeconds": 5400,
+      "WorkplaceId": "MarketApproach", "WorkplaceLocation": [200.0, 346.4, 0.0],
+      "DepartToWorkOffsetSeconds": 1080, "LeaveWorkOffsetSeconds": 3000, "WalkSpeedCmPerSecond": 96.0
+    },
+    {
+      "NpcId": "H02", "DisplayName": "居民02", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 2,
+      "SpawnLocation": [-147.2, -440.7, 29.0], "SpawnYaw": 30.90,
+      "SpawnOffsetSeconds": 60, "DespawnOffsetSeconds": 1860
+    },
+    {
+      "NpcId": "H03", "DisplayName": "居民03", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 3,
+      "SpawnLocation": [147.2, -440.7, 29.0], "SpawnYaw": -30.90,
+      "SpawnOffsetSeconds": 120, "DespawnOffsetSeconds": 1920
+    },
+    {
+      "NpcId": "H04", "DisplayName": "居民04", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 4,
+      "SpawnLocation": [257.8, -437.9, 29.0], "SpawnYaw": 27.30,
+      "SpawnOffsetSeconds": 180, "DespawnOffsetSeconds": 1980
+    },
+    {
+      "NpcId": "H05", "DisplayName": "居民05", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 5,
+      "SpawnLocation": [-308.3, -353.6, 29.0], "SpawnYaw": -94.50,
+      "SpawnOffsetSeconds": 240, "DespawnOffsetSeconds": 2040
+    },
+    {
+      "NpcId": "H06", "DisplayName": "居民06", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 6,
+      "SpawnLocation": [308.4, -355.1, 29.0], "SpawnYaw": 95.40,
+      "SpawnOffsetSeconds": 300, "DespawnOffsetSeconds": 2100
+    },
+    {
+      "NpcId": "H07", "DisplayName": "居民07", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 7,
+      "SpawnLocation": [-550.9, -96.6, 29.0], "SpawnYaw": 33.60,
+      "SpawnOffsetSeconds": 360, "DespawnOffsetSeconds": 2160
+    },
+    {
+      "NpcId": "H08", "DisplayName": "居民08", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 8,
+      "SpawnLocation": [-208.0, -170.3, 29.0], "SpawnYaw": -88.20,
+      "SpawnOffsetSeconds": 420, "DespawnOffsetSeconds": 2220
+    },
+    {
+      "NpcId": "H09", "DisplayName": "居民09", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 9,
+      "SpawnLocation": [454.0, -93.5, 29.0], "SpawnYaw": 30.00,
+      "SpawnOffsetSeconds": 480, "DespawnOffsetSeconds": 2280
+    },
+    {
+      "NpcId": "H10", "DisplayName": "居民10", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 10,
+      "SpawnLocation": [-443.5, 81.1, 29.0], "SpawnYaw": 28.20,
+      "SpawnOffsetSeconds": 540, "DespawnOffsetSeconds": 2340
+    },
+    {
+      "NpcId": "H11", "DisplayName": "居民11", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 11,
+      "SpawnLocation": [508.2, 5.8, 29.0], "SpawnYaw": 86.40,
+      "SpawnOffsetSeconds": 600, "DespawnOffsetSeconds": 2400
+    },
+    {
+      "NpcId": "H12", "DisplayName": "居民12", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 12,
+      "SpawnLocation": [-208.4, 164.5, 29.0], "SpawnYaw": -95.40,
+      "SpawnOffsetSeconds": 660, "DespawnOffsetSeconds": 2460
+    },
+    {
+      "NpcId": "H13", "DisplayName": "居民13", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 13,
+      "SpawnLocation": [260.4, 90.2, 29.0], "SpawnYaw": 154.50,
+      "SpawnOffsetSeconds": 720, "DespawnOffsetSeconds": 2520
+    },
+    {
+      "NpcId": "H14", "DisplayName": "居民14", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 14,
+      "SpawnLocation": [457.8, 91.5, 29.0], "SpawnYaw": 152.70,
+      "SpawnOffsetSeconds": 780, "DespawnOffsetSeconds": 2580
+    },
+    {
+      "NpcId": "H15", "DisplayName": "居民15", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 15,
+      "SpawnLocation": [-44.7, 266.0, 29.0], "SpawnYaw": 150.90,
+      "SpawnOffsetSeconds": 840, "DespawnOffsetSeconds": 2640
+    },
+    {
+      "NpcId": "H16", "DisplayName": "居民16", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 16,
+      "SpawnLocation": [308.0, 347.9, 29.0], "SpawnYaw": 89.10,
+      "SpawnOffsetSeconds": 900, "DespawnOffsetSeconds": 2700
+    },
+    {
+      "NpcId": "H17", "DisplayName": "居民17", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 17,
+      "SpawnLocation": [-257.8, 437.9, 29.0], "SpawnYaw": -152.70,
+      "SpawnOffsetSeconds": 960, "DespawnOffsetSeconds": 2760
+    },
+    {
+      "NpcId": "H18", "DisplayName": "居民18", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 18,
+      "SpawnLocation": [-152.1, 443.8, 29.0], "SpawnYaw": 145.50,
+      "SpawnOffsetSeconds": 1020, "DespawnOffsetSeconds": 2820
+    },
+    {
+      "NpcId": "H19", "DisplayName": "居民19", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 19,
+      "SpawnLocation": [153.3, 444.6, 29.0], "SpawnYaw": -144.60,
+      "SpawnOffsetSeconds": 1080, "DespawnOffsetSeconds": 2880
+    },
+    {
+      "NpcId": "H20", "DisplayName": "居民20", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 20,
+      "SpawnLocation": [259.1, 437.2, 29.0], "SpawnYaw": 153.60,
+      "SpawnOffsetSeconds": 1140, "DespawnOffsetSeconds": 2940
+    }
+  ]
+}

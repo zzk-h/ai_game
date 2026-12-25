@@ -4,6 +4,9 @@
 #include "GameFramework/GameStateBase.h"
 #include "TownGameState.generated.h"
 
+class UDirectionalLightComponent;
+class USkyLightComponent;
+
 /**
  * Authoritative time snapshot replicated from the dedicated server.
  * All fields are integers so the clock can be verified without float drift.
@@ -48,6 +51,8 @@ class AITOWN_API ATownGameState : public AGameStateBase
 public:
 	ATownGameState();
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 
 	/** Server only. Assigning the replicated property marks it dirty for connected clients. */
 	void ServerPublishClockSnapshot(const FTownClockSnapshot& InSnapshot);
@@ -80,4 +85,15 @@ private:
 	// Local logging only; never replicated and never used in the mapping.
 	int64 LastAnchorLogTick = -1;
 	int64 LastAnchorLogEpoch = -1;
+
+	// Client-only visual atmosphere. These references and modifiers never leave
+	// this process and are not part of the replicated clock or server state.
+	void InitializeClientAtmosphere();
+	void ApplyClientAtmosphere();
+	TWeakObjectPtr<UDirectionalLightComponent> SunLight;
+	TWeakObjectPtr<USkyLightComponent> SkyLight;
+	FRotator BaseSunRotation = FRotator::ZeroRotator;
+	float PreviewAtmosphereHour = -1.0f;
+	bool bAtmosphereReady = false;
+	bool bAtmosphereInitLogged = false;
 };

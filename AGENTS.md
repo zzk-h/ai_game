@@ -15,11 +15,11 @@
 ## 当前必须知道的事实
 
 - **当前默认与已保存关卡**：`/Game/AITown/Maps/L_ToyTown_Residential_v3`，配置见 [DefaultEngine.ini](Config/DefaultEngine.ini)。
-- 地图底层是半径 7、169 格的静态美术场景；运行时已叠加 S1/S2 的本机测试登录/注册、玩家 Pawn、客户端寻路、CharacterMovement 移动与双端观察。P1 首版还实现了固定20Hz服务器主循环、权威时钟快照/客户端时间映射，以及 H01–H20 的自动生成/销毁与复制。背包和 `Vitals.Coins` 仍是预览；NPC 只有静止占位外观，无行为/交易/寻路；持久化未实现。
-- [Source/AITown](Source/AITown) 除 GameMode/PlayerController/PlayerPawn/WalkMap/PlayUI 外，已有 `TownSimClock.h`、`TownWorldRuntime`、`TownGameState`、`TownNpcBase`/`TownNpcPlaceholder`、`TownNpcManager`。已用 `UnrealEditor.exe … -server` + `-game` 验证专服模型与 P1 生命周期；**尚无独立 `AITownServer.exe`/Server Target 构建**，无正式持久化/压测/生产账号。
+- 地图底层是半径7、169格静态美术场景；运行时已叠加S1/S2测试登录/玩家Pawn/寻路/CharacterMovement移动。P1固定20Hz主循环、权威时钟快照/客户端时间映射、20 NPC生成销毁复制。P2/P3 H01农民“阿禾”外部档案、复制状态`AtHome/HeadingToWork/Working/HeadingHome/Blocked`、可复用固定步移动组件（加速160/制动180/转向270°/s/卡住超时）、服务器出工返家寻路、09:30销毁。P4客户端H01暖赭材质+程序草帽、显式动态/接触阴影、显示速度驱动Walk/Idle。**P5全部NPC档案出生/站位高度已从Z33改到29（贴地）；客户端按权威时间调整既有方向光/天空光形成晨光/正午/金色时刻/冷蓝月夜及白天轻缓云影呼吸（08:00原基线，纯表现）**。H02–H20静止占位Rogue；无多移动NPC避让/完整职业玩法/交易/持久化。
+- [Source/AITown](Source/AITown) 已有 `TownSimClock.h`、`TownWorldRuntime`、`TownGameState`、`TownNpcBase`/`TownNpcPlaceholder`、`TownNpcMovement`、`TownNpcCatalog`、`TownNpcManager` 等；NPC定义来自 [NpcProfiles.json](Content/AITown/Data/NpcProfiles.json)。已用 `UnrealEditor.exe … -server` + `-game` 验证 S1/S2、P1~P5；**尚无独立 `AITownServer.exe`/Server Target 构建**，无正式持久化/压测/生产账号。H01移动是服务器固定步运动学，不是CharacterMovement/NavMesh AI，也不是客户端上报；动态避让未实现。
 - 历史关卡 `L_ToyTown_Residential_v2`、`L_ToyTown_MarketDay` 保留作对照，**不要覆盖或删除**。
 - 当前目标：把“玩家一句话能否改变两个 NPC 的交易”做成可验证的玩法，同时产出 **UE 服务端开发** 的学习证据与简历素材。任何方案先问：它是否服务于这个目标？
-- 当前工作基线：P1 首版已实现并用真实日志/截图验证，见 [P1 实现与实测记录](docs/02-学习计划/第一阶段/P1-实现与实测-权威时钟与NPC生命周期.md)。[服务端总体设计方案 v0.1](docs/02-学习计划/第一阶段/服务端总体设计方案-v0.1.md) 保留为设计基线，未落地的可选次日循环/运行期配置/独立打包/持久化不要写成已完成；下一步先与主理人定范围。
+- 当前工作基线：P1/P2为历史，P3权威闭环已验证（H01 08:18出工、08:28:21到岗、08:50返程、09:00:21到家、09:30销毁）；P4客户端模型/步态见[P4记录](docs/02-学习计划/第一阶段/P4-客户端模型表现优化.md)（旧图为Z33悬空基线，不是新角色模型/AnimationBlueprint）。**P5见[P5贴地/光影记录](docs/02-学习计划/第一阶段/P5-贴地修正与客户端光影变化.md)**：当前NPC Z=29；`ATownGameState`客户端Atmosphere Tick按权威estimated time调光，服务器/关卡资产不改；正午/金色/夜晚彩色图用开发参数`-TownAtmosphereHour`预览（HUD仍真实时间），未做完整天气/性能测量。未落地的第二移动NPC/避让/新角色正式美术/职业玩法/交易/跨日/独立打包/持久化不要写成已完成；下一步先与主理人定范围。
 
 ## 红线与工作习惯
 

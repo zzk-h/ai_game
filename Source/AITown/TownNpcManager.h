@@ -15,11 +15,23 @@ enum class ETownNpcScheduleState : uint8
 	Despawned
 };
 
+enum class ETownNpcWorkPhase : uint8
+{
+	NotStarted,
+	Outbound,
+	Working,
+	Returning,
+	Returned,
+	Failed
+};
+
 struct FTownNpcRuntimeRecord
 {
 	FName NpcId;
 	ETownNpcScheduleState State = ETownNpcScheduleState::NotSpawned;
 	TWeakObjectPtr<ANpcBase> Actor;
+	ETownNpcWorkPhase WorkPhase = ETownNpcWorkPhase::NotStarted;
+	int32 TripStartTick = -1;
 };
 
 /**
@@ -34,7 +46,7 @@ class AITOWN_API UNpcManager : public UObject
 
 public:
 	void Initialize(UWorld* InWorld, int64 StartGameSeconds);
-	void TickSchedule(int64 ServerTick, int64 TotalGameSeconds);
+	void TickSchedule(int64 ServerTick, int64 TotalGameSeconds, float FixedRealDeltaSeconds);
 	void Shutdown();
 
 	int32 GetRosterSize() const { return Definitions.Num(); }
@@ -45,6 +57,8 @@ public:
 
 private:
 	bool SpawnNpc(int32 Index, int64 ServerTick, int64 TotalGameSeconds);
+	bool BeginTrip(int32 Index, ETownNpcWorkPhase TripPhase, int64 ServerTick, int64 TotalGameSeconds);
+	void AdvanceTrip(int32 Index, int64 ServerTick, int64 TotalGameSeconds, float FixedRealDeltaSeconds);
 	void DestroyNpc(int32 Index, int64 ServerTick, int64 TotalGameSeconds);
 
 	UPROPERTY()

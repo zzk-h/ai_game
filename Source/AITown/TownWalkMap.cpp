@@ -44,7 +44,10 @@ void UTownWalkMap::OnWorldBeginPlay(UWorld& World)
 		Shape->InitBoxExtent(Extent);
 		Shape->SetWorldLocation(Center);
 		Shape->RegisterComponent();
-		if (!bWall || World.GetNetMode() == NM_DedicatedServer) return;
+		// The same derived walk grid is needed on the server now that NPC
+		// movement is planned authoritatively there; clients still use it for
+		// local click routes of player Pawns.
+		if (!bWall) return;
 		// Include the capsule radius and turning clearance in the planner only.
 		FBox Area = FBox::BuildAABB(Center, Extent).ExpandBy(17);
 		Clearance.Add(Area);
@@ -80,7 +83,7 @@ void UTownWalkMap::OnWorldBeginPlay(UWorld& World)
 		Box(Center, Size, true);
 		++Count;
 	}
-	UE_LOG(LogTemp, Display, TEXT("[Town] Ground obstacles=%d clientCells=%d"), Count, Blocked.Num());
+	UE_LOG(LogTemp, Display, TEXT("[Town] Ground obstacles=%d walkGridCells=%d mode=%s"), Count, Blocked.Num(), *ToString(World.GetNetMode()));
 }
 
 bool UTownWalkMap::Clear(FVector A, FVector B) const
