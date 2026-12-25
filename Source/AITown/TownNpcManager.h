@@ -32,6 +32,8 @@ struct FTownNpcRuntimeRecord
 	TWeakObjectPtr<ANpcBase> Actor;
 	ETownNpcWorkPhase WorkPhase = ETownNpcWorkPhase::NotStarted;
 	int32 TripStartTick = -1;
+	bool bYielding = false;
+	FName YieldBlockerId;
 };
 
 /**
@@ -59,6 +61,7 @@ private:
 	bool SpawnNpc(int32 Index, int64 ServerTick, int64 TotalGameSeconds);
 	bool BeginTrip(int32 Index, ETownNpcWorkPhase TripPhase, int64 ServerTick, int64 TotalGameSeconds);
 	void AdvanceTrip(int32 Index, int64 ServerTick, int64 TotalGameSeconds, float FixedRealDeltaSeconds);
+	int32 FindYieldBlocker(int32 Index) const;
 	void DestroyNpc(int32 Index, int64 ServerTick, int64 TotalGameSeconds);
 
 	UPROPERTY()

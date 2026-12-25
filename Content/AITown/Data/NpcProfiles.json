@@ -10,9 +10,11 @@
       "DepartToWorkOffsetSeconds": 1080, "LeaveWorkOffsetSeconds": 3000, "WalkSpeedCmPerSecond": 96.0
     },
     {
-      "NpcId": "H02", "DisplayName": "居民02", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Traveler", "HomeSlot": 2,
+      "NpcId": "H02", "DisplayName": "阿麦", "ArchetypeId": "Messenger", "VisualKey": "Traveler", "HomeSlot": 2,
       "SpawnLocation": [-147.2, -440.7, 29.0], "SpawnYaw": 30.90,
-      "SpawnOffsetSeconds": 60, "DespawnOffsetSeconds": 1860
+      "SpawnOffsetSeconds": 60, "DespawnOffsetSeconds": 2400,
+      "WorkplaceId": "EastCrossing", "WorkplaceLocation": [200.0, 0.0, 0.0],
+      "DepartToWorkOffsetSeconds": 180, "LeaveWorkOffsetSeconds": 1410, "WalkSpeedCmPerSecond": 96.0
     },
     {
       "NpcId": "H03", "DisplayName": "居民03", "ArchetypeId": "Villager.Placeholder", "VisualKey": "Farmer", "HomeSlot": 3,

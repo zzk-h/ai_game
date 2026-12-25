@@ -11,6 +11,7 @@ enum class ETownNpcMotionResult : uint8
 {
 	Idle,
 	Moving,
+	Yielding,
 	Arrived,
 	Stuck
 };
@@ -39,6 +40,8 @@ public:
 
 	/** Called exactly once per authoritative simulation step while a trip is active. */
 	ETownNpcMotionResult AdvanceFixedStep(float FixedDeltaSeconds, int64 ServerTick);
+	/** External server traffic rule: decelerate and wait in place without losing the route. */
+	void SetYieldRequested(bool bRequested);
 
 	bool IsFollowingRoute() const { return bFollowingRoute; }
 	float GetCurrentSpeedCmPerSecond() const { return CurrentSpeed; }
@@ -48,6 +51,7 @@ public:
 	int32 GetRoutePointCount() const { return Route.Num(); }
 	float GetRemainingDistanceCm() const;
 	int32 GetArrivalTick() const { return ArrivalTick; }
+	FVector GetVelocityCmPerSec() const;
 
 	// Tunable local-motion parameters (fixed-step compatible defaults).
 	float AccelerationCmPerSec2 = 160.0f;
@@ -70,4 +74,5 @@ private:
 	float TimeSinceProgress = 0.0f;
 	float ProgressDistanceCm = 0.0f;
 	bool bFollowingRoute = false;
+	bool bYieldRequested = false;
 };

@@ -21,8 +21,9 @@ struct FTownEntryTest
 		const bool bP1 = FParse::Param(FCommandLine::Get(), TEXT("TownP1Observe"));
 		const bool bP2 = FParse::Param(FCommandLine::Get(), TEXT("TownP2Observe"));
 		const bool bP3 = FParse::Param(FCommandLine::Get(), TEXT("TownP3Observe"));
-		const bool bTrackH01 = bP2 || bP3;
-		const bool bObserve = bP1 || bP2 || bP3;
+		const bool bP6 = FParse::Param(FCommandLine::Get(), TEXT("TownP6Observe"));
+		const bool bTrackH01 = bP2 || bP3 || bP6;
+		const bool bObserve = bP1 || bP2 || bP3 || bP6;
 		if (!bWalk && !bObserve && !FParse::Param(FCommandLine::Get(), TEXT("TownTestWatch"))) return;
 		if (PC.GetNetMode() != NM_Client || PC.GetWorld()->URL.Host != TEXT("127.0.0.1")) return;
 
@@ -54,10 +55,10 @@ struct FTownEntryTest
 		{
 			// P1/P2/P3 observer: stay across the NPC wave; P2/P3 additionally track
 			// the replicated H01 state/position from the client's point of view.
-			const int32 LastSample = bP3 ? 105 : (bP2 ? 72 : 52);
+			const int32 LastSample = (bP3 || bP6) ? 105 : (bP2 ? 72 : 52);
 			for (int32 Sample = 0; Sample <= LastSample; ++Sample)
 			{
-				Later(4.0f + static_cast<float>(Sample), [&PC, Sample, bTrackH01, bP3] {
+				Later(4.0f + static_cast<float>(Sample), [&PC, Sample, bTrackH01, bP3, bP6] {
 					const ATownGameState* GS = PC.GetWorld()->GetGameState<ATownGameState>();
 					if (!GS || !GS->HasClockSnapshot())
 					{
@@ -66,12 +67,14 @@ struct FTownEntryTest
 					}
 					int32 Views = 0;
 					const ANpcBase* H01 = nullptr;
+					const ANpcBase* H02 = nullptr;
 					for (TActorIterator<ANpcBase> It(PC.GetWorld()); It; ++It)
 					{
 						if (!It->GetNpcId().IsNone())
 						{
 							++Views;
 							if (It->GetNpcId() == FName(TEXT("H01"))) H01 = *It;
+							if (It->GetNpcId() == FName(TEXT("H02"))) H02 = *It;
 						}
 					}
 					const FTownClockSnapshot& S = GS->GetClockSnapshot();
@@ -86,7 +89,7 @@ struct FTownEntryTest
 							const FTownNpcReplicatedState& N = H01->GetReplicatedState();
 							UE_LOG(LogTemp, Display,
 								TEXT("[TownTest]%s sample=%d snapshotTick=%lld estimatedTick=%lld id=H01 name=%s activity=%s pos=%s revision=%d"),
-								bP3 ? TEXT("[P3H01]") : TEXT("[P2Farm]"),
+								(bP3 || bP6) ? TEXT("[P3H01]") : TEXT("[P2Farm]"),
 								Sample, S.ServerTick, GS->GetEstimatedServerTick(), *N.DisplayName,
 								*UEnum::GetValueAsString(N.Activity), *H01->GetActorLocation().ToString(), N.StateRevision);
 						}
@@ -95,27 +98,45 @@ struct FTownEntryTest
 							UE_LOG(LogTemp, Display, TEXT("[TownTest]%s sample=%d snapshotTick=%lld estimatedTick=%lld id=H01 state=Absent"),
 								bP3 ? TEXT("[P3H01]") : TEXT("[P2Farm]"), Sample, S.ServerTick, GS->GetEstimatedServerTick());
 						}
+						if (bP6)
+						{
+							if (H02)
+							{
+								const FTownNpcReplicatedState& N = H02->GetReplicatedState();
+								UE_LOG(LogTemp, Display,
+									TEXT("[TownTest][P6Meet] sample=%d snapshotTick=%lld estimatedTick=%lld id=H02 name=%s activity=%s pos=%s revision=%d"),
+									Sample, S.ServerTick, GS->GetEstimatedServerTick(), *N.DisplayName,
+									*UEnum::GetValueAsString(N.Activity), *H02->GetActorLocation().ToString(), N.StateRevision);
+							}
+							else
+							{
+								UE_LOG(LogTemp, Display, TEXT("[TownTest][P6Meet] sample=%d snapshotTick=%lld estimatedTick=%lld id=H02 state=Absent"),
+									Sample, S.ServerTick, GS->GetEstimatedServerTick());
+							}
+						}
 					}
 				});
 			}
-			const TArray<float> ShotTimes = bP3
+			const TArray<float> ShotTimes = bP6
+				? TArray<float>{8.0f, 9.3f, 9.8f, 10.2f, 10.6f, 11.0f, 11.4f, 11.8f, 12.2f, 12.6f, 13.0f, 13.5f, 14.0f, 16.0f, 20.0f, 42.0f, 55.0f, 84.0f}
+				: (bP3
 				? TArray<float>{8.0f, 13.5f, 20.0f, 42.0f, 47.0f, 55.0f, 84.0f}
 				: (bP2
 					? TArray<float>{4.5f, 8.0f, 12.0f, 16.0f, 20.0f, 25.0f, 36.0f, 55.0f}
-					: TArray<float>{6.5f, 28.5f, 36.0f, 52.0f});
+					: TArray<float>{6.5f, 28.5f, 36.0f, 52.0f}));
 			for (int32 Shot = 0; Shot < ShotTimes.Num(); ++Shot)
 			{
 				const float ShotTime = ShotTimes[Shot];
-				Later(ShotTime, [ShotTime, bP3, bP2] {
+				Later(ShotTime, [ShotTime, bP3, bP2, bP6] {
 					const FString FileName = FString::Printf(TEXT("%s%.1fs"),
-						bP3 ? TEXT("P3-Route-") : (bP2 ? TEXT("P2-Farm-") : TEXT("P1-Observer-")), ShotTime);
+						bP6 ? TEXT("P6-Meet-") : (bP3 ? TEXT("P3-Route-") : (bP2 ? TEXT("P2-Farm-") : TEXT("P1-Observer-"))), ShotTime);
 					FScreenshotRequest::RequestScreenshot(FileName, true, true);
 				});
 			}
 		}
-		Later(1, [&PC,bWalk,bObserve,bP2,bP3] {
+		Later(1, [&PC,bWalk,bObserve,bP2,bP3,bP6] {
 			if (!ensure(!PC.GetPawn() && PC.Nick && PC.Pin)) return;
-			PC.Nick->SetText(FText::FromString(bP3 ? TEXT("P3Watch") : (bP2 ? TEXT("P2Watch") : (bObserve ? TEXT("P1Watch") : (bWalk ? TEXT("WalkTest") : TEXT("WatchTest"))))));
+			PC.Nick->SetText(FText::FromString(bP6 ? TEXT("P6Watch") : (bP3 ? TEXT("P3Watch") : (bP2 ? TEXT("P2Watch") : (bObserve ? TEXT("P1Watch") : (bWalk ? TEXT("WalkTest") : TEXT("WatchTest")))))));
 			// Observer modes keep a fixed test code so a later observer can log
 			// back in after the first disconnects from the same in-memory test server.
 			PC.Pin->SetText(FText::FromString(bObserve ? FString(TEXT("2026")) : FString::FromInt(FMath::RandRange(1000,9999))));
@@ -147,7 +168,7 @@ struct FTownEntryTest
 				FVector::Dist2D(PC.GetPawn()->GetActorLocation(), FVector(-175,-110,0)) < 9);
 			UE_LOG(LogTemp,Display,TEXT("[TownTest] walk=%d ok=%d"), bWalk,bOK);
 		});
-		Later(bWalk ? 16 : (bP3 ? 112 : (bP2 ? 80 : (bP1 ? 60 : 38))), [] { FPlatformMisc::RequestExit(false); });
+		Later(bWalk ? 16 : ((bP3 || bP6) ? 112 : (bP2 ? 80 : (bP1 ? 60 : 38))), [] { FPlatformMisc::RequestExit(false); });
 	}
 };
 #endif

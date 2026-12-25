@@ -8,6 +8,12 @@
 
 namespace
 {
+	// Server traffic rule: lower roster priority yields before a higher-priority
+	// moving resident's path. Hysteresis prevents start/resume right on a threshold.
+	constexpr float GYieldTriggerRadiusCm = 110.0f;
+	constexpr float GYieldResumeRadiusCm = 130.0f;
+	constexpr float GYieldClosingSpeedEpsilon = 2.0f;
+
 	const TCHAR* WorkPhaseName(ETownNpcWorkPhase Phase)
 	{
 		switch (Phase)
@@ -146,6 +152,8 @@ bool UNpcManager::SpawnNpc(int32 Index, int64 ServerTick, int64 TotalGameSeconds
 	Records[Index].Actor = Actor;
 	Records[Index].WorkPhase = ETownNpcWorkPhase::NotStarted;
 	Records[Index].TripStartTick = -1;
+	Records[Index].bYielding = false;
+	Records[Index].YieldBlockerId = NAME_None;
 	LiveActors.Add(Actor);
 	++SpawnCount;
 
@@ -201,22 +209,77 @@ bool UNpcManager::BeginTrip(int32 Index, ETownNpcWorkPhase TripPhase, int64 Serv
 
 	Record.WorkPhase = TripPhase;
 	Record.TripStartTick = static_cast<int32>(ServerTick);
+	Record.bYielding = false;
+	Record.YieldBlockerId = NAME_None;
 	float LengthCm = 0.0f;
+	FString RouteText;
 	FVector Previous = Actor->GetActorLocation();
 	for (const FVector& Point : Points)
 	{
 		LengthCm += static_cast<float>(FVector::Dist2D(Previous, Point));
 		Previous = Point;
+		RouteText += FString::Printf(TEXT("(%.1f,%.1f)"), Point.X, Point.Y);
 	}
 	const ETownNpcActivity TravelActivity = bOutbound ? ETownNpcActivity::HeadingToWork : ETownNpcActivity::HeadingHome;
 	Actor->AuthoritySetActivity(TravelActivity, ServerTick);
 	UE_LOG(LogTemp, Display,
-		TEXT("[Town][Npc][Server] event=ROUTE_PLANNED id=%s tick=%lld gameSeconds=%lld phase=%s target=%s from=%s goal=%s waypoints=%d lengthCm=%.1f speedCmPerSec=%.1f accelCmPerSec2=%.1f brakeCmPerSec2=%.1f turnDegPerSec=%.1f"),
+		TEXT("[Town][Npc][Server] event=ROUTE_PLANNED id=%s tick=%lld gameSeconds=%lld phase=%s target=%s from=%s goal=%s waypoints=%d points=%s lengthCm=%.1f speedCmPerSec=%.1f accelCmPerSec2=%.1f brakeCmPerSec2=%.1f turnDegPerSec=%.1f"),
 		*Def.NpcId.ToString(), ServerTick, TotalGameSeconds, WorkPhaseName(TripPhase),
 		bOutbound ? *Def.WorkplaceId.ToString() : TEXT("Home"), *Actor->GetActorLocation().ToString(), *Goal.ToString(),
-		Points.Num(), LengthCm, Def.WalkSpeedCmPerSecond, Motion->AccelerationCmPerSec2,
+		Points.Num(), *RouteText, LengthCm, Def.WalkSpeedCmPerSecond, Motion->AccelerationCmPerSec2,
 		Motion->BrakingDecelerationCmPerSec2, Motion->MaxTurnRateDegPerSec);
 	return true;
+}
+
+int32 UNpcManager::FindYieldBlocker(int32 Index) const
+{
+	const FTownNpcRuntimeRecord& Self = Records[Index];
+	const ANpcBase* SelfActor = Self.Actor.Get();
+	const UTownNpcMovementComponent* SelfMotion = SelfActor ? SelfActor->GetLocomotion() : nullptr;
+	if (!IsValid(SelfActor) || !SelfMotion)
+	{
+		return INDEX_NONE;
+	}
+	const FVector SelfLocation = SelfActor->GetActorLocation();
+	for (int32 OtherIndex = 0; OtherIndex < Index; ++OtherIndex)
+	{
+		const FTownNpcRuntimeRecord& Other = Records[OtherIndex];
+		if (Other.State != ETownNpcScheduleState::Active)
+		{
+			continue;
+		}
+		const ANpcBase* OtherActor = Other.Actor.Get();
+		const UTownNpcMovementComponent* OtherMotion = OtherActor ? OtherActor->GetLocomotion() : nullptr;
+		if (!IsValid(OtherActor) || !OtherMotion)
+		{
+			continue;
+		}
+		const float DistanceCm = static_cast<float>(FVector::Dist2D(SelfLocation, OtherActor->GetActorLocation()));
+		if (Self.bYielding)
+		{
+			// Once stopped for right-of-way, stay stopped until every higher-
+			// priority resident has cleared the resume radius (even if that
+			// higher-priority resident has already reached its destination).
+			if (DistanceCm < GYieldResumeRadiusCm)
+			{
+				return OtherIndex;
+			}
+			continue;
+		}
+		const bool bOtherMoving = Other.WorkPhase == ETownNpcWorkPhase::Outbound || Other.WorkPhase == ETownNpcWorkPhase::Returning;
+		if (!bOtherMoving || DistanceCm >= GYieldTriggerRadiusCm)
+		{
+			continue;
+		}
+		const FVector Offset = (SelfLocation - OtherActor->GetActorLocation()).GetSafeNormal2D();
+		const FVector RelativeVelocity = SelfMotion->GetVelocityCmPerSec() - OtherMotion->GetVelocityCmPerSec();
+		const float ClosingSpeed = static_cast<float>(-FVector::DotProduct(Offset, RelativeVelocity));
+		if (ClosingSpeed > GYieldClosingSpeedEpsilon)
+		{
+			return OtherIndex;
+		}
+	}
+	return INDEX_NONE;
 }
 
 void UNpcManager::AdvanceTrip(int32 Index, int64 ServerTick, int64 TotalGameSeconds, float FixedRealDeltaSeconds)
@@ -235,9 +298,49 @@ void UNpcManager::AdvanceTrip(int32 Index, int64 ServerTick, int64 TotalGameSeco
 		return;
 	}
 
+	const int32 BlockerIndex = FindYieldBlocker(Index);
+	const bool bShouldYield = BlockerIndex != INDEX_NONE;
+	if (bShouldYield != Record.bYielding)
+	{
+		Record.bYielding = bShouldYield;
+		Motion->SetYieldRequested(bShouldYield);
+		if (bShouldYield)
+		{
+			Record.YieldBlockerId = Definitions[BlockerIndex].NpcId;
+			UE_LOG(LogTemp, Display,
+				TEXT("[Town][Npc][Server] event=YIELD_STARTED id=%s tick=%lld priorityBlocker=%s pos=%s distanceCm=%.1f selfSpeed=%.2f blockerSpeed=%.2f"),
+				*Def.NpcId.ToString(), ServerTick, *Record.YieldBlockerId.ToString(), *Actor->GetActorLocation().ToString(),
+				static_cast<float>(FVector::Dist2D(Actor->GetActorLocation(), Records[BlockerIndex].Actor->GetActorLocation())),
+				Motion->GetCurrentSpeedCmPerSecond(), Records[BlockerIndex].Actor->GetLocomotion()->GetCurrentSpeedCmPerSecond());
+		}
+		else
+		{
+			float ResumeDistanceCm = 0.0f;
+			for (int32 OtherIndex = 0; OtherIndex < Index; ++OtherIndex)
+			{
+				if (Definitions[OtherIndex].NpcId == Record.YieldBlockerId && Records[OtherIndex].Actor.IsValid())
+				{
+					ResumeDistanceCm = static_cast<float>(FVector::Dist2D(Actor->GetActorLocation(), Records[OtherIndex].Actor->GetActorLocation()));
+					break;
+				}
+			}
+			UE_LOG(LogTemp, Display, TEXT("[Town][Npc][Server] event=YIELD_RESUMED id=%s tick=%lld previousBlocker=%s pos=%s distanceCm=%.1f"),
+				*Def.NpcId.ToString(), ServerTick, *Record.YieldBlockerId.ToString(), *Actor->GetActorLocation().ToString(),
+				ResumeDistanceCm);
+			Record.YieldBlockerId = NAME_None;
+		}
+	}
+	else if (bShouldYield)
+	{
+		Record.YieldBlockerId = Definitions[BlockerIndex].NpcId;
+	}
+
 	const ETownNpcMotionResult Result = Motion->AdvanceFixedStep(FixedRealDeltaSeconds, ServerTick);
 	if (Result == ETownNpcMotionResult::Arrived)
 	{
+		Record.bYielding = false;
+		Record.YieldBlockerId = NAME_None;
+		Motion->SetYieldRequested(false);
 		const int32 TravelTicks = static_cast<int32>(ServerTick) - Record.TripStartTick;
 		if (bOutbound)
 		{
@@ -265,6 +368,15 @@ void UNpcManager::AdvanceTrip(int32 Index, int64 ServerTick, int64 TotalGameSeco
 		UE_LOG(LogTemp, Error,
 			TEXT("[Town][Npc][Server] event=MOVE_STUCK id=%s tick=%lld phase=%s pos=%s stuckTimeoutSec=%.2f"),
 			*Def.NpcId.ToString(), ServerTick, WorkPhaseName(TripPhase), *Actor->GetActorLocation().ToString(), Motion->StuckTimeoutSeconds);
+	}
+	else if (Result == ETownNpcMotionResult::Yielding)
+	{
+		const FVector BlockerLocation = Records[BlockerIndex].Actor.IsValid() ? Records[BlockerIndex].Actor->GetActorLocation() : FVector::ZeroVector;
+		UE_LOG(LogTemp, Display,
+			TEXT("[Town][Npc][Server] event=YIELD_HOLD id=%s tick=%lld waitingFor=%s pos=%s speedCmPerSec=%.2f remainingCm=%.1f blockerPos=%s distanceCm=%.1f"),
+			*Def.NpcId.ToString(), ServerTick, *Record.YieldBlockerId.ToString(), *Actor->GetActorLocation().ToString(),
+			Motion->GetCurrentSpeedCmPerSecond(), Motion->GetRemainingDistanceCm(), *BlockerLocation.ToString(),
+			static_cast<float>(FVector::Dist2D(Actor->GetActorLocation(), BlockerLocation)));
 	}
 	else if (Result == ETownNpcMotionResult::Moving && (ServerTick == 1 || ServerTick % 20 == 0))
 	{
@@ -303,6 +415,8 @@ void UNpcManager::DestroyNpc(int32 Index, int64 ServerTick, int64 TotalGameSecon
 	Records[Index].State = ETownNpcScheduleState::Despawned;
 	Records[Index].Actor.Reset();
 	Records[Index].WorkPhase = ETownNpcWorkPhase::NotStarted;
+	Records[Index].bYielding = false;
+	Records[Index].YieldBlockerId = NAME_None;
 	++DestroyCount;
 	Actor->Destroy();
 

@@ -22,6 +22,7 @@ void UTownNpcMovementComponent::ResetMotion()
 	TimeSinceProgress = 0.0f;
 	ProgressDistanceCm = 0.0f;
 	bFollowingRoute = false;
+	bYieldRequested = false;
 }
 
 bool UTownNpcMovementComponent::StartRoute(const TArray<FVector>& InRoute, float InMaxSpeedCmPerSecond)
@@ -52,6 +53,29 @@ float UTownNpcMovementComponent::GetRemainingDistanceCm() const
 		Distance += static_cast<float>(FVector::Dist2D(Route[Point - 1], Route[Point]));
 	}
 	return Distance;
+}
+
+void UTownNpcMovementComponent::SetYieldRequested(bool bRequested)
+{
+	if (bYieldRequested == bRequested)
+	{
+		return;
+	}
+	bYieldRequested = bRequested;
+	TimeSinceProgress = 0.0f;
+	ProgressDistanceCm = 0.0f;
+}
+
+FVector UTownNpcMovementComponent::GetVelocityCmPerSec() const
+{
+	const ANpcBase* Npc = GetOwnerNpc();
+	if (!Npc || !bFollowingRoute || CurrentSpeed <= KINDA_SMALL_NUMBER || !Route.IsValidIndex(NextPoint))
+	{
+		return FVector::ZeroVector;
+	}
+	FVector ToNext = Route[NextPoint] - Npc->GetActorLocation();
+	ToNext.Z = 0.0;
+	return ToNext.GetSafeNormal() * CurrentSpeed;
 }
 
 void UTownNpcMovementComponent::SmoothFacing(float DesiredYawDeg, float FixedDeltaSeconds)
@@ -104,15 +128,29 @@ ETownNpcMotionResult UTownNpcMovementComponent::AdvanceFixedStep(float FixedDelt
 	// to zero at the arrival tolerance. No float integration of position over
 	// wall time: the budget is consumed inside this fixed call only.
 	const float StopDistanceCm = FMath::Max(0.0f, RemainingCm - ArrivalToleranceCm);
-	const float BrakeLimitedSpeed = FMath::Sqrt(2.0f * BrakingDecelerationCmPerSec2 * StopDistanceCm);
-	const float TargetSpeed = FMath::Min(MaxSpeed, BrakeLimitedSpeed);
-	if (CurrentSpeed < TargetSpeed)
+	if (bYieldRequested)
 	{
-		CurrentSpeed = FMath::Min(TargetSpeed, CurrentSpeed + AccelerationCmPerSec2 * FixedDeltaSeconds);
+		// Traffic rule requested right-of-way stop: brake smoothly, keep the route
+		// and wait. This is intentional waiting, not a stuck detection fault.
+		CurrentSpeed = FMath::Max(0.0f, CurrentSpeed - BrakingDecelerationCmPerSec2 * FixedDeltaSeconds);
+		if (CurrentSpeed <= KINDA_SMALL_NUMBER)
+		{
+			CurrentSpeed = 0.0f;
+			return ETownNpcMotionResult::Yielding;
+		}
 	}
 	else
 	{
-		CurrentSpeed = FMath::Max(TargetSpeed, CurrentSpeed - BrakingDecelerationCmPerSec2 * FixedDeltaSeconds);
+		const float BrakeLimitedSpeed = FMath::Sqrt(2.0f * BrakingDecelerationCmPerSec2 * StopDistanceCm);
+		const float TargetSpeed = FMath::Min(MaxSpeed, BrakeLimitedSpeed);
+		if (CurrentSpeed < TargetSpeed)
+		{
+			CurrentSpeed = FMath::Min(TargetSpeed, CurrentSpeed + AccelerationCmPerSec2 * FixedDeltaSeconds);
+		}
+		else
+		{
+			CurrentSpeed = FMath::Max(TargetSpeed, CurrentSpeed - BrakingDecelerationCmPerSec2 * FixedDeltaSeconds);
+		}
 	}
 
 	float BudgetCm = FMath::Min(CurrentSpeed * FixedDeltaSeconds, StopDistanceCm);
@@ -148,6 +186,16 @@ ETownNpcMotionResult UTownNpcMovementComponent::AdvanceFixedStep(float FixedDelt
 	Npc->SetActorLocation(Location, false, nullptr, ETeleportType::None);
 	SmoothFacing(DesiredYaw, FixedDeltaSeconds);
 
+	if (!Route.IsValidIndex(NextPoint) || GetRemainingDistanceCm() <= ArrivalToleranceCm)
+	{
+		ArrivalTick = static_cast<int32>(ServerTick);
+		return FinishArrival();
+	}
+	if (bYieldRequested)
+	{
+		return ETownNpcMotionResult::Yielding;
+	}
+
 	const float ActualMoveCm = static_cast<float>(FVector::Dist2D(BeforeLocation, Location));
 	ProgressDistanceCm += ActualMoveCm;
 	if (ProgressDistanceCm >= MinProgressCm)
@@ -166,10 +214,5 @@ ETownNpcMotionResult UTownNpcMovementComponent::AdvanceFixedStep(float FixedDelt
 		}
 	}
 
-	if (!Route.IsValidIndex(NextPoint) || GetRemainingDistanceCm() <= ArrivalToleranceCm)
-	{
-		ArrivalTick = static_cast<int32>(ServerTick);
-		return FinishArrival();
-	}
 	return ETownNpcMotionResult::Moving;
 }
