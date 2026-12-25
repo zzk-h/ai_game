@@ -19,6 +19,7 @@ public:
 	virtual void Logout(AController* Exiting) override;
 	virtual bool PlayerCanRestart_Implementation(APlayerController* Player) override;
 	void EnterTown(class ATownPlayerController* PC, FString Name, const FString& Code, bool bRegister);
+	class UTownEconomy* GetEconomy() const;
 
 private:
 	UPROPERTY()

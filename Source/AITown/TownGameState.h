@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameStateBase.h"
+#include "TownEconomyTypes.h"
 #include "TownGameState.generated.h"
 
 class UDirectionalLightComponent;
@@ -56,6 +57,8 @@ public:
 
 	/** Server only. Assigning the replicated property marks it dirty for connected clients. */
 	void ServerPublishClockSnapshot(const FTownClockSnapshot& InSnapshot);
+	void ServerPublishEconomySnapshot(const FTownEconomyWorldView& InView);
+	const FTownEconomyWorldView& GetEconomyWorldView() const { return EconomyWorldView; }
 
 	/** Raw last authoritative values received from server (server itself: latest published). */
 	const FTownClockSnapshot& GetClockSnapshot() const { return ClockSnapshot; }
@@ -75,9 +78,13 @@ public:
 private:
 	UFUNCTION()
 	void OnRep_ClockSnapshot();
+	UFUNCTION()
+	void OnRep_EconomyWorldView();
 
 	UPROPERTY(ReplicatedUsing = OnRep_ClockSnapshot)
 	FTownClockSnapshot ClockSnapshot;
+	UPROPERTY(ReplicatedUsing = OnRep_EconomyWorldView)
+	FTownEconomyWorldView EconomyWorldView;
 
 	bool bHasClockSnapshot = false;
 	double LocalAnchorPlatformSeconds = 0.0;

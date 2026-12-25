@@ -4,6 +4,7 @@
 #include "TownPlayerController.h"
 #include "TownGameState.h"
 #include "TownWorldRuntime.h"
+#include "TownEconomy.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/GameStateBase.h"
@@ -80,6 +81,13 @@ void ATownGameModeBase::PostLogin(APlayerController* NewPlayer)
 
 void ATownGameModeBase::Logout(AController* Exiting)
 {
+	if (WorldRuntime && WorldRuntime->GetEconomy())
+	{
+		if (ATownPlayerController* TownPC = Cast<ATownPlayerController>(Exiting))
+		{
+			WorldRuntime->GetEconomy()->UnregisterPlayer(TownPC);
+		}
+	}
 	Residents.Remove(Exiting);
 	UE_LOG(LogTemp, Display, TEXT("[Town] Logout worldId=%u time=%.2f pc=%s"),
 		GetWorld()->GetUniqueID(), GetWorld()->GetTimeSeconds(), *GetNameSafe(Exiting));
@@ -89,6 +97,11 @@ void ATownGameModeBase::Logout(AController* Exiting)
 bool ATownGameModeBase::PlayerCanRestart_Implementation(APlayerController* Player)
 {
 	return Residents.Contains(Player) && Super::PlayerCanRestart_Implementation(Player);
+}
+
+UTownEconomy* ATownGameModeBase::GetEconomy() const
+{
+	return WorldRuntime ? WorldRuntime->GetEconomy() : nullptr;
 }
 
 void ATownGameModeBase::EnterTown(ATownPlayerController* PC, FString Name, const FString& Code, bool bRegister)
@@ -163,5 +176,9 @@ void ATownGameModeBase::EnterTown(ATownPlayerController* PC, FString Name, const
 	}
 	ChangeName(PC, Name, true);
 	PC->InitTestVitals();
+	if (WorldRuntime && WorldRuntime->GetEconomy())
+	{
+		WorldRuntime->GetEconomy()->RegisterPlayer(PC, Key);
+	}
 	UE_LOG(LogTemp, Display, TEXT("[Town] Enter pc=%s pawn=%s"), *PC->GetName(), *PC->GetPawn()->GetName());
 }

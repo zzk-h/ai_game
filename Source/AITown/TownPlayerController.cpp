@@ -1,7 +1,11 @@
 #include "TownPlayerController.h"
 #include "Tests/TownEntryTest.h"
+#include "Tests/TownEconomyTest.h"
 #include "TownGameModeBase.h"
 #include "TownWalkMap.h"
+#include "TownEconomy.h"
+#include "TownEconomyRules.h"
+#include "TownEconomyVisuals.h"
 #include "Net/UnrealNetwork.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -68,8 +72,13 @@ void ATownPlayerController::BeginPlay()
 	Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
 	SetInputMode(Mode);
 	if (!GetPawn()) ShowEntry();
+	if (GetNetMode() != NM_DedicatedServer)
+	{
+		EconomyVisuals = GetWorld()->SpawnActor<ATownEconomyVisuals>();
+	}
 #if WITH_DEV_AUTOMATION_TESTS
 	FTownEntryTest::Start(*this);
+	FTownEconomyTest::Start(*this);
 #endif
 }
 
@@ -207,6 +216,7 @@ void ATownPlayerController::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME_CONDITION(ATownPlayerController, Vitals, COND_OwnerOnly);
+	DOREPLIFETIME_CONDITION(ATownPlayerController, EconomyView, COND_OwnerOnly);
 }
 
 void ATownPlayerController::InitTestVitals()
@@ -222,7 +232,9 @@ void ATownPlayerController::InitTestVitals()
 
 void ATownPlayerController::ToggleBag()
 {
-	if (bInTown) bBagOpen = !bBagOpen;
+	if (!bInTown) return;
+	bBagOpen = !bBagOpen;
+	if (bBagOpen) bShopOpen = false;
 }
 
 void ATownPlayerController::SetupInputComponent()
@@ -230,6 +242,10 @@ void ATownPlayerController::SetupInputComponent()
 	Super::SetupInputComponent();
 	InputComponent->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ATownPlayerController::GroundClick);
 	InputComponent->BindKey(EKeys::B, IE_Pressed, this, &ATownPlayerController::ToggleBag);
+	InputComponent->BindKey(EKeys::F, IE_Pressed, this, &ATownPlayerController::ToggleShop);
+	InputComponent->BindKey(EKeys::E, IE_Pressed, this, &ATownPlayerController::PrimaryEconomyInteract);
+	InputComponent->BindKey(EKeys::One, IE_Pressed, this, &ATownPlayerController::SelectWheat);
+	InputComponent->BindKey(EKeys::Two, IE_Pressed, this, &ATownPlayerController::SelectCarrot);
 }
 
 void ATownPlayerController::GroundClick()
@@ -267,6 +283,10 @@ void ATownPlayerController::PlayerTick(float DeltaTime)
 		return;
 	}
 	if (!bInTown) ShowGame();
+	if (bShopOpen && !IsNearShop())
+	{
+		bShopOpen = false;
+	}
 	if (Route.IsEmpty()) return;
 	const FVector Location = GetPawn()->GetActorLocation();
 	while (!Route.IsEmpty() && FVector::DistSquared2D(Location,Route[0]) < 36)
@@ -280,6 +300,176 @@ void ATownPlayerController::PlayerTick(float DeltaTime)
 		return;
 	}
 	GetPawn()->AddMovementInput((Route[0]-Location).GetSafeNormal2D());
+}
+
+void ATownPlayerController::ServerApplyEconomyView(const FTownPlayerEconomyView& InView)
+{
+	if (!HasAuthority()) return;
+	EconomyView = InView;
+	Vitals.Coins = InView.Coins;
+}
+
+void ATownPlayerController::OnRep_EconomyView()
+{
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Client] event=VIEW_SYNC coins=%d seeds=(%d,%d) goods=(%d,%d) fish=(%d,%d,%d) phase=%s revision=%d"),
+		EconomyView.Coins,
+		EconomyView.Items.IsValidIndex(0) ? EconomyView.Items[0] : -1,
+		EconomyView.Items.IsValidIndex(1) ? EconomyView.Items[1] : -1,
+		EconomyView.Items.IsValidIndex(2) ? EconomyView.Items[2] : -1,
+		EconomyView.Items.IsValidIndex(3) ? EconomyView.Items[3] : -1,
+		EconomyView.Items.IsValidIndex(4) ? EconomyView.Items[4] : -1,
+		EconomyView.Items.IsValidIndex(5) ? EconomyView.Items[5] : -1,
+		EconomyView.Items.IsValidIndex(6) ? EconomyView.Items[6] : -1,
+		*UEnum::GetValueAsString(EconomyView.FishingPhase), EconomyView.Revision);
+}
+
+void ATownPlayerController::ClientEconomyFeedback_Implementation(const FString& Message, bool bSuccess, const FString& Code)
+{
+	EconomyNotice = Message;
+	bEconomyNoticeSuccess = bSuccess;
+	EconomyNoticeUntil = FPlatformTime::Seconds() + 3.2;
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Client] event=FEEDBACK ok=%d code=%s message=%s"), bSuccess ? 1 : 0, *Code, *Message);
+}
+
+void ATownPlayerController::ServerEconomyAction_Implementation(ETownEconomyAction Action, int32 TargetIndex, FGuid RequestId)
+{
+	if (ATownGameModeBase* GM = GetWorld()->GetAuthGameMode<ATownGameModeBase>())
+	{
+		if (UTownEconomy* Economy = GM->GetEconomy())
+		{
+			Economy->HandleAction(this, Action, TargetIndex, RequestId);
+			return;
+		}
+	}
+	ClientEconomyFeedback(TEXT("经济系统尚未就绪"), false, TEXT("EconomyUnavailable"));
+}
+
+void ATownPlayerController::BeginEconomyAction(ETownEconomyAction Action, int32 TargetIndex)
+{
+	if (!bInTown || !GetPawn()) return;
+	ServerEconomyAction(Action, TargetIndex, FGuid::NewGuid());
+}
+
+void ATownPlayerController::SelectSeed(int32 SeedIndex)
+{
+	SelectedSeedIndex = FMath::Clamp(SeedIndex, 0, 1);
+	EconomyNotice = SelectedSeedIndex == 0 ? TEXT("已选小麦种子：靠近空田按 E 播种") : TEXT("已选胡萝卜种子：靠近空田按 E 播种");
+	bEconomyNoticeSuccess = true;
+	EconomyNoticeUntil = FPlatformTime::Seconds() + 2.2;
+}
+
+FString ATownPlayerController::GetEconomyNotice() const
+{
+	return FPlatformTime::Seconds() <= EconomyNoticeUntil ? EconomyNotice : FString();
+}
+
+int32 ATownPlayerController::GetNearestPlot() const
+{
+	const APawn* TownPawn = GetPawn();
+	if (!TownPawn) return INDEX_NONE;
+	int32 Best = INDEX_NONE;
+	float BestDistance = TownEconomyRules::PlotUseRadiusCm;
+	const FVector Location = TownPawn->GetActorLocation();
+	for (int32 i = 0; i < TownEconomyRules::NumPlots; ++i)
+	{
+		const float Distance = static_cast<float>(FVector::Dist2D(Location, TownEconomyRules::GPlotLocations[i]));
+		if (Distance <= BestDistance)
+		{
+			BestDistance = Distance;
+			Best = i;
+		}
+	}
+	return Best;
+}
+
+int32 ATownPlayerController::GetNearestFishingSpot() const
+{
+	const APawn* TownPawn = GetPawn();
+	if (!TownPawn) return INDEX_NONE;
+	int32 Best = INDEX_NONE;
+	float BestDistance = TownEconomyRules::FishingUseRadiusCm;
+	const FVector Location = TownPawn->GetActorLocation();
+	for (int32 i = 0; i < TownEconomyRules::NumFishingSpots; ++i)
+	{
+		const float Distance = static_cast<float>(FVector::Dist2D(Location, TownEconomyRules::GFishingStands[i]));
+		if (Distance <= BestDistance)
+		{
+			BestDistance = Distance;
+			Best = i;
+		}
+	}
+	return Best;
+}
+
+bool ATownPlayerController::IsNearShop() const
+{
+	const APawn* TownPawn = GetPawn();
+	return TownPawn && FVector::Dist2D(TownPawn->GetActorLocation(), TownEconomyRules::GShopPoint) <= TownEconomyRules::ShopUseRadiusCm;
+}
+
+void ATownPlayerController::ToggleShop()
+{
+	if (!bInTown || !IsNearShop()) return;
+	bShopOpen = !bShopOpen;
+	if (bShopOpen) bBagOpen = false;
+}
+
+void ATownPlayerController::PrimaryEconomyInteract()
+{
+	if (!bInTown || !GetPawn()) return;
+	const ATownGameState* GS = GetWorld()->GetGameState<ATownGameState>();
+	const int32 PlotIndex = GetNearestPlot();
+	if (PlotIndex != INDEX_NONE && GS && GS->GetEconomyWorldView().Plots.IsValidIndex(PlotIndex))
+	{
+		const FTownPlotSnapshot& Plot = GS->GetEconomyWorldView().Plots[PlotIndex];
+		if (Plot.Crop == ETownCropType::None)
+		{
+			BeginEconomyAction(SelectedSeedIndex == 0 ? ETownEconomyAction::PlantWheat : ETownEconomyAction::PlantCarrot, PlotIndex);
+		}
+		else if (GS->GetEstimatedServerTick() >= Plot.MatureTick)
+		{
+			BeginEconomyAction(ETownEconomyAction::Harvest, PlotIndex);
+		}
+		else
+		{
+			EconomyNotice = TEXT("作物还在生长，留意田里的变化");
+			bEconomyNoticeSuccess = true;
+			EconomyNoticeUntil = FPlatformTime::Seconds() + 2.0;
+		}
+		return;
+	}
+	const int32 SpotIndex = GetNearestFishingSpot();
+	if (SpotIndex != INDEX_NONE)
+	{
+		switch (EconomyView.FishingPhase)
+		{
+		case ETownFishingPhase::Idle:
+			BeginEconomyAction(ETownEconomyAction::CastLine, SpotIndex);
+			break;
+		case ETownFishingPhase::Biting:
+			BeginEconomyAction(ETownEconomyAction::Reel);
+			break;
+		case ETownFishingPhase::Waiting:
+			EconomyNotice = TEXT("浮漂安静着…等鱼咬钩");
+			bEconomyNoticeSuccess = true;
+			EconomyNoticeUntil = FPlatformTime::Seconds() + 1.5;
+			break;
+		default:
+			EconomyNotice = TEXT("鱼竿还在休息，稍等片刻");
+			bEconomyNoticeSuccess = true;
+			EconomyNoticeUntil = FPlatformTime::Seconds() + 1.5;
+			break;
+		}
+		return;
+	}
+	if (IsNearShop())
+	{
+		ToggleShop();
+		return;
+	}
+	EconomyNotice = TEXT("靠近农田、湖岸或中心商店再互动");
+	bEconomyNoticeSuccess = false;
+	EconomyNoticeUntil = FPlatformTime::Seconds() + 2.0;
 }
 
 void ATownHUD::DrawHUD()

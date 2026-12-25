@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/HUD.h"
+#include "TownEconomyTypes.h"
 #include "TownPlayerController.generated.h"
 
 USTRUCT()
@@ -33,12 +34,31 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	const FTownVitals& GetVitals() const { return Vitals; }
 	bool IsBagOpen() const { return bBagOpen; }
+	bool IsShopOpen() const { return bShopOpen; }
+	const FTownPlayerEconomyView& GetEconomyView() const { return EconomyView; }
+	void ServerApplyEconomyView(const FTownPlayerEconomyView& InView);
+	UFUNCTION(Client, Reliable)
+	void ClientEconomyFeedback(const FString& Message, bool bSuccess, const FString& Code);
 	void ToggleBag();
+	void ToggleShop();
+	void SelectSeed(int32 SeedIndex);
+	void SelectWheat() { SelectSeed(0); }
+	void SelectCarrot() { SelectSeed(1); }
+	void PrimaryEconomyInteract();
+	void BeginEconomyAction(ETownEconomyAction Action, int32 TargetIndex = INDEX_NONE);
+	bool IsNearShop() const;
+	int32 GetNearestPlot() const;
+	int32 GetNearestFishingSpot() const;
+	FString GetEconomyNotice() const;
 	void InitTestVitals();
 
 private:
 	UFUNCTION(Server, Reliable)
 	void ServerEntry(const FString& Name, const FString& Code, bool bRegister);
+	UFUNCTION(Server, Reliable)
+	void ServerEconomyAction(ETownEconomyAction Action, int32 TargetIndex, FGuid RequestId);
+	UFUNCTION()
+	void OnRep_EconomyView();
 
 	void ShowEntry();
 	void RemovePanel();
@@ -46,6 +66,7 @@ private:
 	void GroundClick();
 	void RouteFromScreen(float X, float Y);
 	friend struct FTownEntryTest;
+	friend struct FTownEconomyTest;
 	void Submit();
 
 	TSharedPtr<SWidget> Panel;
@@ -57,8 +78,17 @@ private:
 	bool bPending = false;
 	bool bInTown = false;
 	bool bBagOpen = false;
+	bool bShopOpen = false;
+	int32 SelectedSeedIndex = 0;
+	FString EconomyNotice;
+	bool bEconomyNoticeSuccess = false;
+	double EconomyNoticeUntil = 0.0;
 	UPROPERTY(Replicated)
 	FTownVitals Vitals;
+	UPROPERTY(ReplicatedUsing = OnRep_EconomyView)
+	FTownPlayerEconomyView EconomyView;
+	UPROPERTY()
+	TObjectPtr<class ATownEconomyVisuals> EconomyVisuals;
 
 	UPROPERTY()
 	TObjectPtr<class UTexture2D> IconSheet;

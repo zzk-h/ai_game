@@ -51,6 +51,7 @@ void ATownGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(ATownGameState, ClockSnapshot);
+	DOREPLIFETIME(ATownGameState, EconomyWorldView);
 }
 
 void ATownGameState::ServerPublishClockSnapshot(const FTownClockSnapshot& InSnapshot)
@@ -61,6 +62,20 @@ void ATownGameState::ServerPublishClockSnapshot(const FTownClockSnapshot& InSnap
 	}
 	ClockSnapshot = InSnapshot;
 	bHasClockSnapshot = true;
+}
+
+void ATownGameState::ServerPublishEconomySnapshot(const FTownEconomyWorldView& InView)
+{
+	if (!HasAuthority())
+	{
+		return;
+	}
+	EconomyWorldView = InView;
+}
+
+void ATownGameState::OnRep_EconomyWorldView()
+{
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Client] event=WORLD_SYNC revision=%d plots=%d"), EconomyWorldView.Revision, EconomyWorldView.Plots.Num());
 }
 
 void ATownGameState::BeginPlay()

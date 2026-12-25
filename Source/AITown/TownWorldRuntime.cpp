@@ -1,6 +1,7 @@
 #include "TownWorldRuntime.h"
 #include "TownGameState.h"
 #include "TownNpcManager.h"
+#include "TownEconomy.h"
 #include "Engine/World.h"
 #include "Engine/Engine.h"
 
@@ -25,6 +26,8 @@ void UTownWorldRuntime::Start(UWorld* InWorld)
 
 	NpcManager = NewObject<UNpcManager>(this, TEXT("TownNpcManager"));
 	NpcManager->Initialize(World, Clock.GetStartGameSeconds());
+	Economy = NewObject<UTownEconomy>(this, TEXT("TownEconomy"));
+	Economy->Initialize(World, Clock.GetStartGameSeconds());
 
 	// The first engine Tick after StartPlay establishes the monotonic baseline.
 	// Setup before that point is startup cost, not simulation time debt.
@@ -85,6 +88,10 @@ void UTownWorldRuntime::StepOneSimulationTick()
 	{
 		NpcManager->TickSchedule(ServerTick, TotalGameSeconds, 1.0f / static_cast<float>(Clock.GetSimulationHz()));
 	}
+	if (Economy)
+	{
+		Economy->TickEconomy(ServerTick);
+	}
 
 	PublishClockSnapshot();
 
@@ -129,6 +136,11 @@ void UTownWorldRuntime::Shutdown()
 	{
 		NpcManager->Shutdown();
 		NpcManager = nullptr;
+	}
+	if (Economy)
+	{
+		Economy->Shutdown();
+		Economy = nullptr;
 	}
 	World = nullptr;
 	bStarted = false;

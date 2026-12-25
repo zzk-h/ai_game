@@ -6,6 +6,7 @@
 #include "TownWorldRuntime.generated.h"
 
 class UNpcManager;
+class UTownEconomy;
 class UWorld;
 
 /**
@@ -26,6 +27,7 @@ public:
 
 	const FTownSimClock& GetClock() const { return Clock; }
 	UNpcManager* GetNpcManager() const { return NpcManager; }
+	UTownEconomy* GetEconomy() const { return Economy; }
 	int32 GetActiveNpcCount() const;
 
 private:
@@ -38,6 +40,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UNpcManager> NpcManager;
+
+	UPROPERTY()
+	TObjectPtr<UTownEconomy> Economy;
 
 	FTownSimClock Clock;
 	int64 LastWallSampleNs = 0;
