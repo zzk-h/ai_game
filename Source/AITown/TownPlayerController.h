@@ -41,14 +41,14 @@ public:
 	void ClientEconomyFeedback(const FString& Message, bool bSuccess, const FString& Code);
 	void ToggleBag();
 	void ToggleShop();
-	void SelectSeed(int32 SeedIndex);
-	void SelectWheat() { SelectSeed(0); }
-	void SelectCarrot() { SelectSeed(1); }
+	void CancelWork();
 	void PrimaryEconomyInteract();
 	void BeginEconomyAction(ETownEconomyAction Action, int32 TargetIndex = INDEX_NONE);
 	bool IsNearShop() const;
 	int32 GetNearestPlot() const;
 	int32 GetNearestFishingSpot() const;
+	bool IsWorkActive() const { return EconomyView.WorkState != ETownPlayerWorkState::Idle; }
+	bool IsEconomyActionPending() const;
 	FString GetEconomyNotice() const;
 	void InitTestVitals();
 
@@ -66,7 +66,7 @@ private:
 	void GroundClick();
 	void RouteFromScreen(float X, float Y);
 	friend struct FTownEntryTest;
-	friend struct FTownEconomyTest;
+	friend struct FTownProductionTest;
 	void Submit();
 
 	TSharedPtr<SWidget> Panel;
@@ -79,10 +79,11 @@ private:
 	bool bInTown = false;
 	bool bBagOpen = false;
 	bool bShopOpen = false;
-	int32 SelectedSeedIndex = 0;
 	FString EconomyNotice;
 	bool bEconomyNoticeSuccess = false;
 	double EconomyNoticeUntil = 0.0;
+	bool bEconomyActionPending = false;
+	double EconomyActionPendingUntil = 0.0;
 	UPROPERTY(Replicated)
 	FTownVitals Vitals;
 	UPROPERTY(ReplicatedUsing = OnRep_EconomyView)

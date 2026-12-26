@@ -28,7 +28,11 @@ private:
 	UPROPERTY()
 	TArray<TObjectPtr<UStaticMeshComponent>> FishingBuoys;
 	UPROPERTY()
+	TArray<TObjectPtr<UStaticMeshComponent>> FishingTails;
+	UPROPERTY()
 	TArray<TObjectPtr<UMaterialInstanceDynamic>> PlotCropMaterials;
 	UPROPERTY()
 	TArray<TObjectPtr<UMaterialInstanceDynamic>> BuoyMaterials;
+	UPROPERTY()
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> TailMaterials;
 };

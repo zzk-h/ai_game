@@ -60,9 +60,15 @@ void ATownEconomyVisuals::BeginPlay()
 	}
 	for (int32 i = 0; i < TownEconomyRules::NumFishingSpots; ++i)
 	{
-		auto Buoy = MakePart(Bulb, TownEconomyRules::GFishingBuoys[i] + FVector(0, 0, 8.0), FVector(0.17, 0.17, 0.15), FLinearColor(0.95f, 0.30f, 0.14f));
+		// Each completed catch is a floating fish silhouette (body + tail), not an idle buoy.
+		auto Buoy = MakePart(Bulb, TownEconomyRules::GFishingBuoys[i] + FVector(0, 0, 8.0), FVector(0.42, 0.14, 0.115), FLinearColor(0.36f, 0.48f, 0.50f));
 		FishingBuoys.Add(Buoy.Get<0>());
 		BuoyMaterials.Add(Buoy.Get<1>());
+		FishingBuoys.Last()->SetVisibility(false);
+		auto Tail = MakePart(Bulb, TownEconomyRules::GFishingBuoys[i] + FVector(-26.0, 0, 8.0), FVector(0.25, 0.105, 0.16), FLinearColor(0.36f, 0.48f, 0.50f));
+		FishingTails.Add(Tail.Get<0>());
+		TailMaterials.Add(Tail.Get<1>());
+		FishingTails.Last()->SetVisibility(false);
 	}
 	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Client] event=VisualsReady plots=%d fishingBuoys=%d"), PlotSoils.Num(), FishingBuoys.Num());
 }
@@ -82,43 +88,39 @@ void ATownEconomyVisuals::Tick(float DeltaSeconds)
 		{
 			const int32 PlantIndex = i * 3 + k;
 			if (!PlotCrops.IsValidIndex(PlantIndex) || !PlotCrops[PlantIndex] || !PlotCropMaterials[PlantIndex]) continue;
-			if (Plot.Crop == ETownCropType::None)
+			if (Plot.Crop != ETownProductType::Rice || Plot.CompletedTick <= 0)
 			{
 				PlotCrops[PlantIndex]->SetVisibility(false);
 				continue;
 			}
 			static const FVector LocalOffsets[3] = {FVector(72, 0, 0), FVector(-36, 62, 0), FVector(-36, -62, 0)};
-			const float Duration = static_cast<float>(FMath::Max(1, Plot.MatureTick - Plot.StartedTick));
-			const float Progress = FMath::Clamp((static_cast<float>(NowTick) - Plot.StartedTick) / Duration, 0.0f, 1.0f);
-			const float Width = FMath::Lerp(0.080f, 0.250f, Progress);
-			const float Height = FMath::Lerp(0.110f, 0.420f, Progress);
+			const float Duration = static_cast<float>(FMath::Max(1, Plot.ReadyTick - Plot.CompletedTick));
+			const float Progress = FMath::Clamp((static_cast<float>(NowTick) - Plot.CompletedTick) / Duration, 0.0f, 1.0f);
+			const bool bReady = NowTick >= Plot.ReadyTick;
+			const float Width = bReady ? 0.36f : FMath::Lerp(0.19f, 0.30f, Progress);
+			const float Height = bReady ? 0.57f : FMath::Lerp(0.28f, 0.46f, Progress);
 			const FVector Base = TownEconomyRules::GPlotLocations[i] + LocalOffsets[k];
 			PlotCrops[PlantIndex]->SetWorldLocation(Base + FVector(0, 0, 5.0f + 50.0f * Height));
 			PlotCrops[PlantIndex]->SetRelativeScale3D(FVector(Width, Width, Height));
 			PlotCrops[PlantIndex]->SetVisibility(true);
-			const bool bWheat = Plot.Crop == ETownCropType::Wheat;
-			const FLinearColor Young = bWheat ? FLinearColor(0.20f, 0.50f, 0.16f) : FLinearColor(0.16f, 0.55f, 0.19f);
-			const FLinearColor Ripe = bWheat ? FLinearColor(1.0f, 0.74f, 0.16f) : FLinearColor(0.98f, 0.38f, 0.06f);
-			PlotCropMaterials[PlantIndex]->SetVectorParameterValue(TEXT("Color"), FMath::Lerp(Young, Ripe, Progress));
+			PlotCropMaterials[PlantIndex]->SetVectorParameterValue(TEXT("Color"), bReady ? FLinearColor(0.98f, 0.48f, 0.035f) : FMath::Lerp(FLinearColor(0.12f, 0.55f, 0.18f), FLinearColor(0.25f, 0.66f, 0.20f), Progress));
 		}
 	}
 	for (int32 i = 0; i < FishingBuoys.Num(); ++i)
 	{
-		if (!FishingBuoys[i]) continue;
+		if (!FishingBuoys.IsValidIndex(i) || !FishingBuoys[i] || !FishingTails.IsValidIndex(i) || !FishingTails[i]) continue;
+		const bool bHasFish = View.FishingSpots.IsValidIndex(i) && View.FishingSpots[i].CompletedTick > 0 && !View.FishingSpots[i].OwnerAccount.IsEmpty();
+		FishingBuoys[i]->SetVisibility(bHasFish);
+		FishingTails[i]->SetVisibility(bHasFish);
+		if (!bHasFish) continue;
+		const FTownFishingSpotSnapshot& Spot = View.FishingSpots[i];
+		const bool bReady = NowTick >= Spot.ReadyTick;
 		const float Bob = FMath::Sin(GetWorld()->GetTimeSeconds() * 2.4f + i * 1.7f) * 1.6f;
 		FishingBuoys[i]->SetWorldLocation(TownEconomyRules::GFishingBuoys[i] + FVector(0, 0, 8.0f + Bob));
-		if (BuoyMaterials[i])
-		{
-			// A warm idle buoy; turning gold is a small presentation cue while this owner has a line in the water.
-			FLinearColor Tint(0.95f, 0.30f, 0.14f);
-			if (const ATownPlayerController* PC = Cast<ATownPlayerController>(GetWorld()->GetFirstPlayerController()))
-			{
-				if (PC->GetEconomyView().FishingPhase != ETownFishingPhase::Idle && PC->GetEconomyView().FishingSpot == i)
-				{
-					Tint = PC->GetEconomyView().FishingPhase == ETownFishingPhase::Biting ? FLinearColor(1.0f, 0.86f, 0.18f) : FLinearColor(0.25f, 0.80f, 0.92f);
-				}
-			}
-			BuoyMaterials[i]->SetVectorParameterValue(TEXT("Color"), Tint);
-		}
+		FishingTails[i]->SetWorldLocation(TownEconomyRules::GFishingBuoys[i] + FVector(-27.0f, 0, 8.0f + Bob + 0.6f * FMath::Sin(GetWorld()->GetTimeSeconds() * 5.0f + i)));
+		FishingTails[i]->SetWorldRotation(FRotator(0, 16.0f * FMath::Sin(GetWorld()->GetTimeSeconds() * 4.0f + i), 0));
+		const FLinearColor Tint = bReady ? FLinearColor(1.0f, 0.46f, 0.045f) : FLinearColor(0.28f, 0.42f, 0.46f);
+		if (BuoyMaterials[i]) BuoyMaterials[i]->SetVectorParameterValue(TEXT("Color"), Tint);
+		if (TailMaterials[i]) TailMaterials[i]->SetVectorParameterValue(TEXT("Color"), Tint * 0.86f);
 	}
 }

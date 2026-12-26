@@ -14,12 +14,11 @@
 
 ## 当前必须知道的事实
 
-- **当前默认与已保存关卡**：`/Game/AITown/Maps/L_ToyTown_Residential_v3`，配置见 [DefaultEngine.ini](Config/DefaultEngine.ini)。
-- 地图底层是半径7、169格静态美术场景；运行时已叠加S1/S2测试登录/玩家Pawn/寻路/CharacterMovement移动。P1固定20Hz主循环/权威时钟/20 NPC生命周期。P2/P3 H01农民“阿禾”外部档案、复制状态`AtHome/HeadingToWork/Working/HeadingHome/Blocked`、固定步移动组件（加速160/制动180/转向270°/s/卡住超时）、出工返家寻路、09:30销毁。P4/P5客户端H01暖赭材质+草帽、接触阴影、显示速度驱动Walk/Idle、全部NPC Z=29贴地、按权威时间调整既有日/天空光色板与云影呼吸（P4/P5纯表现）。P6：H02“阿麦”（Messenger/Traveler占位）第二个权威移动NPC；名册顺序H01优先，H02曾从32cm/s三帧刹停等待41tick让H01通过后恢复原路线，最近中心距49.4cm>胶囊半径和24cm。**P7最新玩家经济已确认并实测**：主理人确认只做玩家↔商店、3D世界＋HUD按钮、本服会话内权威；`UTownEconomy`挂在固定步Runtime。初始120金币，7格背包（小麦种/胡萝卜种/小麦/胡萝卜/鲫鱼/鲤鱼/金鳞鱼）；6共享田按20Hz播种生长，小麦60秒收+2、胡萝卜90秒收+3，商店卖6金/份；湖边抛竿等2–4秒咬钩、1.5秒收竿窗口，按70/25/5%出鲫鱼/鲤鱼/金鳞鱼，收购5/8/20金，错过无奖并冷却1.5秒。整轮实测120→152金币、物品清空、幂等重放不重复扣款、主要负例零改动。原S0 NPC谈判仍暂停；H03–H20静止，无NPC生产消费/落盘持久化。
-- [Source/AITown](Source/AITown) 已有 `TownSimClock.h`、`TownWorldRuntime`、`TownGameState`、`TownNpcBase`/`TownNpcPlaceholder`、`TownNpcMovement`、`TownNpcCatalog`、`TownNpcManager`、`TownEconomy`/`TownEconomyVisuals` 等；NPC定义来自 [NpcProfiles.json](Content/AITown/Data/NpcProfiles.json)。已用 `UnrealEditor.exe … -server` + `-game` 验证 S1/S2、P1~P7；**尚无独立 `AITownServer.exe`/Server Target 构建**，无落盘持久化/正式压测/生产账号。H01/H02移动是服务器固定步运动学，不是CharacterMovement/NavMesh AI/RVO，也不是客户端上报；P6只实现固定优先级的两移动者交叉让行，不是通用动态避障；P7经济只在单进程内存。
+- **当前默认与已保存关卡**：`/Game/AITown/Maps/L_ToyTown_Residential_v3`；地图169格静态美术+运行时登录/角色/寻路/CharacterMovement与固定20Hz服务器权威。S1/S2、P1固定步主循环与时钟、P1~P6 NPC生命周期/H01农民日程/H02第二移动者与权威交叉让行均保留并实测；证据原在P6。**P9为最新玩家玩法并取代P7**：无种子直接种水稻；种植/捕鱼各持续3现实秒，服务器状态与Pawn复制驱动种植/捕鱼不同工作动画；完成后生成本人所有的未熟水稻/浮鱼，120现实秒可配置成熟后仅本人即时收取；水稻6、普通鱼5、初始120，背包只2项；NPC本轮未改，无NPC生产消费。详见[P9](docs/02-学习计划/第一阶段/P9-水稻与普通鱼时序生产闭环.md)。
+- [Source/AITown](Source/AITown) 已含 `TownSimClock.h`、`TownWorldRuntime`、`TownGameState`、`TownNpcBase`/`TownNpcPlaceholder`/`TownNpcMovement`/`TownNpcCatalog`、`TownEconomy`/`TownEconomyVisuals`、`TownPlayerPawn`（复制WorkState与工作姿态）、`TownPlayUI`（无种子HUD/商店）及`Tests/TownProductionTest.h`（仅`-TownProductionPlay`本地验收）；NPC档案来自`Content/AITown/Data/NpcProfiles.json`。P9仅在单进程内存，3/3/120秒默认可由服务器`-TownPlantingTicks/-TownFishingTicks/-TownProductWaitTicks`覆盖；尚无独立Server Target/持久化/正式压测；H03–H20与NPC经济未动。
 - 历史关卡 `L_ToyTown_Residential_v2`、`L_ToyTown_MarketDay` 保留作对照，**不要覆盖或删除**。
 - 当前目标：把“玩家一句话能否改变两个 NPC 的交易”做成可验证的玩法，同时产出 **UE 服务端开发** 的学习证据与简历素材。任何方案先问：它是否服务于这个目标？
-- 当前工作基线：P2–P5=`b487e0e`，P6=`30725a5`，均已推送`origin/main`；**P7为最新玩家经济闭环**，记录见[P7玩家种植/捕鱼/商店](docs/02-学习计划/第一阶段/P7-玩家种植捕鱼与商店经济闭环.md)。P6让行证据仍有效。P7仅本服会话内存，重启重置；`UnregisterPlayer`保留记录但重连未专项验收；单客户端完整实测，未双客户端并发/性能压测，余额不足等分支未逐一触发，两次实捕均为鲫鱼（概率代码含三鱼种但未自然抽到稀有档）；没有NPC生产/消费AI、原S0谈判/信任、正式账号/持久化/独立打包。不要让旧“金币/背包仅预览”的说法覆盖P7已实现事实：技能/力/红心仍预览，金币/七格背包已是真实服务器状态。
+- 当前工作基线：P2–P5=`b487e0e`、P6=`30725a5`、P7=`5ad8f11`均已推送；**P9为最新玩家生产闭环**，取代P7的小麦/胡萝卜/随机咬钩/七格背包。P6让行证据仍有效；P9未改H01/H02日程。P9默认时长整轮实测,仅单客户端，边界见记录。金币/背包为真实状态，技能/力/红心仍预览。
 
 ## 红线与工作习惯
 

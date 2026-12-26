@@ -2,8 +2,11 @@
 #include "TownEconomyRules.h"
 #include "TownGameState.h"
 #include "TownPlayerController.h"
+#include "TownPlayerPawn.h"
 #include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerState.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
@@ -13,26 +16,31 @@ namespace
 	{
 		switch (Action)
 		{
-		case ETownEconomyAction::BuyWheatSeed: return TEXT("BuyWheatSeed");
-		case ETownEconomyAction::BuyCarrotSeed: return TEXT("BuyCarrotSeed");
-		case ETownEconomyAction::SellWheat: return TEXT("SellWheat");
-		case ETownEconomyAction::SellCarrot: return TEXT("SellCarrot");
-		case ETownEconomyAction::SellCrucian: return TEXT("SellCrucian");
-		case ETownEconomyAction::SellCarp: return TEXT("SellCarp");
-		case ETownEconomyAction::SellGoldenFish: return TEXT("SellGoldenFish");
-		case ETownEconomyAction::PlantWheat: return TEXT("PlantWheat");
-		case ETownEconomyAction::PlantCarrot: return TEXT("PlantCarrot");
-		case ETownEconomyAction::Harvest: return TEXT("Harvest");
-		case ETownEconomyAction::CastLine: return TEXT("CastLine");
-		case ETownEconomyAction::Reel: return TEXT("Reel");
+		case ETownEconomyAction::BeginPlantRice: return TEXT("BeginPlantRice");
+		case ETownEconomyAction::BeginFishing: return TEXT("BeginFishing");
+		case ETownEconomyAction::CancelWork: return TEXT("CancelWork");
+		case ETownEconomyAction::HarvestRice: return TEXT("HarvestRice");
+		case ETownEconomyAction::CollectFish: return TEXT("CollectFish");
+		case ETownEconomyAction::SellRice: return TEXT("SellRice");
+		case ETownEconomyAction::SellPlainFish: return TEXT("SellPlainFish");
 		default: return TEXT("Unknown");
 		}
 	}
-
+	const TCHAR* WorkName(ETownPlayerWorkState State)
+	{
+		switch (State) { case ETownPlayerWorkState::Planting: return TEXT("Planting"); case ETownPlayerWorkState::Fishing: return TEXT("Fishing"); default: return TEXT("Idle"); }
+	}
 	float Distance2DTo(const ATownPlayerController* PC, const FVector& Point)
 	{
 		const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
 		return Pawn ? static_cast<float>(FVector::Dist2D(Pawn->GetActorLocation(), Point)) : BIG_NUMBER;
+	}
+	void SetPawnWork(ATownPlayerController* PC, ETownPlayerWorkState State)
+	{
+		if (ATownPlayerPawn* Pawn = PC ? Cast<ATownPlayerPawn>(PC->GetPawn()) : nullptr)
+		{
+			Pawn->AuthoritySetWorkState(State);
+		}
 	}
 }
 
@@ -42,26 +50,16 @@ void UTownEconomy::Initialize(UWorld* InWorld, int64 StartGameSeconds)
 	World = InWorld;
 	WorldView = FTownEconomyWorldView();
 	WorldView.Plots.SetNum(TownEconomyRules::NumPlots);
-	for (int32 i = 0; i < WorldView.Plots.Num(); ++i)
-	{
-		WorldView.Plots[i] = FTownPlotSnapshot();
-		WorldView.Plots[i].Crop = ETownCropType::None;
-	}
-	int32 SeedOverride = 0;
-	if (FParse::Value(FCommandLine::Get(), TEXT("TownEconomySeed="), SeedOverride))
-	{
-		Random.Initialize(SeedOverride);
-	}
-	else
-	{
-		Random.Initialize(static_cast<int32>((FPlatformTime::Cycles64() ^ static_cast<uint64>(StartGameSeconds)) & 0x7fffffff));
-	}
+	WorldView.FishingSpots.SetNum(TownEconomyRules::NumFishingSpots);
+	int32 Override = 0;
+	if (FParse::Value(FCommandLine::Get(), TEXT("TownPlantingTicks="), Override) && Override > 0) PlantingTicks = Override;
+	if (FParse::Value(FCommandLine::Get(), TEXT("TownFishingTicks="), Override) && Override > 0) FishingTicks = Override;
+	if (FParse::Value(FCommandLine::Get(), TEXT("TownProductWaitTicks="), Override) && Override > 0) ProductWaitTicks = Override;
 	bInitialized = true;
 	PublishWorld();
-	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=Init plots=%d items=%d startCoins=%d tickHz=20 wheatGrowTicks=%d carrotGrowTicks=%d biteWaitTicks=[%d,%d] hookWindowTicks=%d seed=%d"),
-		TownEconomyRules::NumPlots, TownEconomyRules::NumItems, TownEconomyRules::StartingCoins,
-		TownEconomyRules::WheatGrowTicks, TownEconomyRules::CarrotGrowTicks,
-		TownEconomyRules::BiteWaitMinTicks, TownEconomyRules::BiteWaitMaxTicks, TownEconomyRules::HookWindowTicks, Random.GetCurrentSeed());
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=Init plots=%d fishingSpots=%d items=%d startCoins=%d tickHz=20 plantingTicks=%d fishingTicks=%d productWaitTicks=%d seedlessRice=1"),
+		TownEconomyRules::NumPlots, TownEconomyRules::NumFishingSpots, TownEconomyRules::NumItems, TownEconomyRules::StartingCoins,
+		PlantingTicks, FishingTicks, ProductWaitTicks);
 }
 
 void UTownEconomy::Shutdown()
@@ -74,10 +72,9 @@ void UTownEconomy::Shutdown()
 
 void UTownEconomy::PublishWorld()
 {
-	if (!World) return;
-	if (ATownGameState* GS = World->GetGameState<ATownGameState>())
+	if (World)
 	{
-		GS->ServerPublishEconomySnapshot(WorldView);
+		if (ATownGameState* GS = World->GetGameState<ATownGameState>()) GS->ServerPublishEconomySnapshot(WorldView);
 	}
 }
 
@@ -85,13 +82,9 @@ UTownEconomy::FPlayerRecord* UTownEconomy::FindByOwner(const ATownPlayerControll
 {
 	return const_cast<FPlayerRecord*>(static_cast<const UTownEconomy*>(this)->FindByOwner(PC));
 }
-
 const UTownEconomy::FPlayerRecord* UTownEconomy::FindByOwner(const ATownPlayerController* PC) const
 {
-	for (const FPlayerRecord& Record : Players)
-	{
-		if (Record.Owner.IsValid() && Record.Owner.Get() == PC) return &Record;
-	}
+	for (const FPlayerRecord& Record : Players) if (Record.Owner.IsValid() && Record.Owner.Get() == PC) return &Record;
 	return nullptr;
 }
 
@@ -99,10 +92,7 @@ void UTownEconomy::RegisterPlayer(ATownPlayerController* PC, const FString& Acco
 {
 	if (!PC || AccountKey.IsEmpty()) return;
 	FPlayerRecord* Existing = nullptr;
-	if (const int32* Index = PlayerIndexByKey.Find(AccountKey))
-	{
-		if (Players.IsValidIndex(*Index)) Existing = &Players[*Index];
-	}
+	if (const int32* Index = PlayerIndexByKey.Find(AccountKey)) if (Players.IsValidIndex(*Index)) Existing = &Players[*Index];
 	if (!Existing)
 	{
 		const int32 NewIndex = Players.AddDefaulted();
@@ -111,247 +101,188 @@ void UTownEconomy::RegisterPlayer(ATownPlayerController* PC, const FString& Acco
 		Existing->AccountKey = AccountKey;
 		Existing->View.Coins = TownEconomyRules::StartingCoins;
 		Existing->View.Items.Init(0, TownEconomyRules::NumItems);
-		Existing->View.FishingPhase = ETownFishingPhase::Idle;
-		Existing->View.FishingSpot = INDEX_NONE;
-		Existing->View.LastCatchItem = INDEX_NONE;
 		Existing->View.Revision = 0;
 	}
 	Existing->Owner = PC;
-	// Fishing is an online live action; crops/wallet/inventory remain in the session.
-	Existing->View.FishingPhase = ETownFishingPhase::Idle;
-	Existing->View.FishingSpot = INDEX_NONE;
-	Existing->View.LastCatchItem = INDEX_NONE;
-	Existing->BiteTick = Existing->HookDeadlineTick = Existing->CooldownEndTick = 0;
+	Existing->View.AccountKey = AccountKey;
+	Existing->DisplayName = AccountKey;
+	if (const APlayerState* PS = PC->GetPlayerState<APlayerState>()) if (!PS->GetPlayerName().IsEmpty()) Existing->DisplayName = PS->GetPlayerName();
+	Existing->View.WorkState = ETownPlayerWorkState::Idle;
+	Existing->View.WorkTarget = INDEX_NONE;
+	Existing->View.WorkStartTick = Existing->View.WorkEndTick = 0;
 	PushPlayer(*Existing);
-	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=PLAYER_ENTER key=%s pc=%s coins=%d revision=%d"),
-		*AccountKey, *PC->GetName(), Existing->View.Coins, Existing->View.Revision);
+	SetPawnWork(PC, ETownPlayerWorkState::Idle);
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=PLAYER_ENTER key=%s displayName=%s coins=%d revision=%d"), *AccountKey, *Existing->DisplayName, Existing->View.Coins, Existing->View.Revision);
 }
 
 void UTownEconomy::UnregisterPlayer(ATownPlayerController* PC)
 {
 	FPlayerRecord* Record = FindByOwner(PC);
 	if (!Record) return;
+	if (Record->View.WorkState != ETownPlayerWorkState::Idle)
+	{
+		const bool bPlant = Record->View.WorkState == ETownPlayerWorkState::Planting;
+		const int32 Target = Record->View.WorkTarget;
+		if (bPlant && WorldView.Plots.IsValidIndex(Target) && WorldView.Plots[Target].OwnerAccount == Record->AccountKey) { WorldView.Plots[Target] = FTownPlotSnapshot(); ++WorldView.Revision; PublishWorld(); }
+		if (!bPlant && WorldView.FishingSpots.IsValidIndex(Target) && WorldView.FishingSpots[Target].OwnerAccount == Record->AccountKey && WorldView.FishingSpots[Target].CompletedTick == 0) { WorldView.FishingSpots[Target] = FTownFishingSpotSnapshot(); ++WorldView.Revision; PublishWorld(); }
+		++WorkCancelledCount;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=WORK_CANCELLED key=%s tick=%d action=%s target=%d reason=Disconnected"), *Record->AccountKey, LastServerTick, bPlant ? TEXT("PlantRice") : TEXT("CatchFish"), Target);
+	}
 	Record->Owner = nullptr;
-	Record->View.FishingPhase = ETownFishingPhase::Idle;
-	Record->View.FishingSpot = INDEX_NONE;
-	Record->BiteTick = Record->HookDeadlineTick = Record->CooldownEndTick = 0;
-	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=PLAYER_LEAVE key=%s coins=%d revision=%d sessionRetained=1"),
-		*Record->AccountKey, Record->View.Coins, Record->View.Revision);
+	Record->View.WorkState = ETownPlayerWorkState::Idle;
+	Record->View.WorkTarget = INDEX_NONE;
+	Record->View.WorkStartTick = Record->View.WorkEndTick = 0;
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=PLAYER_LEAVE key=%s coins=%d revision=%d sessionRetained=1"), *Record->AccountKey, Record->View.Coins, Record->View.Revision);
 }
 
 void UTownEconomy::PushPlayer(FPlayerRecord& Record)
 {
-	if (!Record.Owner.IsValid()) return;
-	Record.Owner->ServerApplyEconomyView(Record.View);
+	if (Record.Owner.IsValid()) Record.Owner->ServerApplyEconomyView(Record.View);
 }
-
 FTownEconomyAck UTownEconomy::Accept(FPlayerRecord& Record, const TCHAR* Code, const FString& Message)
 {
-	FTownEconomyAck Ack;
-	Ack.bAccepted = true;
-	Ack.Code = Code;
-	Ack.Message = Message;
-	Ack.Revision = Record.View.Revision;
-	return Ack;
+	FTownEconomyAck Ack; Ack.bAccepted = true; Ack.Code = Code; Ack.Message = Message; Ack.Revision = Record.View.Revision; return Ack;
 }
-
 FTownEconomyAck UTownEconomy::Reject(const TCHAR* Code, const FString& Message, FPlayerRecord& Record)
 {
-	FTownEconomyAck Ack;
-	Ack.bAccepted = false;
-	Ack.Code = Code;
-	Ack.Message = Message;
-	Ack.Revision = Record.View.Revision;
-	return Ack;
+	FTownEconomyAck Ack; Ack.bAccepted = false; Ack.Code = Code; Ack.Message = Message; Ack.Revision = Record.View.Revision; return Ack;
 }
-
 void UTownEconomy::LogAction(const TCHAR* Outcome, const FString& AccountKey, ETownEconomyAction Action, int32 Target, const FTownEconomyAck& Ack) const
 {
-	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=%s key=%s action=%s target=%d accepted=%d code=%s revision=%d deltaCoins=%d itemDelta[%d]=%d message=%s"),
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=%s key=%s action=%s target=%d accepted=%d code=%s revision=%d deltaCoins=%d itemIndex=%d itemDelta=%d message=%s"),
 		Outcome, *AccountKey, ActionName(Action), Target, Ack.bAccepted ? 1 : 0, *Ack.Code, Ack.Revision, Ack.DeltaCoins, Ack.ItemIndex, Ack.DeltaItem, *Ack.Message);
 }
 
 FTownEconomyAck UTownEconomy::HandleAction(ATownPlayerController* PC, ETownEconomyAction Action, int32 TargetIndex, const FGuid& RequestId)
 {
 	FPlayerRecord* Record = FindByOwner(PC);
-	if (!Record)
-	{
-		FTownEconomyAck Ack;
-		Ack.bAccepted = false; Ack.Code = TEXT("NotInTown"); Ack.Message = TEXT("尚未进入小镇");
-		++RejectedCount;
-		return Ack;
-	}
-	if (!RequestId.IsValid())
-	{
-		FTownEconomyAck Ack = Reject(TEXT("InvalidRequest"), TEXT("请求编号无效"), *Record);
-		LogAction(TEXT("ECON_REJECT"), Record->AccountKey, Action, TargetIndex, Ack);
-		return Ack;
-	}
+	if (!Record) { FTownEconomyAck Ack; Ack.Code = TEXT("NotInTown"); Ack.Message = TEXT("尚未进入小镇"); ++RejectedCount; return Ack; }
+	if (!RequestId.IsValid()) { FTownEconomyAck Ack = Reject(TEXT("InvalidRequest"), TEXT("请求编号无效"), *Record); LogAction(TEXT("ECON_REJECT"), Record->AccountKey, Action, TargetIndex, Ack); return Ack; }
 	if (const FTownEconomyAck* Previous = Record->Acks.Find(RequestId))
 	{
 		++ReplayCount;
-		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=ECON_REPLAY key=%s action=%s request=%s originalAccepted=%d code=%s revision=%d noMutation=1"),
-			*Record->AccountKey, ActionName(Action), *RequestId.ToString(EGuidFormats::DigitsWithHyphens), Previous->bAccepted ? 1 : 0, *Previous->Code, Previous->Revision);
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=ECON_REPLAY key=%s action=%s originalAccepted=%d code=%s revision=%d noMutation=1"), *Record->AccountKey, ActionName(Action), Previous->bAccepted ? 1 : 0, *Previous->Code, Previous->Revision);
 		return *Previous;
 	}
-
 	FTownEconomyAck Ack;
-	bool bStateChanged = false;
 	bool bWorldChanged = false;
 	auto Finish = [&](FTownEconomyAck Result)
 	{
-		if (Result.bAccepted)
-		{
-			// Publish after validation and all atomic mutations are complete.
-			PushPlayer(*Record);
-			if (bWorldChanged) PublishWorld();
-			++Record->AcceptedCount;
-			++AcceptedCount;
-		}
-		else
-		{
-			++Record->RejectedCount;
-			++RejectedCount;
-		}
+		if (Result.bAccepted) { PushPlayer(*Record); if (bWorldChanged) PublishWorld(); ++AcceptedCount; }
+		else ++RejectedCount;
 		Record->Acks.Add(RequestId, Result);
-		if (Record->Owner.IsValid())
-		{
-			Record->Owner->ClientEconomyFeedback(Result.Message, Result.bAccepted, Result.Code);
-		}
+		if (Record->Owner.IsValid()) Record->Owner->ClientEconomyFeedback(Result.Message, Result.bAccepted, Result.Code);
 		LogAction(Result.bAccepted ? TEXT("ECON_ACCEPT") : TEXT("ECON_REJECT"), Record->AccountKey, Action, TargetIndex, Result);
 		return Result;
 	};
+	ATownPlayerPawn* TownPawn = Cast<ATownPlayerPawn>(PC->GetPawn());
+	if (!TownPawn) return Finish(Reject(TEXT("NoPawn"), TEXT("角色尚未准备好"), *Record));
+
+	if (Action != ETownEconomyAction::CancelWork && Record->View.WorkState != ETownPlayerWorkState::Idle)
+		return Finish(Reject(TEXT("BusyWorking"), Record->View.WorkState == ETownPlayerWorkState::Planting ? TEXT("正在种植水稻，请先完成或取消") : TEXT("正在捕鱼，请先完成或取消"), *Record));
 
 	switch (Action)
 	{
-	case ETownEconomyAction::BuyWheatSeed:
-	case ETownEconomyAction::BuyCarrotSeed:
+	case ETownEconomyAction::BeginPlantRice:
 	{
-		if (Distance2DTo(PC, TownEconomyRules::GShopPoint) > TownEconomyRules::ShopUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("请到镇中心商店柜台前再买卖"), *Record));
-		const ETownItem Item = Action == ETownEconomyAction::BuyWheatSeed ? ETownItem::WheatSeed : ETownItem::CarrotSeed;
-		const int32 Index = TownEconomyRules::Index(Item);
-		const int32 Price = TownEconomyRules::Def(Item).BuyPrice;
-		if (Record->View.Coins < Price) return Finish(Reject(TEXT("InsufficientCoins"), TEXT("金币不足"), *Record));
-		Record->View.Coins -= Price;
-		Record->View.Items[Index]++;
-		++Record->View.Revision;
-		Ack = Accept(*Record, TEXT("Purchased"), FString::Printf(TEXT("买入%s ×1，花费%d金币"), TownEconomyRules::Def(Item).Name, Price));
-		Ack.DeltaCoins = -Price; Ack.ItemIndex = Index; Ack.DeltaItem = 1;
-		return Finish(Ack);
-	}
-	case ETownEconomyAction::SellWheat:
-	case ETownEconomyAction::SellCarrot:
-	case ETownEconomyAction::SellCrucian:
-	case ETownEconomyAction::SellCarp:
-	case ETownEconomyAction::SellGoldenFish:
-	{
-		if (Distance2DTo(PC, TownEconomyRules::GShopPoint) > TownEconomyRules::ShopUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("请到镇中心商店柜台前再买卖"), *Record));
-		ETownItem Item = ETownItem::Wheat;
-		switch (Action)
-		{
-		case ETownEconomyAction::SellWheat: Item = ETownItem::Wheat; break;
-		case ETownEconomyAction::SellCarrot: Item = ETownItem::Carrot; break;
-		case ETownEconomyAction::SellCrucian: Item = ETownItem::Crucian; break;
-		case ETownEconomyAction::SellCarp: Item = ETownItem::Carp; break;
-		default: Item = ETownItem::GoldenFish; break;
-		}
-		const int32 Index = TownEconomyRules::Index(Item);
-		const int32 Price = TownEconomyRules::Def(Item).SellPrice;
-		if (Record->View.Items[Index] <= 0) return Finish(Reject(TEXT("NoItem"), FString::Printf(TEXT("背包里没有%s可卖"), TownEconomyRules::Def(Item).Name), *Record));
-		Record->View.Items[Index]--;
-		Record->View.Coins += Price;
-		++Record->View.Revision;
-		Ack = Accept(*Record, TEXT("Sold"), FString::Printf(TEXT("卖出%s ×1，获得%d金币"), TownEconomyRules::Def(Item).Name, Price));
-		Ack.DeltaCoins = Price; Ack.ItemIndex = Index; Ack.DeltaItem = -1;
-		return Finish(Ack);
-	}
-	case ETownEconomyAction::PlantWheat:
-	case ETownEconomyAction::PlantCarrot:
-	{
+		if (Record->View.WorkState != ETownPlayerWorkState::Idle) return Finish(Reject(TEXT("BusyWorking"), TEXT("双手正忙"), *Record));
 		if (!WorldView.Plots.IsValidIndex(TargetIndex)) return Finish(Reject(TEXT("InvalidTarget"), TEXT("没有这块田"), *Record));
-		const FVector PlotPosition = TownEconomyRules::GPlotLocations[TargetIndex];
-		if (Distance2DTo(PC, PlotPosition) > TownEconomyRules::PlotUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("离这块田太远了"), *Record));
+		if (Distance2DTo(PC, TownEconomyRules::GPlotLocations[TargetIndex]) > TownEconomyRules::PlotUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("离这块田太远了"), *Record));
 		FTownPlotSnapshot& Plot = WorldView.Plots[TargetIndex];
-		if (Plot.Crop != ETownCropType::None) return Finish(Reject(TEXT("PlotOccupied"), TEXT("这块田已经种着作物"), *Record));
-		const ETownItem Seed = Action == ETownEconomyAction::PlantWheat ? ETownItem::WheatSeed : ETownItem::CarrotSeed;
-		const int32 SeedIndex = TownEconomyRules::Index(Seed);
-		if (Record->View.Items[SeedIndex] <= 0) return Finish(Reject(TEXT("NoSeed"), FString::Printf(TEXT("没有%s，请先到商店购买"), TownEconomyRules::Def(Seed).Name), *Record));
-		const bool bWheat = Action == ETownEconomyAction::PlantWheat;
-		Record->View.Items[SeedIndex]--;
-		Plot.Crop = bWheat ? ETownCropType::Wheat : ETownCropType::Carrot;
-		// StartedTick/MatureTick are assigned from the global fixed tick passed to TickEconomy cached in LastServerTick.
-		Plot.StartedTick = LastServerTick;
-		Plot.MatureTick = LastServerTick + (bWheat ? TownEconomyRules::WheatGrowTicks : TownEconomyRules::CarrotGrowTicks);
-		++WorldView.Revision;
-		Plot.Revision = WorldView.Revision;
-		++Record->View.Revision;
+		if (Plot.Crop != ETownProductType::None) return Finish(Reject(TEXT("PlotOccupied"), TEXT("这块田已经种着水稻"), *Record));
+		if (!Plot.OwnerAccount.IsEmpty()) return Finish(Reject(TEXT("PlotReserved"), FString::Printf(TEXT("%s正在这块田种植"), *Plot.OwnerDisplayName), *Record));
+		Plot = FTownPlotSnapshot();
+		Plot.OwnerAccount = Record->AccountKey; Plot.OwnerDisplayName = Record->DisplayName;
+		++WorldView.Revision; Plot.Revision = WorldView.Revision;
+		Record->View.WorkState = ETownPlayerWorkState::Planting; Record->View.WorkTarget = TargetIndex;
+		Record->View.WorkStartTick = LastServerTick; Record->View.WorkEndTick = LastServerTick + PlantingTicks;
+		Record->WorkOrigin = TownPawn->GetActorLocation(); ++Record->View.Revision;
+		TownPawn->GetCharacterMovement()->StopMovementImmediately(); SetPawnWork(PC, ETownPlayerWorkState::Planting);
 		bWorldChanged = true;
-		Ack = Accept(*Record, TEXT("Planted"), FString::Printf(TEXT("在%d号田播下%s种子"), TargetIndex + 1, bWheat ? TEXT("小麦") : TEXT("胡萝卜")));
-		Ack.ItemIndex = SeedIndex; Ack.DeltaItem = -1;
-		return Finish(Ack);
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=WORK_STARTED key=%s tick=%d action=PlantRice target=%d endTick=%d durationTicks=%d noSeedCost=1"), *Record->AccountKey, LastServerTick, TargetIndex, Record->View.WorkEndTick, PlantingTicks);
+		return Finish(Accept(*Record, TEXT("WorkStarted"), FString::Printf(TEXT("开始种植水稻（%.1f秒），完成后生成未熟稻苗"), PlantingTicks / 20.0f)));
 	}
-	case ETownEconomyAction::Harvest:
+	case ETownEconomyAction::BeginFishing:
 	{
-		if (!WorldView.Plots.IsValidIndex(TargetIndex)) return Finish(Reject(TEXT("InvalidTarget"), TEXT("没有这块田"), *Record));
-		const FVector PlotPosition = TownEconomyRules::GPlotLocations[TargetIndex];
-		if (Distance2DTo(PC, PlotPosition) > TownEconomyRules::PlotUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("离这块田太远了"), *Record));
-		FTownPlotSnapshot& Plot = WorldView.Plots[TargetIndex];
-		if (Plot.Crop == ETownCropType::None) return Finish(Reject(TEXT("NothingToHarvest"), TEXT("这块田还没有作物"), *Record));
-		if (LastServerTick < Plot.MatureTick) return Finish(Reject(TEXT("NotMature"), FString::Printf(TEXT("作物还没成熟，还需%.1f秒"), (Plot.MatureTick - LastServerTick) / 20.0f), *Record));
-		const bool bWheat = Plot.Crop == ETownCropType::Wheat;
-		const ETownItem Produce = bWheat ? ETownItem::Wheat : ETownItem::Carrot;
-		const int32 Yield = bWheat ? TownEconomyRules::WheatYield : TownEconomyRules::CarrotYield;
-		const int32 ItemIndex = TownEconomyRules::Index(Produce);
-		Record->View.Items[ItemIndex] += Yield;
-		Plot.Crop = ETownCropType::None;
-		Plot.StartedTick = 0; Plot.MatureTick = 0;
-		++WorldView.Revision;
-		Plot.Revision = WorldView.Revision;
-		++Record->View.Revision;
-		bWorldChanged = true;
-		Ack = Accept(*Record, TEXT("Harvested"), FString::Printf(TEXT("收获%s ×%d，已放入背包"), TownEconomyRules::Def(Produce).Name, Yield));
-		Ack.ItemIndex = ItemIndex; Ack.DeltaItem = Yield;
-		return Finish(Ack);
-	}
-	case ETownEconomyAction::CastLine:
-	{
-		if (!TownEconomyRules::GFishingStands || TargetIndex < 0 || TargetIndex >= TownEconomyRules::NumFishingSpots) return Finish(Reject(TEXT("InvalidTarget"), TEXT("那里不能钓鱼"), *Record));
+		if (!WorldView.FishingSpots.IsValidIndex(TargetIndex)) return Finish(Reject(TEXT("InvalidTarget"), TEXT("没有这个钓点"), *Record));
 		if (Distance2DTo(PC, TownEconomyRules::GFishingStands[TargetIndex]) > TownEconomyRules::FishingUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("离这个钓点太远了"), *Record));
-		if (Record->View.FishingPhase != ETownFishingPhase::Idle) return Finish(Reject(TEXT("BusyFishing"), TEXT("已经抛竿了，先专注眼前这条鱼"), *Record));
-		Record->View.FishingPhase = ETownFishingPhase::Waiting;
-		Record->View.FishingSpot = TargetIndex;
-		Record->View.LastCatchItem = INDEX_NONE;
-		Record->BiteTick = LastServerTick + TownEconomyRules::BiteWaitMinTicks + Random.RandHelper(TownEconomyRules::BiteWaitMaxTicks - TownEconomyRules::BiteWaitMinTicks + 1);
-		Record->HookDeadlineTick = 0;
-		++Record->View.Revision;
-		Ack = Accept(*Record, TEXT("Cast"), TEXT("抛竿成功，等待鱼儿咬钩…"));
-		Ack.ItemIndex = INDEX_NONE;
-		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=FISH_CAST key=%s tick=%d spot=%d scheduledBiteTick=%d waitTicks=%d"),
-			*Record->AccountKey, LastServerTick, TargetIndex, Record->BiteTick, Record->BiteTick - LastServerTick);
-		return Finish(Ack);
+		FTownFishingSpotSnapshot& Spot = WorldView.FishingSpots[TargetIndex];
+		if (!Spot.OwnerAccount.IsEmpty() && Spot.CompletedTick > 0) return Finish(Reject(TEXT("FishAlreadyThere"), FString::Printf(TEXT("水面有%s的鱼获，钓点正被占用"), *Spot.OwnerDisplayName), *Record));
+		if (!Spot.OwnerAccount.IsEmpty()) return Finish(Reject(TEXT("SpotBusy"), FString::Printf(TEXT("%s正在这里捕鱼"), *Spot.OwnerDisplayName), *Record));
+		Spot = FTownFishingSpotSnapshot(); Spot.OwnerAccount = Record->AccountKey; Spot.OwnerDisplayName = Record->DisplayName;
+		++WorldView.Revision; Spot.Revision = WorldView.Revision;
+		Record->View.WorkState = ETownPlayerWorkState::Fishing; Record->View.WorkTarget = TargetIndex;
+		Record->View.WorkStartTick = LastServerTick; Record->View.WorkEndTick = LastServerTick + FishingTicks;
+		Record->WorkOrigin = TownPawn->GetActorLocation(); ++Record->View.Revision;
+		TownPawn->GetCharacterMovement()->StopMovementImmediately(); SetPawnWork(PC, ETownPlayerWorkState::Fishing);
+		bWorldChanged = true;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=WORK_STARTED key=%s tick=%d action=CatchFish target=%d endTick=%d durationTicks=%d baitCost=none"), *Record->AccountKey, LastServerTick, TargetIndex, Record->View.WorkEndTick, FishingTicks);
+		return Finish(Accept(*Record, TEXT("WorkStarted"), FString::Printf(TEXT("开始捕鱼（%.1f秒），完成后水面出现未熟鱼获"), FishingTicks / 20.0f)));
 	}
-	case ETownEconomyAction::Reel:
+	case ETownEconomyAction::CancelWork:
 	{
-		if (Record->View.FishingPhase == ETownFishingPhase::Waiting) return Finish(Reject(TEXT("NotBiting"), TEXT("还没咬钩，别急着收竿"), *Record));
-		if (Record->View.FishingPhase != ETownFishingPhase::Biting) return Finish(Reject(TEXT("NotFishing"), TEXT("现在没有鱼咬钩"), *Record));
-		if (LastServerTick > Record->HookDeadlineTick) return Finish(Reject(TEXT("TooLate"), TEXT("收竿晚了，鱼跑了"), *Record));
-		const int32 Roll = Random.RandRange(1, 100);
-		const ETownItem Catch = Roll <= 70 ? ETownItem::Crucian : (Roll <= 95 ? ETownItem::Carp : ETownItem::GoldenFish);
-		const int32 CatchIndex = TownEconomyRules::Index(Catch);
-		Record->View.Items[CatchIndex]++;
-		Record->View.FishingPhase = ETownFishingPhase::Cooldown;
-		Record->View.FishingSpot = INDEX_NONE;
-		Record->View.LastCatchItem = CatchIndex;
-		Record->CooldownEndTick = LastServerTick + TownEconomyRules::ReelCooldownTicks;
-		++Record->View.Revision;
-		Ack = Accept(*Record, TEXT("Caught"), FString::Printf(TEXT("钓到%s！已放入背包，商店收购价%d金币"), TownEconomyRules::Def(Catch).Name, TownEconomyRules::Def(Catch).SellPrice));
-		Ack.ItemIndex = CatchIndex; Ack.DeltaItem = 1;
-		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=FISH_CAUGHT key=%s tick=%d hookWindowTicks=%d roll=%d item=%s price=%d cooldownEndTick=%d"),
-			*Record->AccountKey, LastServerTick, Record->HookDeadlineTick - Record->BiteTick, Roll, TownEconomyRules::Def(Catch).Name, TownEconomyRules::Def(Catch).SellPrice, Record->CooldownEndTick);
+		const ETownPlayerWorkState Previous = Record->View.WorkState;
+		if (Previous == ETownPlayerWorkState::Idle) return Finish(Reject(TEXT("NothingToCancel"), TEXT("现在没有正在进行的工作"), *Record));
+		const int32 Target = Record->View.WorkTarget;
+		if (Previous == ETownPlayerWorkState::Planting)
+		{
+			if (WorldView.Plots.IsValidIndex(Target) && WorldView.Plots[Target].OwnerAccount == Record->AccountKey)
+			{
+				WorldView.Plots[Target] = FTownPlotSnapshot(); ++WorldView.Revision; WorldView.Plots[Target].Revision = WorldView.Revision; bWorldChanged = true;
+			}
+		}
+		else if (WorldView.FishingSpots.IsValidIndex(Target) && WorldView.FishingSpots[Target].OwnerAccount == Record->AccountKey && WorldView.FishingSpots[Target].CompletedTick == 0)
+		{
+			WorldView.FishingSpots[Target] = FTownFishingSpotSnapshot(); ++WorldView.Revision; WorldView.FishingSpots[Target].Revision = WorldView.Revision; bWorldChanged = true;
+		}
+		Record->View.WorkState = ETownPlayerWorkState::Idle; Record->View.WorkTarget = INDEX_NONE; Record->View.WorkStartTick = Record->View.WorkEndTick = 0; ++Record->View.Revision;
+		SetPawnWork(PC, ETownPlayerWorkState::Idle); ++WorkCancelledCount;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=WORK_CANCELLED key=%s tick=%d action=%s target=%d reason=ClientCancel producedNothing=1"), *Record->AccountKey, LastServerTick, Previous == ETownPlayerWorkState::Planting ? TEXT("PlantRice") : TEXT("CatchFish"), Target);
+		return Finish(Accept(*Record, TEXT("Cancelled"), Previous == ETownPlayerWorkState::Planting ? TEXT("已取消种植，本次没有水稻产出") : TEXT("已取消捕鱼，本次没有鱼获")));
+	}
+	case ETownEconomyAction::HarvestRice:
+	{
+		if (!WorldView.Plots.IsValidIndex(TargetIndex)) return Finish(Reject(TEXT("InvalidTarget"), TEXT("没有这块田"), *Record));
+		FTownPlotSnapshot& Plot = WorldView.Plots[TargetIndex];
+		if (Plot.Crop != ETownProductType::Rice || Plot.OwnerAccount.IsEmpty()) return Finish(Reject(TEXT("NothingToHarvest"), TEXT("这里没有可收获的水稻"), *Record));
+		if (Plot.OwnerAccount != Record->AccountKey) return Finish(Reject(TEXT("NotOwner"), FString::Printf(TEXT("这是%s种的水稻，只有种植者本人能收获"), *Plot.OwnerDisplayName), *Record));
+		if (LastServerTick < Plot.ReadyTick) return Finish(Reject(TEXT("NotReady"), FString::Printf(TEXT("水稻尚未成熟，还需%.1f秒"), (Plot.ReadyTick - LastServerTick) / 20.0f), *Record));
+		if (Distance2DTo(PC, TownEconomyRules::GPlotLocations[TargetIndex]) > TownEconomyRules::PlotUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("离自己种的水稻太远了"), *Record));
+		Plot = FTownPlotSnapshot(); ++WorldView.Revision; WorldView.Plots[TargetIndex].Revision = WorldView.Revision;
+		Record->View.Items[TownEconomyRules::Index(ETownItem::Rice)] += 1; ++Record->View.Revision; bWorldChanged = true;
+		Ack = Accept(*Record, TEXT("Harvested"), TEXT("收获水稻 ×1，已放入背包")); Ack.ItemIndex = 0; Ack.DeltaItem = 1;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=RICE_HARVESTED key=%s tick=%d plot=%d ownerVerified=1 yield=1"), *Record->AccountKey, LastServerTick, TargetIndex);
 		return Finish(Ack);
 	}
-	default:
-		return Finish(Reject(TEXT("UnknownAction"), TEXT("未知操作"), *Record));
+	case ETownEconomyAction::CollectFish:
+	{
+		if (!WorldView.FishingSpots.IsValidIndex(TargetIndex)) return Finish(Reject(TEXT("InvalidTarget"), TEXT("没有这个钓点"), *Record));
+		FTownFishingSpotSnapshot& Spot = WorldView.FishingSpots[TargetIndex];
+		if (Spot.OwnerAccount.IsEmpty()) return Finish(Reject(TEXT("NothingToCollect"), TEXT("水面没有鱼获"), *Record));
+		if (Spot.CompletedTick <= 0) return Finish(Reject(TEXT("NotReady"), TEXT("还在捕鱼，尚未产生鱼获"), *Record));
+		if (Spot.OwnerAccount != Record->AccountKey) return Finish(Reject(TEXT("NotOwner"), FString::Printf(TEXT("这是%s钓到的鱼，只有本人能收取"), *Spot.OwnerDisplayName), *Record));
+		if (LastServerTick < Spot.ReadyTick) return Finish(Reject(TEXT("NotReady"), FString::Printf(TEXT("普通鱼还没到可收取时间，还需%.1f秒"), (Spot.ReadyTick - LastServerTick) / 20.0f), *Record));
+		if (Distance2DTo(PC, TownEconomyRules::GFishingStands[TargetIndex]) > TownEconomyRules::FishingUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("离自己的鱼获太远了"), *Record));
+		Spot = FTownFishingSpotSnapshot(); ++WorldView.Revision; WorldView.FishingSpots[TargetIndex].Revision = WorldView.Revision;
+		Record->View.Items[TownEconomyRules::Index(ETownItem::PlainFish)] += 1; ++Record->View.Revision; bWorldChanged = true;
+		Ack = Accept(*Record, TEXT("Collected"), TEXT("收取普通鱼 ×1，已放入背包")); Ack.ItemIndex = 1; Ack.DeltaItem = 1;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=FISH_COLLECTED key=%s tick=%d spot=%d ownerVerified=1 yield=1"), *Record->AccountKey, LastServerTick, TargetIndex);
+		return Finish(Ack);
+	}
+	case ETownEconomyAction::SellRice:
+	case ETownEconomyAction::SellPlainFish:
+	{
+		if (Distance2DTo(PC, TownEconomyRules::GShopPoint) > TownEconomyRules::ShopUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("请到镇中心商店柜台前再出售"), *Record));
+		const ETownItem Item = Action == ETownEconomyAction::SellRice ? ETownItem::Rice : ETownItem::PlainFish;
+		const int32 ItemIndex = TownEconomyRules::Index(Item);
+		if (Record->View.Items[ItemIndex] <= 0) return Finish(Reject(TEXT("NoItem"), FString::Printf(TEXT("背包里没有%s可卖"), TownEconomyRules::Def(Item).Name), *Record));
+		const int32 Price = TownEconomyRules::Def(Item).SellPrice;
+		Record->View.Items[ItemIndex]--; Record->View.Coins += Price; ++Record->View.Revision;
+		Ack = Accept(*Record, TEXT("Sold"), FString::Printf(TEXT("卖出%s ×1，获得%d金币"), TownEconomyRules::Def(Item).Name, Price));
+		Ack.DeltaCoins = Price; Ack.ItemIndex = ItemIndex; Ack.DeltaItem = -1;
+		return Finish(Ack);
+	}
+	default: return Finish(Reject(TEXT("UnknownAction"), TEXT("未知操作"), *Record));
 	}
 }
 
@@ -361,53 +292,58 @@ void UTownEconomy::TickEconomy(int64 ServerTick)
 	if (!bInitialized) return;
 	for (FPlayerRecord& Record : Players)
 	{
-		if (Record.View.FishingPhase == ETownFishingPhase::Waiting && LastServerTick >= Record.BiteTick)
+		if (Record.View.WorkState == ETownPlayerWorkState::Idle || !Record.Owner.IsValid()) continue;
+		ATownPlayerController* PC = Record.Owner.Get();
+		const ATownPlayerPawn* Pawn = Cast<ATownPlayerPawn>(PC->GetPawn());
+		const bool bPlant = Record.View.WorkState == ETownPlayerWorkState::Planting;
+		const int32 Target = Record.View.WorkTarget;
+		const float DriftCm = Pawn ? static_cast<float>(FVector::Dist2D(Pawn->GetActorLocation(), Record.WorkOrigin)) : BIG_NUMBER;
+		if (!Pawn || DriftCm > TownEconomyRules::WorkMoveCancelCm)
 		{
-			Record.View.FishingPhase = ETownFishingPhase::Biting;
-			Record.HookDeadlineTick = Record.BiteTick + TownEconomyRules::HookWindowTicks;
-			++Record.View.Revision;
-			if (Record.Owner.IsValid())
+			if (bPlant && WorldView.Plots.IsValidIndex(Target) && WorldView.Plots[Target].OwnerAccount == Record.AccountKey) { WorldView.Plots[Target] = FTownPlotSnapshot(); ++WorldView.Revision; WorldView.Plots[Target].Revision = WorldView.Revision; }
+			if (!bPlant && WorldView.FishingSpots.IsValidIndex(Target) && WorldView.FishingSpots[Target].OwnerAccount == Record.AccountKey && WorldView.FishingSpots[Target].CompletedTick == 0) { WorldView.FishingSpots[Target] = FTownFishingSpotSnapshot(); ++WorldView.Revision; WorldView.FishingSpots[Target].Revision = WorldView.Revision; }
+			const ETownPlayerWorkState Previous = Record.View.WorkState;
+			Record.View.WorkState = ETownPlayerWorkState::Idle; Record.View.WorkTarget = INDEX_NONE; Record.View.WorkStartTick = Record.View.WorkEndTick = 0; ++Record.View.Revision;
+			SetPawnWork(PC, ETownPlayerWorkState::Idle); ++WorkCancelledCount;
+			PC->ClientEconomyFeedback(TEXT("移动打断了工作，本次没有产出"), false, TEXT("MovedCancelled"));
+			PushPlayer(Record); PublishWorld();
+			UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=WORK_CANCELLED key=%s tick=%d action=%s target=%d reason=Moved driftCm=%.2f producedNothing=1"), *Record.AccountKey, LastServerTick, Previous == ETownPlayerWorkState::Planting ? TEXT("PlantRice") : TEXT("CatchFish"), Target, DriftCm);
+			continue;
+		}
+		if (LastServerTick < Record.View.WorkEndTick) continue;
+		if (bPlant)
+		{
+			if (!WorldView.Plots.IsValidIndex(Target) || WorldView.Plots[Target].OwnerAccount != Record.AccountKey || WorldView.Plots[Target].Crop != ETownProductType::None)
 			{
-				Record.Owner->ClientEconomyFeedback(TEXT("鱼咬钩了！快收竿！"), true, TEXT("Bite"));
+				// Defensive: reservation vanished unexpectedly. Never create an unowned product.
+				Record.View.WorkState = ETownPlayerWorkState::Idle; Record.View.WorkTarget = INDEX_NONE; Record.View.WorkStartTick = Record.View.WorkEndTick = 0; ++Record.View.Revision; SetPawnWork(PC, ETownPlayerWorkState::Idle); PushPlayer(Record);
+				continue;
 			}
-			PushPlayer(Record);
-			UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=FISH_BITE key=%s tick=%d deadlineTick=%d hookWindowTicks=%d"),
-				*Record.AccountKey, LastServerTick, Record.HookDeadlineTick, TownEconomyRules::HookWindowTicks);
+			FTownPlotSnapshot& Plot = WorldView.Plots[Target];
+			Plot.Crop = ETownProductType::Rice; Plot.CompletedTick = LastServerTick; Plot.ReadyTick = LastServerTick + ProductWaitTicks;
+			++WorldView.Revision; Plot.Revision = WorldView.Revision;
+			UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=WORK_COMPLETED key=%s tick=%d action=PlantRice target=%d product=UnripeRice owner=%s readyTick=%d waitTicks=%d seedDeducted=0"), *Record.AccountKey, LastServerTick, Target, *Record.DisplayName, Plot.ReadyTick, ProductWaitTicks);
 		}
-		else if (Record.View.FishingPhase == ETownFishingPhase::Biting && LastServerTick > Record.HookDeadlineTick)
+		else
 		{
-			Record.View.FishingPhase = ETownFishingPhase::Cooldown;
-			Record.View.FishingSpot = INDEX_NONE;
-			Record.View.LastCatchItem = INDEX_NONE;
-			Record.CooldownEndTick = LastServerTick + TownEconomyRules::ReelCooldownTicks;
-			++Record.View.Revision;
-			if (Record.Owner.IsValid())
+			if (!WorldView.FishingSpots.IsValidIndex(Target) || WorldView.FishingSpots[Target].OwnerAccount != Record.AccountKey || WorldView.FishingSpots[Target].CompletedTick != 0)
 			{
-				Record.Owner->ClientEconomyFeedback(TEXT("收竿晚了，鱼跑了…"), false, TEXT("Escaped"));
+				Record.View.WorkState = ETownPlayerWorkState::Idle; Record.View.WorkTarget = INDEX_NONE; Record.View.WorkStartTick = Record.View.WorkEndTick = 0; ++Record.View.Revision; SetPawnWork(PC, ETownPlayerWorkState::Idle); PushPlayer(Record);
+				continue;
 			}
-			PushPlayer(Record);
-			UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=FISH_ESCAPED key=%s tick=%d deadlineTick=%d cooldownEndTick=%d reason=MissedHookWindow"),
-				*Record.AccountKey, LastServerTick, Record.HookDeadlineTick, Record.CooldownEndTick);
+			FTownFishingSpotSnapshot& Spot = WorldView.FishingSpots[Target];
+			Spot.CompletedTick = LastServerTick; Spot.ReadyTick = LastServerTick + ProductWaitTicks;
+			++WorldView.Revision; Spot.Revision = WorldView.Revision;
+			UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=WORK_COMPLETED key=%s tick=%d action=CatchFish target=%d product=UnripePlainFish owner=%s readyTick=%d waitTicks=%d"), *Record.AccountKey, LastServerTick, Target, *Record.DisplayName, Spot.ReadyTick, ProductWaitTicks);
 		}
-		else if (Record.View.FishingPhase == ETownFishingPhase::Cooldown && LastServerTick >= Record.CooldownEndTick)
-		{
-			Record.View.FishingPhase = ETownFishingPhase::Idle;
-			Record.View.LastCatchItem = INDEX_NONE;
-			++Record.View.Revision;
-			PushPlayer(Record);
-		}
+		Record.View.WorkState = ETownPlayerWorkState::Idle; Record.View.WorkTarget = INDEX_NONE; Record.View.WorkStartTick = Record.View.WorkEndTick = 0; ++Record.View.Revision;
+		SetPawnWork(PC, ETownPlayerWorkState::Idle); ++WorkCompletedCount;
+		PushPlayer(Record); PublishWorld();
 	}
 }
 
 bool UTownEconomy::GetPlayerViewCopy(const FString& AccountKey, FTownPlayerEconomyView& OutView) const
 {
-	if (const int32* Index = PlayerIndexByKey.Find(AccountKey))
-	{
-		if (Players.IsValidIndex(*Index))
-		{
-			OutView = Players[*Index].View;
-			return true;
-		}
-	}
+	if (const int32* Index = PlayerIndexByKey.Find(AccountKey)) if (Players.IsValidIndex(*Index)) { OutView = Players[*Index].View; return true; }
 	return false;
 }

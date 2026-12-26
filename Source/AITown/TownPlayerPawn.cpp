@@ -70,6 +70,7 @@ void ATownPlayerPawn::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(ATownPlayerPawn, bCape);
+	DOREPLIFETIME(ATownPlayerPawn, WorkState);
 }
 
 void ATownPlayerPawn::ApplyLook()
@@ -79,9 +80,62 @@ void ATownPlayerPawn::ApplyLook()
 	GetMesh()->PlayAnimation(bWalking ? Walk : Idle, true);
 }
 
+void ATownPlayerPawn::AuthoritySetWorkState(ETownPlayerWorkState NewState)
+{
+	if (!HasAuthority() || WorkState == NewState) return;
+	WorkState = NewState;
+	WorkAnimTime = 0.0f;
+	OnRep_WorkState();
+	UE_LOG(LogTemp, Display, TEXT("[Town][Work][Pawn] pawn=%s state=%s"), *GetName(), *UEnum::GetValueAsString(WorkState));
+}
+
+void ATownPlayerPawn::OnRep_WorkState()
+{
+	WorkAnimTime = 0.0f;
+	bWorkPoseActive = false;
+	ApplyLook();
+	UE_LOG(LogTemp, Display, TEXT("[Town][Work][Pose] pawn=%s local=%d replicatedState=%s"), *GetName(), IsLocallyControlled() ? 1 : 0, *UEnum::GetValueAsString(WorkState));
+}
+
 void ATownPlayerPawn::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (GetNetMode() != NM_DedicatedServer)
+	{
+		if (WorkState == ETownPlayerWorkState::Idle)
+		{
+			if (bWorkPoseActive)
+			{
+				GetMesh()->SetRelativeLocation(FVector(0, 0, -29));
+				GetMesh()->SetRelativeRotation(FRotator(0, -90, 0));
+				bWorkPoseActive = false;
+				GetMesh()->PlayAnimation(Idle, true);
+			}
+		}
+		else
+		{
+			WorkAnimTime += DeltaSeconds;
+			const float T = WorkAnimTime;
+			if (!bWorkPoseActive)
+			{
+				bWorkPoseActive = true;
+				bWalking = false;
+				GetMesh()->PlayAnimation(Idle, true);
+			}
+			if (WorkState == ETownPlayerWorkState::Planting)
+			{
+				// Bent-over hoeing/sowing pump, visibly different from the upright fishing pull.
+				GetMesh()->SetRelativeRotation(FRotator(-27.0f + 10.0f * FMath::Sin(T * 8.0f), -90.0f + 12.0f * FMath::Sin(T * 4.0f), 0.0f));
+				GetMesh()->SetRelativeLocation(FVector(0, 0, -31.0f + 2.5f * FMath::Sin(T * 8.0f)));
+			}
+			else
+			{
+				// Side-to-side rod-hauling sway with a forward lean and slower cadence.
+				GetMesh()->SetRelativeRotation(FRotator(12.0f + 10.0f * FMath::Sin(T * 5.0f), -90.0f + 24.0f * FMath::Sin(T * 3.2f), 0.0f));
+				GetMesh()->SetRelativeLocation(FVector(0, 0, -29.0f + 3.5f * FMath::Cos(T * 6.4f)));
+			}
+		}
+	}
 	const bool bMoving = GetVelocity().SizeSquared2D() > 4;
 	if (bWalking == bMoving) return;
 	bWalking = bMoving;

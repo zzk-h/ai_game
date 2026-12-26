@@ -1,6 +1,6 @@
 #include "TownPlayerController.h"
 #include "Tests/TownEntryTest.h"
-#include "Tests/TownEconomyTest.h"
+#include "Tests/TownProductionTest.h"
 #include "TownGameModeBase.h"
 #include "TownWalkMap.h"
 #include "TownEconomy.h"
@@ -78,7 +78,7 @@ void ATownPlayerController::BeginPlay()
 	}
 #if WITH_DEV_AUTOMATION_TESTS
 	FTownEntryTest::Start(*this);
-	FTownEconomyTest::Start(*this);
+	FTownProductionTest::Start(*this);
 #endif
 }
 
@@ -244,12 +244,19 @@ void ATownPlayerController::SetupInputComponent()
 	InputComponent->BindKey(EKeys::B, IE_Pressed, this, &ATownPlayerController::ToggleBag);
 	InputComponent->BindKey(EKeys::F, IE_Pressed, this, &ATownPlayerController::ToggleShop);
 	InputComponent->BindKey(EKeys::E, IE_Pressed, this, &ATownPlayerController::PrimaryEconomyInteract);
-	InputComponent->BindKey(EKeys::One, IE_Pressed, this, &ATownPlayerController::SelectWheat);
-	InputComponent->BindKey(EKeys::Two, IE_Pressed, this, &ATownPlayerController::SelectCarrot);
+	InputComponent->BindKey(EKeys::X, IE_Pressed, this, &ATownPlayerController::CancelWork);
 }
 
 void ATownPlayerController::GroundClick()
 {
+	if (IsWorkActive())
+	{
+		BeginEconomyAction(ETownEconomyAction::CancelWork);
+		EconomyNotice = TEXT("移动打断了工作，本次没有产出");
+		bEconomyNoticeSuccess = false;
+		EconomyNoticeUntil = FPlatformTime::Seconds() + 2.2;
+		return;
+	}
 	float X, Y;
 	if (GetMousePosition(X,Y)) RouteFromScreen(X,Y);
 }
@@ -287,6 +294,11 @@ void ATownPlayerController::PlayerTick(float DeltaTime)
 	{
 		bShopOpen = false;
 	}
+	if (IsWorkActive())
+	{
+		Route.Reset();
+		return;
+	}
 	if (Route.IsEmpty()) return;
 	const FVector Location = GetPawn()->GetActorLocation();
 	while (!Route.IsEmpty() && FVector::DistSquared2D(Location,Route[0]) < 36)
@@ -311,20 +323,16 @@ void ATownPlayerController::ServerApplyEconomyView(const FTownPlayerEconomyView&
 
 void ATownPlayerController::OnRep_EconomyView()
 {
-	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Client] event=VIEW_SYNC coins=%d seeds=(%d,%d) goods=(%d,%d) fish=(%d,%d,%d) phase=%s revision=%d"),
-		EconomyView.Coins,
-		EconomyView.Items.IsValidIndex(0) ? EconomyView.Items[0] : -1,
-		EconomyView.Items.IsValidIndex(1) ? EconomyView.Items[1] : -1,
-		EconomyView.Items.IsValidIndex(2) ? EconomyView.Items[2] : -1,
-		EconomyView.Items.IsValidIndex(3) ? EconomyView.Items[3] : -1,
-		EconomyView.Items.IsValidIndex(4) ? EconomyView.Items[4] : -1,
-		EconomyView.Items.IsValidIndex(5) ? EconomyView.Items[5] : -1,
-		EconomyView.Items.IsValidIndex(6) ? EconomyView.Items[6] : -1,
-		*UEnum::GetValueAsString(EconomyView.FishingPhase), EconomyView.Revision);
+	bEconomyActionPending = false;
+	if (IsWorkActive()) Route.Reset();
+	UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Client] event=VIEW_SYNC coins=%d rice=%d fish=%d work=%s target=%d startTick=%d endTick=%d revision=%d"),
+		EconomyView.Coins, EconomyView.Items.IsValidIndex(0) ? EconomyView.Items[0] : -1, EconomyView.Items.IsValidIndex(1) ? EconomyView.Items[1] : -1,
+		*UEnum::GetValueAsString(EconomyView.WorkState), EconomyView.WorkTarget, EconomyView.WorkStartTick, EconomyView.WorkEndTick, EconomyView.Revision);
 }
 
 void ATownPlayerController::ClientEconomyFeedback_Implementation(const FString& Message, bool bSuccess, const FString& Code)
 {
+	bEconomyActionPending = false;
 	EconomyNotice = Message;
 	bEconomyNoticeSuccess = bSuccess;
 	EconomyNoticeUntil = FPlatformTime::Seconds() + 3.2;
@@ -347,15 +355,25 @@ void ATownPlayerController::ServerEconomyAction_Implementation(ETownEconomyActio
 void ATownPlayerController::BeginEconomyAction(ETownEconomyAction Action, int32 TargetIndex)
 {
 	if (!bInTown || !GetPawn()) return;
+	const double Now = FPlatformTime::Seconds();
+	if (bEconomyActionPending && Now < EconomyActionPendingUntil)
+	{
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Client] event=INPUT_GUARD action=%s reason=PendingPreviousAction"), *UEnum::GetValueAsString(Action));
+		return;
+	}
+	bEconomyActionPending = true;
+	EconomyActionPendingUntil = Now + TownEconomyRules::ActionPendingTimeoutSeconds;
 	ServerEconomyAction(Action, TargetIndex, FGuid::NewGuid());
 }
 
-void ATownPlayerController::SelectSeed(int32 SeedIndex)
+bool ATownPlayerController::IsEconomyActionPending() const
 {
-	SelectedSeedIndex = FMath::Clamp(SeedIndex, 0, 1);
-	EconomyNotice = SelectedSeedIndex == 0 ? TEXT("已选小麦种子：靠近空田按 E 播种") : TEXT("已选胡萝卜种子：靠近空田按 E 播种");
-	bEconomyNoticeSuccess = true;
-	EconomyNoticeUntil = FPlatformTime::Seconds() + 2.2;
+	return bEconomyActionPending && FPlatformTime::Seconds() < EconomyActionPendingUntil;
+}
+
+void ATownPlayerController::CancelWork()
+{
+	if (IsWorkActive()) BeginEconomyAction(ETownEconomyAction::CancelWork);
 }
 
 FString ATownPlayerController::GetEconomyNotice() const
@@ -418,48 +436,45 @@ void ATownPlayerController::PrimaryEconomyInteract()
 {
 	if (!bInTown || !GetPawn()) return;
 	const ATownGameState* GS = GetWorld()->GetGameState<ATownGameState>();
+	if (!GS) return;
+	const double Now = FPlatformTime::Seconds();
+	const int32 ServerTick = static_cast<int32>(GS->GetEstimatedServerTick());
+	auto Say = [this, Now](const FString& Message, bool bOk = true, double Seconds = 2.2)
+	{
+		EconomyNotice = Message; bEconomyNoticeSuccess = bOk; EconomyNoticeUntil = Now + Seconds;
+	};
+	if (EconomyView.WorkState != ETownPlayerWorkState::Idle)
+	{
+		Say(EconomyView.WorkState == ETownPlayerWorkState::Planting ? TEXT("正在种植水稻，按 X 或点地可取消") : TEXT("正在捕鱼，按 X 或点地可取消"));
+		return;
+	}
 	const int32 PlotIndex = GetNearestPlot();
-	if (PlotIndex != INDEX_NONE && GS && GS->GetEconomyWorldView().Plots.IsValidIndex(PlotIndex))
+	if (PlotIndex != INDEX_NONE && GS->GetEconomyWorldView().Plots.IsValidIndex(PlotIndex))
 	{
 		const FTownPlotSnapshot& Plot = GS->GetEconomyWorldView().Plots[PlotIndex];
-		if (Plot.Crop == ETownCropType::None)
+		const bool bMine = Plot.OwnerAccount == EconomyView.AccountKey;
+		if (Plot.Crop == ETownProductType::None)
 		{
-			BeginEconomyAction(SelectedSeedIndex == 0 ? ETownEconomyAction::PlantWheat : ETownEconomyAction::PlantCarrot, PlotIndex);
+			if (Plot.OwnerAccount.IsEmpty()) BeginEconomyAction(ETownEconomyAction::BeginPlantRice, PlotIndex);
+			else Say(FString::Printf(TEXT("%s正在这块田种植，请等候完成"), *Plot.OwnerDisplayName), false);
 		}
-		else if (GS->GetEstimatedServerTick() >= Plot.MatureTick)
-		{
-			BeginEconomyAction(ETownEconomyAction::Harvest, PlotIndex);
-		}
-		else
-		{
-			EconomyNotice = TEXT("作物还在生长，留意田里的变化");
-			bEconomyNoticeSuccess = true;
-			EconomyNoticeUntil = FPlatformTime::Seconds() + 2.0;
-		}
+		else if (!bMine) Say(FString::Printf(TEXT("这是%s种的水稻，只有种植者本人能收获"), *Plot.OwnerDisplayName), false);
+		else if (ServerTick < Plot.ReadyTick) Say(FString::Printf(TEXT("你种的水稻尚未成熟，大约还需%d秒"), FMath::CeilToInt((Plot.ReadyTick - ServerTick) / 20.0f)));
+		else BeginEconomyAction(ETownEconomyAction::HarvestRice, PlotIndex);
 		return;
 	}
 	const int32 SpotIndex = GetNearestFishingSpot();
-	if (SpotIndex != INDEX_NONE)
+	if (SpotIndex != INDEX_NONE && GS->GetEconomyWorldView().FishingSpots.IsValidIndex(SpotIndex))
 	{
-		switch (EconomyView.FishingPhase)
+		const FTownFishingSpotSnapshot& Spot = GS->GetEconomyWorldView().FishingSpots[SpotIndex];
+		if (Spot.OwnerAccount.IsEmpty())
 		{
-		case ETownFishingPhase::Idle:
-			BeginEconomyAction(ETownEconomyAction::CastLine, SpotIndex);
-			break;
-		case ETownFishingPhase::Biting:
-			BeginEconomyAction(ETownEconomyAction::Reel);
-			break;
-		case ETownFishingPhase::Waiting:
-			EconomyNotice = TEXT("浮漂安静着…等鱼咬钩");
-			bEconomyNoticeSuccess = true;
-			EconomyNoticeUntil = FPlatformTime::Seconds() + 1.5;
-			break;
-		default:
-			EconomyNotice = TEXT("鱼竿还在休息，稍等片刻");
-			bEconomyNoticeSuccess = true;
-			EconomyNoticeUntil = FPlatformTime::Seconds() + 1.5;
-			break;
+			BeginEconomyAction(ETownEconomyAction::BeginFishing, SpotIndex);
 		}
+		else if (Spot.OwnerAccount != EconomyView.AccountKey) Say(FString::Printf(TEXT("这是%s的%s，只有本人能收取"), *Spot.OwnerDisplayName, Spot.CompletedTick > 0 ? TEXT("鱼获") : TEXT("钓位")), false);
+		else if (Spot.CompletedTick <= 0) Say(TEXT("你正在这里捕鱼"));
+		else if (ServerTick < Spot.ReadyTick) Say(FString::Printf(TEXT("你的普通鱼尚未到可收取时间，大约还需%d秒"), FMath::CeilToInt((Spot.ReadyTick - ServerTick) / 20.0f)));
+		else BeginEconomyAction(ETownEconomyAction::CollectFish, SpotIndex);
 		return;
 	}
 	if (IsNearShop())
@@ -467,9 +482,7 @@ void ATownPlayerController::PrimaryEconomyInteract()
 		ToggleShop();
 		return;
 	}
-	EconomyNotice = TEXT("靠近农田、湖岸或中心商店再互动");
-	bEconomyNoticeSuccess = false;
-	EconomyNoticeUntil = FPlatformTime::Seconds() + 2.0;
+	Say(TEXT("靠近水稻田、湖岸或中心商店再互动"), false);
 }
 
 void ATownHUD::DrawHUD()

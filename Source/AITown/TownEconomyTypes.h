@@ -3,56 +3,45 @@
 #include "CoreMinimal.h"
 #include "TownEconomyTypes.generated.h"
 
-/** Stable item ids; array indexes in the player's authoritative inventory. */
+/** Confirmed prototype catalog: rice first, one ordinary fish; no seeds in the new production loop. */
 UENUM()
 enum class ETownItem : uint8
 {
-	WheatSeed,
-	CarrotSeed,
-	Wheat,
-	Carrot,
-	Crucian,
-	Carp,
-	GoldenFish,
+	Rice,
+	PlainFish,
 	Count
 };
 
 UENUM()
-enum class ETownCropType : uint8
+enum class ETownProductType : uint8
 {
 	None,
-	Wheat,
-	Carrot
+	Rice
 };
 
+/** Replicated on the player pawn so every observer can play the matching work animation. */
 UENUM()
-enum class ETownFishingPhase : uint8
+enum class ETownPlayerWorkState : uint8
 {
 	Idle,
-	Waiting,
-	Biting,
-	Cooldown
+	Planting,
+	Fishing
 };
 
-/** Player intent only. It never carries coins, prices, rewards, or ownership. */
+/** Player intent only: never carries balances, rewards, owner, timestamps or prices. */
 UENUM()
 enum class ETownEconomyAction : uint8
 {
-	BuyWheatSeed,
-	BuyCarrotSeed,
-	SellWheat,
-	SellCarrot,
-	SellCrucian,
-	SellCarp,
-	SellGoldenFish,
-	PlantWheat,
-	PlantCarrot,
-	Harvest,
-	CastLine,
-	Reel
+	BeginPlantRice,
+	BeginFishing,
+	CancelWork,
+	HarvestRice,
+	CollectFish,
+	SellRice,
+	SellPlainFish
 };
 
-/** Owner-only replicated wallet/inventory/fishing view. All fields are server written. */
+/** Owner-only replicated wallet, 2-slot inventory and current timed work state. */
 USTRUCT()
 struct FTownPlayerEconomyView
 {
@@ -60,30 +49,52 @@ struct FTownPlayerEconomyView
 
 	UPROPERTY() int32 Coins = 0;
 	UPROPERTY() TArray<int32> Items;
-	UPROPERTY() ETownFishingPhase FishingPhase = ETownFishingPhase::Idle;
-	UPROPERTY() int32 FishingSpot = INDEX_NONE;
-	UPROPERTY() int32 LastCatchItem = INDEX_NONE;
+	UPROPERTY() FString AccountKey;
+	UPROPERTY() ETownPlayerWorkState WorkState = ETownPlayerWorkState::Idle;
+	UPROPERTY() int32 WorkTarget = INDEX_NONE;
+	UPROPERTY() int32 WorkStartTick = 0;
+	UPROPERTY() int32 WorkEndTick = 0;
 	UPROPERTY() int32 Revision = 0;
 };
 
-/** One of the shared field plots. Timing is in authoritative 20 Hz server ticks. */
+/**
+ * A player-owned rice paddy.  OwnerAccount is reserved at BeginPlant success;
+ * Crop becomes Rice only when the 3s work atomically completes.  ReadyTick is
+ * the earliest fixed tick at which only that owner may harvest.
+ */
 USTRUCT()
 struct FTownPlotSnapshot
 {
 	GENERATED_BODY()
 
-	UPROPERTY() ETownCropType Crop = ETownCropType::None;
-	UPROPERTY() int32 StartedTick = 0;
-	UPROPERTY() int32 MatureTick = 0;
+	UPROPERTY() ETownProductType Crop = ETownProductType::None;
+	UPROPERTY() FString OwnerAccount;
+	UPROPERTY() FString OwnerDisplayName;
+	UPROPERTY() int32 CompletedTick = 0;
+	UPROPERTY() int32 ReadyTick = 0;
 	UPROPERTY() int32 Revision = 0;
 };
 
-/** Public world state replicated on GameState to every client. */
+/** One fishing spot is also one globally exclusive owner slot. Fish appears only after work completes. */
+USTRUCT()
+struct FTownFishingSpotSnapshot
+{
+	GENERATED_BODY()
+
+	UPROPERTY() FString OwnerAccount;
+	UPROPERTY() FString OwnerDisplayName;
+	UPROPERTY() int32 CompletedTick = 0;
+	UPROPERTY() int32 ReadyTick = 0;
+	UPROPERTY() int32 Revision = 0;
+};
+
+/** Public world state replicated to every client (no private wallet or request cache here). */
 USTRUCT()
 struct FTownEconomyWorldView
 {
 	GENERATED_BODY()
 
 	UPROPERTY() TArray<FTownPlotSnapshot> Plots;
+	UPROPERTY() TArray<FTownFishingSpotSnapshot> FishingSpots;
 	UPROPERTY() int32 Revision = 0;
 };

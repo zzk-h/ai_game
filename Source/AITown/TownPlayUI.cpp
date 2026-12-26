@@ -250,39 +250,40 @@ namespace TownPlay
 		FString ContextHint() const
 		{
 			const auto* GS = Cast<ATownGameState>(Player->GetWorld()->GetGameState());
+			if (!GS) return FString();
+			const int64 NowTick = GS->GetEstimatedServerTick();
+			const auto& View = Player->GetEconomyView();
+			if (View.WorkState != ETownPlayerWorkState::Idle)
+			{
+				const float Remaining = FMath::Max(0.0f, (View.WorkEndTick - static_cast<float>(NowTick)) / 20.0f);
+				return FString::Printf(TEXT("%s中…还剩 %.1f 秒 · 移动或按 X 会取消且无产出"), View.WorkState == ETownPlayerWorkState::Planting ? TEXT("种植水稻") : TEXT("捕鱼"), Remaining);
+			}
 			const int32 PlotIndex = Player->GetNearestPlot();
-			if (PlotIndex != INDEX_NONE && GS && GS->GetEconomyWorldView().Plots.IsValidIndex(PlotIndex))
+			if (PlotIndex != INDEX_NONE && GS->GetEconomyWorldView().Plots.IsValidIndex(PlotIndex))
 			{
 				const FTownPlotSnapshot& Plot = GS->GetEconomyWorldView().Plots[PlotIndex];
-				if (Plot.Crop == ETownCropType::None)
+				const bool bMine = Plot.OwnerAccount == View.AccountKey;
+				if (Plot.Crop == ETownProductType::None)
 				{
-					return FString::Printf(TEXT("%d号田空着 · 按 E 播种当前种子（1 小麦 / 2 胡萝卜）"), PlotIndex + 1);
+					return Plot.OwnerAccount.IsEmpty() ? FString::Printf(TEXT("%d号田空着 · 按 E 开始种植水稻（3秒，无需种子）"), PlotIndex + 1) : FString::Printf(TEXT("%d号田 · %s正在种植…"), PlotIndex + 1, *Plot.OwnerDisplayName);
 				}
-				const bool bWheat = Plot.Crop == ETownCropType::Wheat;
-				const int64 NowTick = GS->GetEstimatedServerTick();
-				if (NowTick >= Plot.MatureTick)
-				{
-					return FString::Printf(TEXT("%d号田的%s成熟了！按 E 收获"), PlotIndex + 1, bWheat ? TEXT("小麦") : TEXT("胡萝卜"));
-				}
-				const float Progress = FMath::Clamp((NowTick - Plot.StartedTick) / float(FMath::Max(1, Plot.MatureTick - Plot.StartedTick)), 0.0f, 1.0f);
-				return FString::Printf(TEXT("%d号田 · %s生长中 %d%% · 按 E 查看"), PlotIndex + 1, bWheat ? TEXT("小麦") : TEXT("胡萝卜"), FMath::RoundToInt(Progress * 100.0f));
+				if (!bMine) return FString::Printf(TEXT("%d号田 · 这是%s种的水稻，只有种植者本人能收获"), PlotIndex + 1, *Plot.OwnerDisplayName);
+				if (NowTick < Plot.ReadyTick) return FString::Printf(TEXT("你种的水稻尚未成熟 · 约剩 %.1f 秒，成熟后才能收获"), (Plot.ReadyTick - static_cast<float>(NowTick)) / 20.0f);
+				return FString::Printf(TEXT("你种的%d号田水稻成熟了！按 E 即时收获"), PlotIndex + 1);
 			}
 			const int32 Spot = Player->GetNearestFishingSpot();
-			if (Spot != INDEX_NONE)
+			if (Spot != INDEX_NONE && GS->GetEconomyWorldView().FishingSpots.IsValidIndex(Spot))
 			{
-				switch (Player->GetEconomyView().FishingPhase)
-				{
-				case ETownFishingPhase::Idle: return FString::Printf(TEXT("%s · 按 E 或按钮抛竿"), Spot == 0 ? TEXT("西桥钓点") : TEXT("南岸钓点"));
-				case ETownFishingPhase::Waiting: return FString(TEXT("浮漂安静漂着…鱼咬钩时按钮会亮起"));
-				case ETownFishingPhase::Biting: return FString(TEXT("鱼咬钩了！快按 E 或点“收竿”"));
-				default: return FString(TEXT("鱼竿休息中…稍等片刻又能抛竿"));
-				}
+				const FTownFishingSpotSnapshot& F = GS->GetEconomyWorldView().FishingSpots[Spot];
+				const TCHAR* Name = Spot == 0 ? TEXT("西桥钓点") : TEXT("南岸钓点");
+				if (F.OwnerAccount.IsEmpty()) return FString::Printf(TEXT("%s空闲 · 按 E 开始捕鱼（3秒）"), Name);
+				if (F.OwnerAccount != View.AccountKey) return FString::Printf(TEXT("%s · 这是%s的%s，只有本人能收取"), Name, *F.OwnerDisplayName, F.CompletedTick > 0 ? TEXT("鱼获") : TEXT("钓位"));
+				if (F.CompletedTick <= 0) return FString::Printf(TEXT("%s · %s正在捕鱼…"), Name, *F.OwnerDisplayName);
+				if (NowTick < F.ReadyTick) return FString::Printf(TEXT("你的普通鱼浮在水面，尚未可收 · 约剩 %.1f 秒"), (F.ReadyTick - static_cast<float>(NowTick)) / 20.0f);
+				return FString::Printf(TEXT("你钓到的普通鱼可以收取了！到%s按 E 即时收取"), Name);
 			}
-			if (Player->IsNearShop())
-			{
-				return FString(TEXT("中心商店 · 按 F 或点“商店”买卖"));
-			}
-			return FString(TEXT("左键点击地面移动 · 去找农田、湖岸或中心商店"));
+			if (Player->IsNearShop()) return FString(TEXT("中心商店 · 按 F 或点“商店”出售水稻和普通鱼"));
+			return FString(TEXT("左键点击地面移动 · 去水稻田、湖岸或中心商店"));
 		}
 
 		TSharedRef<SWidget> ActionButton(const FString& Caption, TFunction<void()> Clicked, int32 FontSize = 13)
@@ -296,9 +297,6 @@ namespace TownPlay
 
 		TSharedRef<SWidget> ContextActions()
 		{
-			// Slate builds this widget once. Every button is therefore persistent and
-			// decides visibility/caption dynamically from replicated/local context;
-			// callbacks re-read the current nearest plot/spot when clicked.
 			auto Dyn = [this](TFunction<EVisibility()> Visible, TFunction<FString()> Caption, TFunction<void()> Clicked, int32 Size = 13) -> TSharedRef<SWidget>
 			{
 				return SNew(SButton).ButtonStyle(&Action).ContentPadding(FMargin(16, 8))
@@ -309,50 +307,78 @@ namespace TownPlay
 						.Text_Lambda([Caption = MoveTemp(Caption)]() { return FText::FromString(Caption()); })
 					];
 			};
+			auto TickNow = [this]() -> int64 { const auto* GS = Player.IsValid() ? Cast<ATownGameState>(Player->GetWorld()->GetGameState()) : nullptr; return GS ? GS->GetEstimatedServerTick() : -1; };
+			auto WorkActive = [this] { return Player.IsValid() && Player->GetEconomyView().WorkState != ETownPlayerWorkState::Idle; };
 			auto PlotState = [this]() -> const FTownPlotSnapshot*
 			{
 				if (!Player.IsValid()) return nullptr;
-				const int32 Index = Player->GetNearestPlot();
 				const auto* GS = Cast<ATownGameState>(Player->GetWorld()->GetGameState());
+				const int32 Index = Player->GetNearestPlot();
 				return GS && GS->GetEconomyWorldView().Plots.IsValidIndex(Index) ? &GS->GetEconomyWorldView().Plots[Index] : nullptr;
 			};
-			auto EmptyPlot = [PlotState]() { const FTownPlotSnapshot* P = PlotState(); return P && P->Crop == ETownCropType::None; };
-			auto MaturePlot = [this, PlotState]() { const FTownPlotSnapshot* P = PlotState(); const auto* GS = Player.IsValid() ? Cast<ATownGameState>(Player->GetWorld()->GetGameState()) : nullptr; return P && GS && P->Crop != ETownCropType::None && GS->GetEstimatedServerTick() >= P->MatureTick; };
-			auto Fishing = [this](ETownFishingPhase Phase) { return Player.IsValid() && Player->GetNearestFishingSpot() != INDEX_NONE && Player->GetEconomyView().FishingPhase == Phase; };
+			auto SpotState = [this]() -> const FTownFishingSpotSnapshot*
+			{
+				if (!Player.IsValid()) return nullptr;
+				const auto* GS = Cast<ATownGameState>(Player->GetWorld()->GetGameState());
+				const int32 Index = Player->GetNearestFishingSpot();
+				return GS && GS->GetEconomyWorldView().FishingSpots.IsValidIndex(Index) ? &GS->GetEconomyWorldView().FishingSpots[Index] : nullptr;
+			};
+			auto EmptyPlot = [this, PlotState, WorkActive] { const auto* P = PlotState(); return P && P->Crop == ETownProductType::None && P->OwnerAccount.IsEmpty() && !WorkActive(); };
+			auto OwnReadyRice = [this, PlotState, TickNow, WorkActive] { const auto* P = PlotState(); return P && !WorkActive() && P->Crop == ETownProductType::Rice && P->OwnerAccount == Player->GetEconomyView().AccountKey && TickNow() >= P->ReadyTick; };
+			auto EmptySpot = [this, SpotState, WorkActive] { const auto* F = SpotState(); return F && F->OwnerAccount.IsEmpty() && !WorkActive(); };
+			auto OwnReadyFish = [this, SpotState, TickNow, WorkActive] { const auto* F = SpotState(); return F && !WorkActive() && F->CompletedTick > 0 && F->OwnerAccount == Player->GetEconomyView().AccountKey && TickNow() >= F->ReadyTick; };
+			TSharedRef<SWidget> WorkMeter = SNew(SBorder).BorderImage(&ToastPlate).Padding(13,6)
+				.Visibility_Lambda([WorkActive] { return WorkActive() ? EVisibility::Visible : EVisibility::Collapsed; })
+				[
+					SNew(SVerticalBox)
+					+SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+					[SNew(STextBlock).Font(Font(13)).ColorAndOpacity(FLinearColor::White).Text_Lambda([this] {
+						const auto& V = Player->GetEconomyView();
+						const int64 Now = Player.IsValid() && Player->GetWorld()->GetGameState() ? static_cast<int64>(Cast<ATownGameState>(Player->GetWorld()->GetGameState())->GetEstimatedServerTick()) : V.WorkEndTick;
+						return FText::FromString(FString::Printf(TEXT("%s  还剩 %.1f 秒"), V.WorkState == ETownPlayerWorkState::Planting ? TEXT("种植水稻中") : TEXT("捕鱼中"), FMath::Max(0.0f, (V.WorkEndTick - Now) / 20.0f)));
+					})]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,4,0,0)
+					[SNew(SBox).WidthOverride(238).HeightOverride(11)
+						[SNew(SBorder).BorderImage(&Track).Padding(1).HAlign(HAlign_Left)
+							[SNew(SBox).WidthOverride_Lambda([this, TickNow]() -> FOptionalSize {
+								const auto& V = Player->GetEconomyView();
+								const int64 Now = TickNow();
+								const double Ratio = FMath::Clamp((static_cast<double>(Now) - V.WorkStartTick) / FMath::Max(1, V.WorkEndTick - V.WorkStartTick), 0.0, 1.0);
+								return 236.0f * Ratio;
+							})[SNew(SBorder).BorderImage(&PowerFill)]]
+						]
+					]
+				];
 			return SNew(SHorizontalBox)
+				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)[WorkMeter]
 				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)
 				[
-					Dyn([EmptyPlot] { return EmptyPlot() ? EVisibility::Visible : EVisibility::Collapsed; },
-						[this] { return FString::Printf(TEXT("播种小麦 ×1 · 库存%d"), ItemCount(ETownItem::WheatSeed)); },
-						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::PlantWheat, Player->GetNearestPlot()); })
+					Dyn([EmptyPlot] { return EmptyPlot() ? EVisibility::Visible : EVisibility::Collapsed; }, [] { return FString(TEXT("开始种植水稻 · E（3秒）")); },
+						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::BeginPlantRice, Player->GetNearestPlot()); }, 14)
 				]
 				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)
 				[
-					Dyn([EmptyPlot] { return EmptyPlot() ? EVisibility::Visible : EVisibility::Collapsed; },
-						[this] { return FString::Printf(TEXT("播种胡萝卜 ×1 · 库存%d"), ItemCount(ETownItem::CarrotSeed)); },
-						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::PlantCarrot, Player->GetNearestPlot()); })
+					Dyn([OwnReadyRice] { return OwnReadyRice() ? EVisibility::Visible : EVisibility::Collapsed; }, [] { return FString(TEXT("收获水稻 ×1 · E")); },
+						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::HarvestRice, Player->GetNearestPlot()); }, 14)
 				]
 				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)
 				[
-					Dyn([MaturePlot] { return MaturePlot() ? EVisibility::Visible : EVisibility::Collapsed; },
-						[PlotState]() { const FTownPlotSnapshot* P = PlotState(); const bool bWheat = P && P->Crop == ETownCropType::Wheat; return FString::Printf(TEXT("收获%s +%d · E"), bWheat ? TEXT("小麦") : TEXT("胡萝卜"), bWheat ? TownEconomyRules::WheatYield : TownEconomyRules::CarrotYield); },
-						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::Harvest, Player->GetNearestPlot()); }, 14)
+					Dyn([EmptySpot] { return EmptySpot() ? EVisibility::Visible : EVisibility::Collapsed; }, [] { return FString(TEXT("开始捕鱼 · E（3秒）")); },
+						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::BeginFishing, Player->GetNearestFishingSpot()); }, 14)
 				]
 				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)
 				[
-					Dyn([Fishing] { return Fishing(ETownFishingPhase::Idle) ? EVisibility::Visible : EVisibility::Collapsed; },
-						[] { return FString(TEXT("抛竿 · E")); },
-						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::CastLine, Player->GetNearestFishingSpot()); }, 14)
+					Dyn([OwnReadyFish] { return OwnReadyFish() ? EVisibility::Visible : EVisibility::Collapsed; }, [] { return FString(TEXT("收取普通鱼 ×1 · E")); },
+						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::CollectFish, Player->GetNearestFishingSpot()); }, 14)
 				]
 				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)
 				[
-					Dyn([Fishing] { return Fishing(ETownFishingPhase::Biting) ? EVisibility::Visible : EVisibility::Collapsed; },
-						[] { return FString(TEXT("收竿！· E")); },
-						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::Reel); }, 16)
+					Dyn([WorkActive] { return WorkActive() ? EVisibility::Visible : EVisibility::Collapsed; }, [] { return FString(TEXT("取消工作 · X")); },
+						[this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::CancelWork); }, 13)
 				]
 				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)
 				[
-					Dyn([this] { return Player.IsValid() && Player->IsNearShop() ? EVisibility::Visible : EVisibility::Collapsed; },
+					Dyn([this, WorkActive] { return Player.IsValid() && Player->IsNearShop() && !WorkActive() ? EVisibility::Visible : EVisibility::Collapsed; },
 						[this] { return Player.IsValid() && Player->IsShopOpen() ? FString(TEXT("收起商店 · F")) : FString(TEXT("打开商店 · F")); },
 						[this] { if (Player.IsValid()) Player->ToggleShop(); })
 				];
@@ -389,7 +415,7 @@ namespace TownPlay
 						[SNew(SButton).ButtonStyle(&Action).OnClicked_Lambda([this] { if (Player.IsValid()) Player->ToggleBag(); return FReply::Handled(); }).ContentPadding(FMargin(8,2))[Text(TEXT("×"),14)]]
 					]
 					+SVerticalBox::Slot().AutoHeight()[Rows]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,9,0,0)[Text(TEXT("种子可播到农田；收成与渔获可在商店出售"),11)]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,9,0,0)[Text(TEXT("水稻可直接种植无需种子；水稻与普通鱼可到商店出售"),11)]
 				]
 			];
 		}
@@ -415,7 +441,7 @@ namespace TownPlay
 			.Visibility_Lambda([this] { return Player.IsValid() && Player->IsShopOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
 			.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 			[
-				SNew(SBox).WidthOverride(300)
+				SNew(SBox).WidthOverride(340)
 				[
 					SNew(SVerticalBox)
 					+SVerticalBox::Slot().AutoHeight().Padding(4,0,3,6)
@@ -425,22 +451,11 @@ namespace TownPlay
 						+SHorizontalBox::Slot().AutoWidth()
 						[SNew(SButton).ButtonStyle(&Action).OnClicked_Lambda([this] { if (Player.IsValid()) Player->ToggleShop(); return FReply::Handled(); }).ContentPadding(FMargin(8,2))[Text(TEXT("×"),14)]]
 					]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,2)[Text(TEXT("买种子 · 无限供应"),12,Toast)]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,3)
-					[
-						SNew(SHorizontalBox)
-						+SHorizontalBox::Slot().FillWidth(1).Padding(0,0,4,0)
-						[ActionButton(TEXT("小麦种子 3金"), [this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::BuyWheatSeed); }, 12)]
-						+SHorizontalBox::Slot().FillWidth(1).Padding(4,0,0,0)
-						[ActionButton(TEXT("胡萝卜种子 5金"), [this] { if (Player.IsValid()) Player->BeginEconomyAction(ETownEconomyAction::BuyCarrotSeed); }, 12)]
-					]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,7,0,2)[Text(TEXT("卖农渔获 · 每次1份"),12,Toast)]
-					+SVerticalBox::Slot().AutoHeight()[SellRow(ETownItem::Wheat, ETownEconomyAction::SellWheat)]
-					+SVerticalBox::Slot().AutoHeight()[SellRow(ETownItem::Carrot, ETownEconomyAction::SellCarrot)]
-					+SVerticalBox::Slot().AutoHeight()[SellRow(ETownItem::Crucian, ETownEconomyAction::SellCrucian)]
-					+SVerticalBox::Slot().AutoHeight()[SellRow(ETownItem::Carp, ETownEconomyAction::SellCarp)]
-					+SVerticalBox::Slot().AutoHeight()[SellRow(ETownItem::GoldenFish, ETownEconomyAction::SellGoldenFish)]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,7,0,0)[Text(TEXT("小麦/胡萝卜 6金 · 鲫鱼5 · 鲤鱼8 · 金鳞鱼20"),11)]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,2)[Text(TEXT("收购水稻与普通鱼 · 每次出售1份 · 不出售种子"),12,Toast)]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,7,0,2)[Text(TEXT("农渔获"),12,Toast)]
+					+SVerticalBox::Slot().AutoHeight()[SellRow(ETownItem::Rice, ETownEconomyAction::SellRice)]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,4,0,4)[SellRow(ETownItem::PlainFish, ETownEconomyAction::SellPlainFish)]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,7,0,0)[Text(TEXT("水稻 6金/份 · 普通鱼 5金/条 · 本店不收种子"),11)]
 				]
 			];
 		}

@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Object.h"
-#include "TownEconomyTypes.h"
+#include "TownEconomyRules.h"
 #include "TownEconomy.generated.h"
 
 class ATownPlayerController;
@@ -44,6 +44,8 @@ public:
 	int32 GetAcceptedCount() const { return AcceptedCount; }
 	int32 GetRejectedCount() const { return RejectedCount; }
 	int32 GetReplayCount() const { return ReplayCount; }
+	int32 GetWorkCompletedCount() const { return WorkCompletedCount; }
+	int32 GetWorkCancelledCount() const { return WorkCancelledCount; }
 	int32 GetTrackedAccountCount() const { return Players.Num(); }
 	int32 GetWorldRevision() const { return WorldView.Revision; }
 	bool GetPlayerViewCopy(const FString& AccountKey, FTownPlayerEconomyView& OutView) const;
@@ -55,9 +57,8 @@ private:
 		TWeakObjectPtr<ATownPlayerController> Owner;
 		FTownPlayerEconomyView View;
 		TMap<FGuid, FTownEconomyAck> Acks;
-		int32 BiteTick = 0;
-		int32 HookDeadlineTick = 0;
-		int32 CooldownEndTick = 0;
+		FString DisplayName;
+		FVector WorkOrigin = FVector::ZeroVector;
 		int32 AcceptedCount = 0;
 		int32 RejectedCount = 0;
 	};
@@ -76,10 +77,14 @@ private:
 	TArray<FPlayerRecord> Players;
 	TMap<FString, int32> PlayerIndexByKey;
 	FTownEconomyWorldView WorldView;
-	FRandomStream Random;
 	int32 AcceptedCount = 0;
 	int32 RejectedCount = 0;
 	int32 ReplayCount = 0;
 	int32 LastServerTick = 0;
+	int32 PlantingTicks = TownEconomyRules::PlantingDurationTicks;
+	int32 FishingTicks = TownEconomyRules::FishingDurationTicks;
+	int32 ProductWaitTicks = TownEconomyRules::ProductWaitTicks;
+	int32 WorkCompletedCount = 0;
+	int32 WorkCancelledCount = 0;
 	bool bInitialized = false;
 };
