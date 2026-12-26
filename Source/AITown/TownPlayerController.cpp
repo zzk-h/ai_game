@@ -5,6 +5,7 @@
 #include "Tests/TownMeadowTest.h"
 #include "TownMeadowLayer.h"
 #include "TownTileRework.h"
+#include "TownTileInspectDirector.h"
 #include "TownGameModeBase.h"
 #include "TownWalkMap.h"
 #include "TownEconomy.h"
@@ -21,6 +22,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
+#include "TimerManager.h"
 #include "GameFramework/PlayerState.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Styling/CoreStyle.h"
@@ -74,17 +76,35 @@ void ATownPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 	if (!IsLocalController() || !GetWorld()->GetGameViewport()) return;
+	bTileInspect = FParse::Param(FCommandLine::Get(), TEXT("TownTileInspect"));
+	bTileSurvey = FParse::Param(FCommandLine::Get(), TEXT("TownTileSurvey"));
 	bShowMouseCursor = true;
 	FInputModeGameAndUI Mode;
 	Mode.SetHideCursorDuringCapture(false);
 	Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
 	SetInputMode(Mode);
-	if (!GetPawn()) ShowEntry();
+	// The clean review modes must never put the lobby/entry form over the map. Normal play keeps the original flow.
+	if (!GetPawn() && !bTileInspect && !bTileSurvey) ShowEntry();
 	if (GetNetMode() != NM_DedicatedServer)
 	{
 		EconomyVisuals = GetWorld()->SpawnActor<ATownEconomyVisuals>();
 		MeadowLayer = GetWorld()->SpawnActor<ATownMeadowLayer>(); // P12 client-local decoration; -TownMeadowOff leaves it empty
 		TileReworkLayer = GetWorld()->SpawnActor<ATownTileReworkLayer>(); // client-local tile appearance slice; default on, -TownTileReworkOff = originals
+		if (bTileInspect || bTileSurvey)
+		{
+			InspectDirector = GetWorld()->SpawnActor<ATownTileInspectDirector>();
+		}
+		if (bTileInspect)
+		{
+			// Local-only acceptance mode: use the normal ServerEntry RPC path with a normal test account. No server/gameplay
+			// rules change. First attempt registers, later attempts log in (and retry if the name already exists).
+			GetWorldTimerManager().SetTimer(InspectLoginTimer, FTimerDelegate::CreateUObject(this, &ATownPlayerController::TryInspectAutoLogin), 0.55f, true, 0.55f);
+			UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=MODE_START mode=INSPECT clientOnly=1 autoLogin=1 hudSuppressed=1 director=%s"), *GetNameSafe(InspectDirector.Get()));
+		}
+		else if (bTileSurvey)
+		{
+			UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=MODE_START mode=SURVEY clientOnly=1 autoLogin=0 director=%s"), *GetNameSafe(InspectDirector.Get()));
+		}
 	}
 #if WITH_DEV_AUTOMATION_TESTS
 	FTownEntryTest::Start(*this);
@@ -92,6 +112,31 @@ void ATownPlayerController::BeginPlay()
 	FTownShopTest::Start(*this);
 	FTownMeadowTest::Start(*this);
 #endif
+}
+
+void ATownPlayerController::TryInspectAutoLogin()
+{
+	if (!bTileInspect || !IsLocalController())
+	{
+		GetWorldTimerManager().ClearTimer(InspectLoginTimer);
+		return;
+	}
+	if (bInTown && GetPawn())
+	{
+		GetWorldTimerManager().ClearTimer(InspectLoginTimer);
+		bool bHasHudPanel = Panel.IsValid();
+		UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=INSPECT_READY autoLogin=done interactive=1 staysOpen=1 hudPanel=%d hudClass=%s director=%s pawn=%s location=%s camera=%s"),
+			bHasHudPanel ? 1 : 0, *GetNameSafe(GetHUD()), *GetNameSafe(InspectDirector.Get()), *GetNameSafe(GetPawn()),
+			GetPawn() ? *GetPawn()->GetActorLocation().ToString() : TEXT("none"),
+			PlayerCameraManager ? *PlayerCameraManager->GetCameraLocation().ToString() : TEXT("none"));
+		return;
+	}
+	if (bPending) return;
+	++InspectLoginAttempt;
+	const bool bRegister = (InspectLoginAttempt == 1);
+	UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=AUTOLOGIN attempt=%d action=%s account=TileWatch pc=%s mono=%.3f"),
+		InspectLoginAttempt, bRegister ? TEXT("REGISTER") : TEXT("LOGIN"), *GetName(), FPlatformTime::Seconds());
+	ServerEntry(TEXT("TileWatch"), TEXT("2468"), bRegister);
 }
 
 void ATownPlayerController::RemovePanel()
@@ -294,10 +339,30 @@ void ATownPlayerController::RouteFromScreen(float X, float Y)
 		UE_LOG(LogTemp, Display, TEXT("[Town] Blocked goal=%s"), *Goal.ToString());
 		return;
 	}
+	if (bTileInspect && bInspectMoveTracking)
+	{
+		UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=MOVE_REPLACED serial=%d elapsedSec=%.3f pawn=%s"), InspectMoveSerial, FPlatformTime::Seconds() - InspectMoveStartMono, *GetPawn()->GetActorLocation().ToString());
+	}
 	Route = MoveTemp(Points);
 	Stalled = 0;
 	LastPoint = GetPawn()->GetActorLocation();
 	UE_LOG(LogTemp, Display, TEXT("[Town] Click goal=%s waypoints=%d"), *Goal.ToString(), Route.Num());
+	if (bTileInspect)
+	{
+		// Evidence only: record the input accepted by the real controller and sample actual CharacterMovement output.
+		// Nothing is teleported or force-moved here; PlayerTick below still issues the one normal AddMovementInput per tick.
+		bInspectMoveTracking = true;
+		++InspectMoveSerial;
+		InspectMoveWaypoints = Route.Num();
+		InspectMoveStart = GetPawn()->GetActorLocation();
+		InspectMoveLastPos = InspectMoveStart;
+		InspectMoveCameraStart = PlayerCameraManager ? PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector;
+		InspectMoveStartMono = FPlatformTime::Seconds();
+		InspectMoveLastLogMono = InspectMoveStartMono;
+		InspectMoveIntegrated2D = 0.0;
+		UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=MOVE_INPUT_ACCEPTED serial=%d input=LeftMouseButton inputPath=ATownPlayerController.GroundClick->RouteFromScreen->PlayerTick.AddMovementInput screen=(%.1f,%.1f) goal=%s pawnBefore=%s cameraBefore=%s waypoints=%d mono=%.3f"),
+			InspectMoveSerial, X, Y, *Goal.ToString(), *InspectMoveStart.ToString(), *InspectMoveCameraStart.ToString(), InspectMoveWaypoints, InspectMoveStartMono);
+	}
 }
 
 void ATownPlayerController::PlayerTick(float DeltaTime)
@@ -313,6 +378,32 @@ void ATownPlayerController::PlayerTick(float DeltaTime)
 	if (bShopOpen && !IsNearShop())
 	{
 		bShopOpen = false;
+	}
+	if (bTileInspect && bInspectMoveTracking)
+	{
+		// Observe only. Coordinates below are the real pawn/camera after CharacterMovement + SpringArm evaluated.
+		const double NowMono = FPlatformTime::Seconds();
+		const FVector Current = GetPawn()->GetActorLocation();
+		const FVector CameraNow = PlayerCameraManager ? PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector;
+		InspectMoveIntegrated2D += FVector::Dist2D(Current, InspectMoveLastPos);
+		InspectMoveLastPos = Current;
+		const bool bStopped = IsWorkActive() || Route.IsEmpty();
+		if (bStopped)
+		{
+			bInspectMoveTracking = false;
+			UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=MOVE_FINISHED serial=%d input=LeftMouseButton inputPath=ControllerInput elapsedSec=%.3f pawnStart=%s pawnEnd=%s displacement2Dcm=%.2f displacement3Dcm=%.2f integratedPath2Dcm=%.2f cameraStart=%s cameraEnd=%s cameraDeltaCm=%.2f cameraMoved=%.2f waypoints=%d viewTarget=%s endReason=%s mono=%.3f"),
+				InspectMoveSerial, NowMono - InspectMoveStartMono, *InspectMoveStart.ToString(), *Current.ToString(),
+				FVector::Dist2D(Current, InspectMoveStart), FVector::Dist(Current, InspectMoveStart), InspectMoveIntegrated2D,
+				*InspectMoveCameraStart.ToString(), *CameraNow.ToString(), FVector::Dist(CameraNow, InspectMoveCameraStart), FVector::Dist(CameraNow, InspectMoveCameraStart),
+				InspectMoveWaypoints, *GetNameSafe(GetViewTarget()), IsWorkActive() ? TEXT("WORK_INTERRUPTED") : TEXT("ROUTE_EXHAUSTED_OR_COLLISION_STOP"), NowMono);
+		}
+		else if (NowMono - InspectMoveLastLogMono >= 0.25)
+		{
+			InspectMoveLastLogMono = NowMono;
+			UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=MOVE_SAMPLE serial=%d elapsedSec=%.3f pawn=%s target=%s remainingWaypoints=%d integrated2Dcm=%.2f camera=%s cameraDeltaCm=%.2f pawnVisible=%d"),
+				InspectMoveSerial, NowMono - InspectMoveStartMono, *Current.ToString(), *Route[0].ToString(), Route.Num(), InspectMoveIntegrated2D,
+				*CameraNow.ToString(), FVector::Dist(CameraNow, InspectMoveCameraStart), GetPawn()->IsHidden() ? 0 : 1);
+		}
 	}
 	if (IsWorkActive())
 	{
@@ -568,7 +659,9 @@ void ATownHUD::DrawHUD()
 {
 	Super::DrawHUD();
 	auto* PC = Cast<ATownPlayerController>(PlayerOwner);
-	if (!PC || !PC->GetPawn() || PC->GetRoute().IsEmpty()) return;
+	// P13 inspect/survey: suppress the canvas route-dot overlay too, so clicking never reveals old HUD visuals.
+	if (!PC || PC->IsTileInspectMode() || PC->IsTileSurveyMode()) return;
+	if (!PC->GetPawn() || PC->GetRoute().IsEmpty()) return;
 	FVector Start = PC->GetPawn()->GetActorLocation();
 	Start.Z = 1;
 	const FLinearColor Light(1,0.94f,0.65f);

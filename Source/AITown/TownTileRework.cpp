@@ -158,10 +158,14 @@ void ATownTileReworkLayer::BeginPlay()
 		Impl->Counts[static_cast<int32>(Kind)]++;
 	}
 	Impl->bEnabled = Impl->Spawned > 0;
-	// -TownTilesOnly (local review mode, pair with -TownMeadowOff): hide all non-ground map StaticMeshActors (buildings,
-	// props, trees, grains, pond life) on this client only, so the replaced ground tiles can be judged without clutter.
+	// Local clean review modes: -TownTilesOnly (legacy tile-only switch), -TownTileInspect (playable clean view) and
+	// -TownTileSurvey (orthographic whole-map capture) all start by hiding all non-ground map StaticMeshActors here.
+	// This is rendering only: every original actor, its collision/navigation and all server state stay untouched.
 	const bool bTilesOnly = FParse::Param(FCommandLine::Get(), TEXT("TownTilesOnly"));
-	if (bTilesOnly)
+	const bool bTileInspect = FParse::Param(FCommandLine::Get(), TEXT("TownTileInspect"));
+	const bool bTileSurvey = FParse::Param(FCommandLine::Get(), TEXT("TownTileSurvey"));
+	const bool bGroundOnly = bTilesOnly || bTileInspect || bTileSurvey;
+	if (bGroundOnly)
 	{
 		for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
 		{
@@ -177,10 +181,10 @@ void ATownTileReworkLayer::BeginPlay()
 		}
 	}
 	Impl->ElapsedMs = (FPlatformTime::Seconds() - T0) * 1000.0;
-	UE_LOG(LogTemp, Display, TEXT("TownTileRework event=%s mode=FULL_MAP enabled=%d totalGround=169 hiddenOriginals=%d spawned=%d visualTris=%d meshAssets=%d grass=%d roadA=%d roadB=%d roadE=%d roadF=%d roadH=%d roadM=%d roadK=%d water=%d grainLeftRaw=1 tilesOnly=%d reviewNonGroundHidden=%d setupMs=%.2f"),
+	UE_LOG(LogTemp, Display, TEXT("TownTileRework event=%s mode=FULL_MAP enabled=%d totalGround=169 hiddenOriginals=%d spawned=%d visualTris=%d meshAssets=%d grass=%d roadA=%d roadB=%d roadE=%d roadF=%d roadH=%d roadM=%d roadK=%d water=%d grainLeftRaw=1 tilesOnly=%d tileInspect=%d tileSurvey=%d reviewNonGroundHidden=%d setupMs=%.2f"),
 		Impl->bEnabled ? TEXT("READY") : TEXT("EMPTY"), Impl->bEnabled ? 1 : 0, Impl->HiddenOriginals.Num(), Impl->Spawned, Impl->VisualTris, Impl->LoadedMeshes.Num(),
 		Impl->Counts[(int32)ETileReworkKind::Grass], Impl->Counts[(int32)ETileReworkKind::RoadA], Impl->Counts[(int32)ETileReworkKind::RoadB], Impl->Counts[(int32)ETileReworkKind::RoadE], Impl->Counts[(int32)ETileReworkKind::RoadF], Impl->Counts[(int32)ETileReworkKind::RoadH],
-		Impl->Counts[(int32)ETileReworkKind::RoadM], Impl->Counts[(int32)ETileReworkKind::RoadK], Impl->Counts[(int32)ETileReworkKind::Water], bTilesOnly ? 1 : 0, Impl->ReviewHidden.Num(), Impl->ElapsedMs);
+		Impl->Counts[(int32)ETileReworkKind::RoadM], Impl->Counts[(int32)ETileReworkKind::RoadK], Impl->Counts[(int32)ETileReworkKind::Water], bTilesOnly ? 1 : 0, bTileInspect ? 1 : 0, bTileSurvey ? 1 : 0, Impl->ReviewHidden.Num(), Impl->ElapsedMs);
 }
 
 void ATownTileReworkLayer::EndPlay(const EEndPlayReason::Type EndPlayReason)

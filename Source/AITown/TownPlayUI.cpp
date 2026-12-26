@@ -612,6 +612,14 @@ void ATownPlayerController::ShowGame()
 	RemovePanel();
 	if (LobbyCamera.IsValid()) LobbyCamera->Destroy();
 	SetViewTarget(GetPawn());
+	// P13 local clean review: keep the normal follow camera/pawn, but never build the regular HUD/Shop Slate widgets.
+	// Gameplay state, input bindings and server RPCs are untouched. Without these flags the original UI path below is used.
+	if (bTileInspect || bTileSurvey)
+	{
+		IconSheet = nullptr;
+		UE_LOG(LogTemp, Display, TEXT("TownTileInspect event=HUD_SUPPRESSED mode=%s panelCreated=0"), bTileInspect ? TEXT("INSPECT") : TEXT("SURVEY"));
+		return;
+	}
 	IconSheet = LoadObject<UTexture2D>(nullptr, TEXT("/Game/AITown/UI/TownIcons.TownIcons"));
 	Panel = SNew(TownPlay::STownPlayUI, this, IconSheet.Get());
 	GetWorld()->GetGameViewport()->AddViewportWidgetContent(Panel.ToSharedRef(), 10);

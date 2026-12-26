@@ -35,6 +35,13 @@ public:
 	const FTownVitals& GetVitals() const { return Vitals; }
 	bool IsBagOpen() const { return bBagOpen; }
 	bool IsShopOpen() const { return bShopOpen; }
+	/** Client-local P13 review flags (-TownTileInspect / -TownTileSurvey). Normal play leaves both false. */
+	bool IsTileInspectMode() const { return bTileInspect; }
+	bool IsTileSurveyMode() const { return bTileSurvey; }
+	/** Read-only status used by the opt-in P13 inspect self-test only. */
+	bool IsInspectMoveTracking() const { return bInspectMoveTracking; }
+	bool IsInTownForInspectTest() const { return bInTown; }
+	bool HasHudPanelForInspectTest() const { return Panel.IsValid(); }
 	int32 GetShopPage() const { return ShopPage; }
 	void SetShopPage(int32 Page) { ShopPage = FMath::Clamp(Page, 0, 2); }
 	int32 GetShopOpenSerial() const { return ShopOpenSerial; }
@@ -70,6 +77,7 @@ private:
 	void ShowEntry();
 	void RemovePanel();
 	void ShowGame();
+	void TryInspectAutoLogin();
 	void GroundClick();
 	void RouteFromScreen(float X, float Y);
 	friend struct FTownEntryTest;
@@ -107,6 +115,23 @@ private:
 	/** Tile-rework slice: client-only, non-destructive tile appearance layer (raw tiles/collision/nav/server untouched). */
 	UPROPERTY()
 	TObjectPtr<class ATownTileReworkLayer> TileReworkLayer;
+	/** P13 clean review: client-only hiding + optional orthographic survey; null in normal play. */
+	UPROPERTY()
+	TObjectPtr<class ATownTileInspectDirector> InspectDirector;
+	FTimerHandle InspectLoginTimer;
+	bool bTileInspect = false;
+	bool bTileSurvey = false;
+	int32 InspectLoginAttempt = 0;
+	// P13 inspect-mode movement evidence only: no simulated/teleported positions, just observed pawn + camera samples.
+	bool bInspectMoveTracking = false;
+	int32 InspectMoveSerial = 0;
+	int32 InspectMoveWaypoints = 0;
+	FVector InspectMoveStart = FVector::ZeroVector;
+	FVector InspectMoveLastPos = FVector::ZeroVector;
+	FVector InspectMoveCameraStart = FVector::ZeroVector;
+	double InspectMoveStartMono = 0.0;
+	double InspectMoveLastLogMono = 0.0;
+	double InspectMoveIntegrated2D = 0.0;
 
 	UPROPERTY()
 	TObjectPtr<class UTexture2D> IconSheet;
