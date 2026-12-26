@@ -2,6 +2,8 @@
 #include "Tests/TownEntryTest.h"
 #include "Tests/TownProductionTest.h"
 #include "Tests/TownShopTest.h"
+#include "Tests/TownMeadowTest.h"
+#include "TownMeadowLayer.h"
 #include "TownGameModeBase.h"
 #include "TownWalkMap.h"
 #include "TownEconomy.h"
@@ -80,11 +82,13 @@ void ATownPlayerController::BeginPlay()
 	if (GetNetMode() != NM_DedicatedServer)
 	{
 		EconomyVisuals = GetWorld()->SpawnActor<ATownEconomyVisuals>();
+		MeadowLayer = GetWorld()->SpawnActor<ATownMeadowLayer>(); // P12 client-local decoration; -TownMeadowOff leaves it empty
 	}
 #if WITH_DEV_AUTOMATION_TESTS
 	FTownEntryTest::Start(*this);
 	FTownProductionTest::Start(*this);
 	FTownShopTest::Start(*this);
+	FTownMeadowTest::Start(*this);
 #endif
 }
 

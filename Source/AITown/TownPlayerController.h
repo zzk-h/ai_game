@@ -73,6 +73,7 @@ private:
 	friend struct FTownEntryTest;
 	friend struct FTownProductionTest;
 	friend struct FTownShopTest;
+	friend struct FTownMeadowTest;
 	void Submit();
 
 	TSharedPtr<SWidget> Panel;
@@ -98,6 +99,9 @@ private:
 	FTownPlayerEconomyView EconomyView;
 	UPROPERTY()
 	TObjectPtr<class ATownEconomyVisuals> EconomyVisuals;
+	/** P12: client-only decorative meadow layer (never replicated, no collision). */
+	UPROPERTY()
+	TObjectPtr<class ATownMeadowLayer> MeadowLayer;
 
 	UPROPERTY()
 	TObjectPtr<class UTexture2D> IconSheet;

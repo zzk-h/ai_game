@@ -14,6 +14,7 @@
 
 ## 当前必须知道的事实
 
+- **P12草被样板待调审（2026-12-26）**：主理人批准先小样板再全图。`grass-artist`原创12件草/花/苇raw+Blender源；`grass-engineer`实装客户端`ATownMeadowLayer` HISM、UE WPO材质、地表tint、tuning JSON/CVars。仅中央商店前庭样板默认medium772实例/155142tri，OFF/ON真实截图与性能；未全图铺。服务器规则未动。见[P12验收与调审](docs/04-设计与验收/P12-原创草被小片区样板验收与调审.md)。
 - **P11最新商店交易（2026-12-26）**：P9生产/P10美术保留；`UTownEconomy`增至8物品，六种食品购买动作；TownPlayUI分页（购买普通/高级食品、出售仅水稻/普通鱼），TownPlayerController真实商店网格屏幕点击+近店E/F。规则/测试/限制见[P11记录](docs/02-学习计划/第一阶段/P11-中心商店分页购买食品与出售农渔获.md)，证据Art/TownShots/P11，聚焦交易验收使用缩短生产tick20/20/200非默认时长。
 - **P10美术表现已升级并实机验收（2026-12-26）**：玩法仍以P9记录为准，服务器规则未改。子智能体交付原创水稻Paddy未熟/成熟真模型、普通鱼冷青蓝/暖橙金两态模型、真骨骼3s种植点种与持竿上举/前甩/提竿动画；客户端实装`Content/AITown/Art/Created`约120 uasset，`TownEconomyVisuals/TownPlayerPawn`仅表现，两个stock骨架只追加compatible skeletons。默认镜头鱼竿较小/未熟鱼首用shader编译瞬态等限制见[P10验收单](docs/04-设计与验收/P10-玩家生产美术升级验收单.md)，实拍`Art/TownShots/P10`。
 - **当前默认与已保存关卡**：`/Game/AITown/Maps/L_ToyTown_Residential_v3`；地图169格静态美术+运行时登录/角色/寻路/CharacterMovement与固定20Hz服务器权威。S1/S2、P1固定步主循环与时钟、P1~P6 NPC生命周期/H01农民日程/H02第二移动者与权威交叉让行均保留并实测；证据原在P6。**P9为最新玩家玩法并取代P7**：无种子直接种水稻；种植/捕鱼各持续3现实秒，服务器状态与Pawn复制驱动种植/捕鱼不同工作动画；完成后生成本人所有的未熟水稻/浮鱼，120现实秒可配置成熟后仅本人即时收取；水稻6、普通鱼5、初始120，背包只2项；NPC本轮未改，无NPC生产消费。详见[P9](docs/02-学习计划/第一阶段/P9-水稻与普通鱼时序生产闭环.md)。

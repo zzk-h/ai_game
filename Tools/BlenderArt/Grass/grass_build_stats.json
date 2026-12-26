@@ -1,0 +1,897 @@
+{
+ "tool": "Blender 5.2.3 LTS",
+ "build_utc": "2026-12-26T13:40:09Z",
+ "only": "all",
+ "elapsed_s": 0.34,
+ "assets": [
+  {
+   "id": "SM_Grass_Short_A",
+   "species": "Short grass",
+   "cn": "晨露短丛",
+   "batch": 1,
+   "materials": [
+    "Grass_Blade"
+   ],
+   "tris": 120,
+   "verts": 110,
+   "loops": 360,
+   "edges": 222,
+   "per_slot_tris": {
+    "Grass_Blade": 120
+   },
+   "groups": {
+    "blade": 8
+   },
+   "budget": [
+    80,
+    180
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.08697153627872467,
+     -0.07636537402868271,
+     0.0
+    ],
+    "max": [
+     0.11146435141563416,
+     0.10139208287000656,
+     0.25
+    ]
+   },
+   "size_m": [
+    0.19843588769435883,
+    0.17775745689868927,
+    0.25
+   ],
+   "height_m": 0.25,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.001319113071076572,
+    0.0008673552511027083
+   ],
+   "origin_xy_pre_scale": [
+    0.001319113071076572,
+    0.0008673552511027083
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.8167,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Grass_Short_B",
+   "species": "Short grass",
+   "cn": "星芒矮丛",
+   "batch": 1,
+   "materials": [
+    "Grass_Blade"
+   ],
+   "tris": 110,
+   "verts": 100,
+   "loops": 330,
+   "edges": 203,
+   "per_slot_tris": {
+    "Grass_Blade": 110
+   },
+   "groups": {
+    "blade": 7
+   },
+   "budget": [
+    80,
+    180
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.10342232882976532,
+     -0.10137248784303665,
+     0.0
+    ],
+    "max": [
+     0.11239398270845413,
+     0.11831481754779816,
+     0.2150000035762787
+    ]
+   },
+   "size_m": [
+    0.21581631153821945,
+    0.2196873053908348,
+    0.2150000035762787
+   ],
+   "height_m": 0.2150000035762787,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.0008611860518742885,
+    0.00027791864704340696
+   ],
+   "origin_xy_pre_scale": [
+    0.0008611860518742885,
+    0.00027791864704340696
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.8818,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Grass_Short_C",
+   "species": "Short grass",
+   "cn": "风斜短丛",
+   "batch": 1,
+   "materials": [
+    "Grass_Blade"
+   ],
+   "tris": 154,
+   "verts": 138,
+   "loops": 462,
+   "edges": 283,
+   "per_slot_tris": {
+    "Grass_Blade": 154
+   },
+   "groups": {
+    "blade": 9
+   },
+   "budget": [
+    80,
+    180
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.1490284651517868,
+     -0.12487103790044785,
+     0.0
+    ],
+    "max": [
+     0.1578134149312973,
+     0.15140300989151,
+     0.30000001192092896
+    ]
+   },
+   "size_m": [
+    0.3068418800830841,
+    0.27627404779195786,
+    0.30000001192092896
+   ],
+   "height_m": 0.30000001192092896,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.00043489754251721833,
+    -0.000311030220473185
+   ],
+   "origin_xy_pre_scale": [
+    0.00043489754251721833,
+    -0.000311030220473185
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.7338,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Grass_Lush_A",
+   "species": "Lush grass",
+   "cn": "阳光草甸",
+   "batch": 1,
+   "materials": [
+    "Grass_Blade"
+   ],
+   "tris": 256,
+   "verts": 227,
+   "loops": 768,
+   "edges": 469,
+   "per_slot_tris": {
+    "Grass_Blade": 256
+   },
+   "groups": {
+    "blade": 14
+   },
+   "budget": [
+    180,
+    420
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.14040507376194,
+     -0.16121906042099,
+     0.0
+    ],
+    "max": [
+     0.18061044812202454,
+     0.10084287822246552,
+     0.36000001430511475
+    ]
+   },
+   "size_m": [
+    0.32101552188396454,
+    0.2620619386434555,
+    0.36000001430511475
+   ],
+   "height_m": 0.36000001430511475,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.0001310097161746983,
+    -0.0008722606830165855
+   ],
+   "origin_xy_pre_scale": [
+    0.0001310097161746983,
+    -0.0008722606830165855
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.8281,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Grass_Lush_B",
+   "species": "Lush grass",
+   "cn": "林荫丰丛",
+   "batch": 1,
+   "materials": [
+    "Grass_Blade"
+   ],
+   "tris": 300,
+   "verts": 265,
+   "loops": 900,
+   "edges": 549,
+   "per_slot_tris": {
+    "Grass_Blade": 300
+   },
+   "groups": {
+    "blade": 16
+   },
+   "budget": [
+    180,
+    420
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.16211965680122375,
+     -0.1596182882785797,
+     0.0
+    ],
+    "max": [
+     0.14550502598285675,
+     0.19476428627967834,
+     0.45500001311302185
+    ]
+   },
+   "size_m": [
+    0.3076246827840805,
+    0.35438257455825806,
+    0.45500001311302185
+   ],
+   "height_m": 0.45500001311302185,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    -0.0001134261692641303,
+    -3.7919162423349917e-06
+   ],
+   "origin_xy_pre_scale": [
+    -0.0001134261692641303,
+    -3.7919162423349917e-06
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.85,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Grass_Dry_A",
+   "species": "Dry grass",
+   "cn": "暖金稻草丛",
+   "batch": 1,
+   "materials": [
+    "Grass_Blade"
+   ],
+   "tris": 224,
+   "verts": 218,
+   "loops": 672,
+   "edges": 422,
+   "per_slot_tris": {
+    "Grass_Blade": 224
+   },
+   "groups": {
+    "blade": 12,
+    "seed_stalk": 2,
+    "grain": 4,
+    "awn": 2
+   },
+   "budget": [
+    100,
+    300
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.12294444441795349,
+     -0.13172680139541626,
+     0.0
+    ],
+    "max": [
+     0.1078685000538826,
+     0.12882989645004272,
+     0.3149999976158142
+    ]
+   },
+   "size_m": [
+    0.2308129444718361,
+    0.260556697845459,
+    0.3149999976158142
+   ],
+   "height_m": 0.3149999976158142,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    -0.00016628703035946404,
+    7.467642925413601e-05
+   ],
+   "origin_xy_pre_scale": [
+    -0.00016628703035946404,
+    7.467642925413601e-05
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.7455,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Grass_Dry_B",
+   "species": "Dry grass",
+   "cn": "长芒野燕麦",
+   "batch": 1,
+   "materials": [
+    "Grass_Blade"
+   ],
+   "tris": 260,
+   "verts": 255,
+   "loops": 780,
+   "edges": 491,
+   "per_slot_tris": {
+    "Grass_Blade": 260
+   },
+   "groups": {
+    "blade": 12,
+    "seed_stalk": 3,
+    "grain": 6,
+    "awn": 3
+   },
+   "budget": [
+    100,
+    300
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.15137481689453125,
+     -0.15400587022304535,
+     0.0
+    ],
+    "max": [
+     0.15883629024028778,
+     0.1627493053674698,
+     0.4350000023841858
+    ]
+   },
+   "size_m": [
+    0.31021110713481903,
+    0.31675517559051514,
+    0.4350000023841858
+   ],
+   "height_m": 0.4350000023841858,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    2.667659039919575e-05,
+    -0.00018793599835286533
+   ],
+   "origin_xy_pre_scale": [
+    2.667659039919575e-05,
+    -0.00018793599835286533
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.7692,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Flower_White_A",
+   "species": "Wildflower",
+   "cn": "星白雏菊",
+   "batch": 2,
+   "materials": [
+    "Flower_Petal",
+    "Flower_Heart",
+    "Flower_Foliage"
+   ],
+   "tris": 176,
+   "verts": 161,
+   "loops": 528,
+   "edges": 321,
+   "per_slot_tris": {
+    "Flower_Foliage": 64,
+    "Flower_Petal": 100,
+    "Flower_Heart": 12
+   },
+   "groups": {
+    "stem": 2,
+    "petal": 10,
+    "heart": 2,
+    "leaf": 2
+   },
+   "budget": [
+    60,
+    180
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.05572915077209473,
+     -0.04285258799791336,
+     0.0
+    ],
+    "max": [
+     0.06730521470308304,
+     0.0461348332464695,
+     0.26499998569488525
+    ]
+   },
+   "size_m": [
+    0.12303436547517776,
+    0.08898742124438286,
+    0.26499998569488525
+   ],
+   "height_m": 0.26499998569488525,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.0037500002654269338,
+    -0.0010000000474974513
+   ],
+   "origin_xy_pre_scale": [
+    0.0037500002654269338,
+    -0.0010000000474974513
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.892,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Flower_Pink_A",
+   "species": "Wildflower",
+   "cn": "桃粉野花",
+   "batch": 2,
+   "materials": [
+    "Flower_Petal",
+    "Flower_Heart",
+    "Flower_Foliage"
+   ],
+   "tris": 180,
+   "verts": 168,
+   "loops": 540,
+   "edges": 331,
+   "per_slot_tris": {
+    "Flower_Foliage": 68,
+    "Flower_Petal": 100,
+    "Flower_Heart": 12
+   },
+   "groups": {
+    "stem": 2,
+    "petal": 10,
+    "heart": 2,
+    "leaf": 3
+   },
+   "budget": [
+    60,
+    180
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.06433186680078506,
+     -0.05922212079167366,
+     0.0
+    ],
+    "max": [
+     0.0809631422162056,
+     0.03863604739308357,
+     0.27799999713897705
+    ]
+   },
+   "size_m": [
+    0.14529500901699066,
+    0.09785816818475723,
+    0.27799999713897705
+   ],
+   "height_m": 0.27799999713897705,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.0036000002175569533,
+    -0.00139999995008111
+   ],
+   "origin_xy_pre_scale": [
+    0.0036000002175569533,
+    -0.00139999995008111
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.8833,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Flower_Yellow_A",
+   "species": "Wildflower",
+   "cn": "暖黄毛茛",
+   "batch": 2,
+   "materials": [
+    "Flower_Petal",
+    "Flower_Heart",
+    "Flower_Foliage"
+   ],
+   "tris": 173,
+   "verts": 176,
+   "loops": 519,
+   "edges": 326,
+   "per_slot_tris": {
+    "Flower_Foliage": 65,
+    "Flower_Petal": 90,
+    "Flower_Heart": 18
+   },
+   "groups": {
+    "stem": 3,
+    "petal": 15,
+    "heart": 3,
+    "leaf": 2
+   },
+   "budget": [
+    60,
+    180
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.06430764496326447,
+     -0.04716343805193901,
+     0.0
+    ],
+    "max": [
+     0.07480603456497192,
+     0.044946033507585526,
+     0.20800000429153442
+    ]
+   },
+   "size_m": [
+    0.1391136795282364,
+    0.09210947155952454,
+    0.20800000429153442
+   ],
+   "height_m": 0.20800000429153442,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.0003999999724328518,
+    0.002399999927729368
+   ],
+   "origin_xy_pre_scale": [
+    0.0003999999724328518,
+    0.002399999927729368
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.8266,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Reed_A",
+   "species": "Reed / cattail",
+   "cn": "香蒲·烛穗",
+   "batch": 2,
+   "materials": [
+    "Reed_Foliage",
+    "Reed_Spike"
+   ],
+   "tris": 185,
+   "verts": 136,
+   "loops": 555,
+   "edges": 312,
+   "per_slot_tris": {
+    "Reed_Foliage": 121,
+    "Reed_Spike": 64
+   },
+   "groups": {
+    "leaf": 6,
+    "stalk": 1,
+    "spike": 1
+   },
+   "budget": [
+    100,
+    300
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.13084442913532257,
+     -0.11213783174753189,
+     0.0
+    ],
+    "max": [
+     0.07661795616149902,
+     0.1400821954011917,
+     0.7799999713897705
+    ]
+   },
+   "size_m": [
+    0.2074623852968216,
+    0.2522200271487236,
+    0.7799999713897705
+   ],
+   "height_m": 0.7799999713897705,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    -0.000553655604432736,
+    0.00010406405531934329
+   ],
+   "origin_xy_pre_scale": [
+    -0.000553655604432736,
+    0.00010406405531934329
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.6486,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  },
+  {
+   "id": "SM_Reed_B",
+   "species": "Reed / cattail",
+   "cn": "芦苇·垂穗",
+   "batch": 2,
+   "materials": [
+    "Reed_Foliage",
+    "Reed_Spike"
+   ],
+   "tris": 258,
+   "verts": 187,
+   "loops": 774,
+   "edges": 430,
+   "per_slot_tris": {
+    "Reed_Foliage": 138,
+    "Reed_Spike": 120
+   },
+   "groups": {
+    "leaf": 5,
+    "stalk": 2,
+    "spike": 2,
+    "awn": 4
+   },
+   "budget": [
+    100,
+    300
+   ],
+   "budget_ok": true,
+   "bbox_m": {
+    "min": [
+     -0.2009102702140808,
+     -0.18568438291549683,
+     0.0
+    ],
+    "max": [
+     0.1347704827785492,
+     0.24969367682933807,
+     0.8199999928474426
+    ]
+   },
+   "size_m": [
+    0.33568075299263,
+    0.4353780597448349,
+    0.8199999928474426
+   ],
+   "height_m": 0.8199999928474426,
+   "zmin_m": 0.0,
+   "root_crown_mean_xy": [
+    0.0004440888878889379,
+    0.0006805266519742352
+   ],
+   "origin_xy_pre_scale": [
+    0.0004440888878889379,
+    0.0006805266519742352
+   ],
+   "transform_identity": true,
+   "outward_normal_face_fraction": 0.624,
+   "uv_layers": [
+    "UV0"
+   ],
+   "color_attributes": [
+    [
+     "COLOR_0",
+     "FLOAT_COLOR",
+     "CORNER"
+    ]
+   ],
+   "export": {
+    "glb_op": [
+     "FINISHED"
+    ],
+    "fbx_op": [
+     "FINISHED"
+    ]
+   }
+  }
+ ],
+ "blend": "Grass_Atlas.blend"
+}

@@ -1,0 +1,67 @@
+{
+ "palette": {
+  "out": "Clean_01_PaletteTriptych.png",
+  "res": [
+   2400,
+   1350
+  ],
+  "samples": 128,
+  "device": "GPU",
+  "ndc": {
+   "worst_ndc": 0.9488,
+   "min_depth": 4.0935,
+   "behind": 0
+  },
+  "seconds": 3.73,
+  "instances": 24
+ },
+ "blender": "5.2.3 LTS",
+ "note": "Preview-only: palettes read vertex attributes at render time; raw GLB/FBX carry neutral gray source materials.",
+ "attr": {
+  "res": {
+   "R": {
+    "out": "Clean_03_Attr_Height_R.png",
+    "seconds": 1.16
+   },
+   "G": {
+    "out": "Clean_03_Attr_Wind_G.png",
+    "seconds": 1.06
+   },
+   "B": {
+    "out": "Clean_03_Attr_Random_B.png",
+    "seconds": 0.97
+   },
+   "RGB": {
+    "out": "Clean_03_Attr_RawRGB.png",
+    "seconds": 0.94
+   }
+  },
+  "res_px": [
+   1800,
+   1200
+  ],
+  "samples": 192,
+  "device": "GPU",
+  "ndc": {
+   "worst_ndc": 0.9469,
+   "min_depth": 2.7226,
+   "behind": 0
+  }
+ },
+ "flowers_reeds": {
+  "out": "Clean_02_FlowersReeds.png",
+  "res": [
+   2400,
+   1500
+  ],
+  "samples": 128,
+  "device": "GPU",
+  "ndc": {
+   "worst_ndc": 0.9236,
+   "min_depth": 2.5511,
+   "behind": 0
+  },
+  "seconds": 4.08,
+  "instances": 8
+ }
+}

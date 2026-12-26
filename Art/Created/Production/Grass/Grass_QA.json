@@ -1,0 +1,7293 @@
+{
+ "pack": "P12 original grass / ground-cover sample (AI Town)",
+ "generated_utc": "2026-12-26T13:45:49Z",
+ "blender": "5.2.3 LTS",
+ "gltf_exporter": "Khronos glTF Blender I/O v5.2.41 (bundled)",
+ "python_sys": "3.13.13",
+ "numpy": "2.3.4",
+ "contract": {
+  "uv0": "u = local root->tip parameter 0..1 (per blade/leaf/stem/petal); v = wind weight",
+  "uv0_v": "Grass blades + reed leaves: pow(u, p), p in [1.35,1.6]. Grass/reed stalks: W_TOP*pow(u,p) (W_TOP=1.0 grass, 0.93 reed). Flower stems/leaves: 0.90*pow(u,p). Petals: w_attach+(1-w_attach)*pow(u,1.4) with w_attach=0.90; flower heart = 0.90. Reed spike = 0.93+0.07*smooth(t) along spike.",
+  "color0": "LINEAR FLOAT RGBA per corner: R = global normalised height (z-zmin)/(zmax-zmin); G = wind weight == UV0.v; B = per-element random 0.05..0.95 constant across one blade/leaf/stem/petal/grain/heart; A = 1.0",
+  "axes": "Blender: metres, +Z up, origin at ground root-crown centre, zmin=0, identity transform. GLB: glTF +Y up (Blender Z -> glTF Y), identity node. FBX: Y-up, identity node.",
+  "double_sided": "All materials use_backface_culling=False -> GLB doubleSided=true. Thin folded open ribbons, no alpha, no textures."
+ },
+ "scope_note": "Read-only QA of Art/Created/Production/Grass; no file in this folder was modified except writing Grass_QA.json.",
+ "blend": {
+  "file": "Grass_Atlas.blend",
+  "md5": "c4d4bd1e737feb45b56e2a7603924cca",
+  "sha256": "1df067fe172351da42fc8619d451b1d1c4c274bf8917f482d4ebc5876c996d5c",
+  "scene": "GRASS_ATLAS",
+  "unit_system": "METRIC",
+  "scale_length": 1.0,
+  "mesh_object_count": 12,
+  "objects": [
+   {
+    "id": "SM_Grass_Short_A",
+    "mesh_name": "SM_Grass_Short_A_Mesh",
+    "verts": 110,
+    "loops": 360,
+    "polygons": 120,
+    "all_triangles": true,
+    "tris": 120,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "per_slot_tris": {
+     "Grass_Blade": 120
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.086972,
+     -0.076365,
+     0.0
+    ],
+    "bbox_max": [
+     0.111464,
+     0.101392,
+     0.25
+    ],
+    "zmin": 0.0,
+    "height": 0.25,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.096991,
+     0.915046
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 0.0,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 8,
+    "expected_unique_B": 8,
+    "budget": [
+     80,
+     180
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Grass_Short_B",
+    "mesh_name": "SM_Grass_Short_B_Mesh",
+    "verts": 100,
+    "loops": 330,
+    "polygons": 110,
+    "all_triangles": true,
+    "tris": 110,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "per_slot_tris": {
+     "Grass_Blade": 110
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.103422,
+     -0.101372,
+     0.0
+    ],
+    "bbox_max": [
+     0.112394,
+     0.118315,
+     0.215
+    ],
+    "zmin": 0.0,
+    "height": 0.215,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.114171,
+     0.865755
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 6.958044151961218e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 7,
+    "expected_unique_B": 7,
+    "budget": [
+     80,
+     180
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Grass_Short_C",
+    "mesh_name": "SM_Grass_Short_C_Mesh",
+    "verts": 138,
+    "loops": 462,
+    "polygons": 154,
+    "all_triangles": true,
+    "tris": 154,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "per_slot_tris": {
+     "Grass_Blade": 154
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.149028,
+     -0.124871,
+     0.0
+    ],
+    "bbox_max": [
+     0.157813,
+     0.151403,
+     0.3
+    ],
+    "zmin": 0.0,
+    "height": 0.3,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.22458,
+     0.77622
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 9.876896533977941e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 9,
+    "expected_unique_B": 9,
+    "budget": [
+     80,
+     180
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Grass_Lush_A",
+    "mesh_name": "SM_Grass_Lush_A_Mesh",
+    "verts": 227,
+    "loops": 768,
+    "polygons": 256,
+    "all_triangles": true,
+    "tris": 256,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "per_slot_tris": {
+     "Grass_Blade": 256
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.140405,
+     -0.161219,
+     0.0
+    ],
+    "bbox_max": [
+     0.18061,
+     0.100843,
+     0.36
+    ],
+    "zmin": 0.0,
+    "height": 0.36,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.143064,
+     0.939853
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 9.601962303040779e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 14,
+    "expected_unique_B": 14,
+    "budget": [
+     180,
+     420
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Grass_Lush_B",
+    "mesh_name": "SM_Grass_Lush_B_Mesh",
+    "verts": 265,
+    "loops": 900,
+    "polygons": 300,
+    "all_triangles": true,
+    "tris": 300,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "per_slot_tris": {
+     "Grass_Blade": 300
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.16212,
+     -0.159618,
+     0.0
+    ],
+    "bbox_max": [
+     0.145505,
+     0.194764,
+     0.455
+    ],
+    "zmin": 0.0,
+    "height": 0.455,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.105034,
+     0.917415
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 8.07885739417813e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 16,
+    "expected_unique_B": 16,
+    "budget": [
+     180,
+     420
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Grass_Dry_A",
+    "mesh_name": "SM_Grass_Dry_A_Mesh",
+    "verts": 218,
+    "loops": 672,
+    "polygons": 224,
+    "all_triangles": true,
+    "tris": 224,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "per_slot_tris": {
+     "Grass_Blade": 224
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.122944,
+     -0.131727,
+     0.0
+    ],
+    "bbox_max": [
+     0.107869,
+     0.12883,
+     0.315
+    ],
+    "zmin": 0.0,
+    "height": 0.315,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.102839,
+     0.909618
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 6.646053629655313e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 20,
+    "expected_unique_B": 20,
+    "budget": [
+     100,
+     300
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Grass_Dry_B",
+    "mesh_name": "SM_Grass_Dry_B_Mesh",
+    "verts": 255,
+    "loops": 780,
+    "polygons": 260,
+    "all_triangles": true,
+    "tris": 260,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "per_slot_tris": {
+     "Grass_Blade": 260
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.151375,
+     -0.154006,
+     0.0
+    ],
+    "bbox_max": [
+     0.158836,
+     0.162749,
+     0.435
+    ],
+    "zmin": 0.0,
+    "height": 0.435,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.080649,
+     0.927563
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 6.537138508289075e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 24,
+    "expected_unique_B": 24,
+    "budget": [
+     100,
+     300
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Flower_White_A",
+    "mesh_name": "SM_Flower_White_A_Mesh",
+    "verts": 161,
+    "loops": 528,
+    "polygons": 176,
+    "all_triangles": true,
+    "tris": 176,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "per_slot_tris": {
+     "Flower_Petal": 100,
+     "Flower_Heart": 12,
+     "Flower_Foliage": 64
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.055729,
+     -0.042853,
+     0.0
+    ],
+    "bbox_max": [
+     0.067305,
+     0.046135,
+     0.265
+    ],
+    "zmin": 0.0,
+    "height": 0.265,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.121341,
+     0.869023
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 1.149086557017398e-07,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 14,
+    "expected_unique_B": 14,
+    "budget": [
+     60,
+     180
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Flower_Pink_A",
+    "mesh_name": "SM_Flower_Pink_A_Mesh",
+    "verts": 168,
+    "loops": 540,
+    "polygons": 180,
+    "all_triangles": true,
+    "tris": 180,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "per_slot_tris": {
+     "Flower_Petal": 100,
+     "Flower_Heart": 12,
+     "Flower_Foliage": 68
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.064332,
+     -0.059222,
+     0.0
+    ],
+    "bbox_max": [
+     0.080963,
+     0.038636,
+     0.278
+    ],
+    "zmin": 0.0,
+    "height": 0.278,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.06226,
+     0.936187
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 8.86562071533703e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 15,
+    "expected_unique_B": 15,
+    "budget": [
+     60,
+     180
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Flower_Yellow_A",
+    "mesh_name": "SM_Flower_Yellow_A_Mesh",
+    "verts": 176,
+    "loops": 519,
+    "polygons": 173,
+    "all_triangles": true,
+    "tris": 173,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "per_slot_tris": {
+     "Flower_Petal": 90,
+     "Flower_Heart": 18,
+     "Flower_Foliage": 65
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.064308,
+     -0.047163,
+     0.0
+    ],
+    "bbox_max": [
+     0.074806,
+     0.044946,
+     0.208
+    ],
+    "zmin": 0.0,
+    "height": 0.208,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.081624,
+     0.907106
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 7.68464080147524e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 20,
+    "expected_unique_B": 20,
+    "budget": [
+     60,
+     180
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Reed_A",
+    "mesh_name": "SM_Reed_A_Mesh",
+    "verts": 136,
+    "loops": 555,
+    "polygons": 185,
+    "all_triangles": true,
+    "tris": 185,
+    "material_slots": [
+     "Reed_Foliage",
+     "Reed_Spike"
+    ],
+    "per_slot_tris": {
+     "Reed_Foliage": 121,
+     "Reed_Spike": 64
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.130844,
+     -0.112138,
+     0.0
+    ],
+    "bbox_max": [
+     0.076618,
+     0.140082,
+     0.78
+    ],
+    "zmin": 0.0,
+    "height": 0.78,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.108319,
+     0.846715
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 8.577098320472487e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 8,
+    "expected_unique_B": 8,
+    "budget": [
+     100,
+     300
+    ],
+    "budget_ok": true
+   },
+   {
+    "id": "SM_Reed_B",
+    "mesh_name": "SM_Reed_B_Mesh",
+    "verts": 187,
+    "loops": 774,
+    "polygons": 258,
+    "all_triangles": true,
+    "tris": 258,
+    "material_slots": [
+     "Reed_Foliage",
+     "Reed_Spike"
+    ],
+    "per_slot_tris": {
+     "Reed_Foliage": 138,
+     "Reed_Spike": 120
+    },
+    "transform_identity": true,
+    "bbox_min": [
+     -0.20091,
+     -0.185684,
+     0.0
+    ],
+    "bbox_max": [
+     0.13477,
+     0.249694,
+     0.82
+    ],
+    "zmin": 0.0,
+    "height": 0.82,
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "FLOAT_COLOR",
+      "CORNER"
+     ]
+    ],
+    "active_color": "COLOR_0",
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range_blender": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.20894,
+     0.816764
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_G_minus_uv_v": 0.0,
+    "max_abs_R_minus_z_over_H": 6.64609273171024e-08,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 13,
+    "expected_unique_B": 13,
+    "budget": [
+     100,
+     300
+    ],
+    "budget_ok": true
+   }
+  ],
+  "errors": []
+ },
+ "glb_raw_decode": {
+  "SM_Grass_Short_A": {
+   "file": "SM_Grass_Short_A.glb",
+   "bytes": 16476,
+   "md5": "784268d41e6f27b44f8fde942e549c1e",
+   "sha256": "3a3037f029efc83d8d4da83d153d739903d7fe9880d5e0d665eb2f5272be16fd",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Grass_Blade",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.62,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Grass_Blade",
+     "tris": 120,
+     "glb_vertices": 360,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 360
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 360
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 360
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 360
+      }
+     },
+     "bbox_min": [
+      -0.086972,
+      0.0,
+      -0.101392
+     ],
+     "bbox_max": [
+      0.111464,
+      0.25,
+      0.076365
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      1.0
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.096986,
+      0.915053
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 8,
+     "expected_unique_B_asset": 8,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 7.099007e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.25,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 120,
+   "glb_vertices": 360,
+   "bbox_gltf_yup_min": [
+    -0.086972,
+    0.0,
+    -0.101392
+   ],
+   "bbox_gltf_yup_max": [
+    0.111464,
+    0.25,
+    0.076365
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.086972,
+    -0.076365,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.111464,
+    0.101392,
+    0.25
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.25,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.096986,
+     0.915053
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 8,
+    "expected_unique_B": 8,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Short_B": {
+   "file": "SM_Grass_Short_B.glb",
+   "bytes": 15228,
+   "md5": "0228b4ed2a1e00809aee4d0d4c1daa26",
+   "sha256": "82ac79f423c0ac1d67f1b54de125a4d0a91a13732f7004e6163d7e773858f200",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Grass_Blade",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.62,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Grass_Blade",
+     "tris": 110,
+     "glb_vertices": 330,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 330
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 330
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 330
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 330
+      }
+     },
+     "bbox_min": [
+      -0.103422,
+      0.0,
+      -0.118315
+     ],
+     "bbox_max": [
+      0.112394,
+      0.215,
+      0.101372
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      1.0
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.114168,
+      0.865751
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 7,
+     "expected_unique_B_asset": 7,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 2.431788e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.215,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 110,
+   "glb_vertices": 330,
+   "bbox_gltf_yup_min": [
+    -0.103422,
+    0.0,
+    -0.118315
+   ],
+   "bbox_gltf_yup_max": [
+    0.112394,
+    0.215,
+    0.101372
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.103422,
+    -0.101372,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.112394,
+    0.118315,
+    0.215
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.215,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.114168,
+     0.865751
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 7,
+    "expected_unique_B": 7,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Short_C": {
+   "file": "SM_Grass_Short_C.glb",
+   "bytes": 20772,
+   "md5": "0ffca38a0d1fb6998c2819b30ac8c9c0",
+   "sha256": "07f43ce5e8d97cc50b969b41ce32cd260ff7678629225184762bab3d063b9267",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Grass_Blade",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.62,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Grass_Blade",
+     "tris": 154,
+     "glb_vertices": 462,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 462
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 462
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 462
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 462
+      }
+     },
+     "bbox_min": [
+      -0.149028,
+      0.0,
+      -0.151403
+     ],
+     "bbox_max": [
+      0.157813,
+      0.3,
+      0.124871
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      1.0
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.224582,
+      0.776226
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 9,
+     "expected_unique_B_asset": 9,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 7e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 1.101578e-05,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.3,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 154,
+   "glb_vertices": 462,
+   "bbox_gltf_yup_min": [
+    -0.149028,
+    0.0,
+    -0.151403
+   ],
+   "bbox_gltf_yup_max": [
+    0.157813,
+    0.3,
+    0.124871
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.149028,
+    -0.124871,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.157813,
+    0.151403,
+    0.3
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.3,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.224582,
+     0.776226
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 9,
+    "expected_unique_B": 9,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Lush_A": {
+   "file": "SM_Grass_Lush_A.glb",
+   "bytes": 33620,
+   "md5": "1c3bd177d49f6ee949f1060bb656caeb",
+   "sha256": "5d99da7255f51e8aed312e64f6994337b7285e8f586c4f9ad44aa94a5eccf399",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Grass_Blade",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.62,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Grass_Blade",
+     "tris": 256,
+     "glb_vertices": 768,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 768
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 768
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 768
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 768
+      }
+     },
+     "bbox_min": [
+      -0.140405,
+      0.0,
+      -0.100843
+     ],
+     "bbox_max": [
+      0.18061,
+      0.36,
+      0.161219
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      1.0
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.143069,
+      0.939849
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 14,
+     "expected_unique_B_asset": 14,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 5.113737e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.36,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 256,
+   "glb_vertices": 768,
+   "bbox_gltf_yup_min": [
+    -0.140405,
+    0.0,
+    -0.100843
+   ],
+   "bbox_gltf_yup_max": [
+    0.18061,
+    0.36,
+    0.161219
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.140405,
+    -0.161219,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.18061,
+    0.100843,
+    0.36
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.36,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.143069,
+     0.939849
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 14,
+    "expected_unique_B": 14,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Lush_B": {
+   "file": "SM_Grass_Lush_B.glb",
+   "bytes": 39172,
+   "md5": "f55a559bfdc23a3e408370e030319dc0",
+   "sha256": "b93e24e63904d7489d74eea861523b5566e08a790a2dea410fad0f52a68d96cd",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Grass_Blade",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.62,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Grass_Blade",
+     "tris": 300,
+     "glb_vertices": 900,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 900
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 900
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 900
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 900
+      }
+     },
+     "bbox_min": [
+      -0.16212,
+      0.0,
+      -0.194764
+     ],
+     "bbox_max": [
+      0.145505,
+      0.455,
+      0.159618
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      1.0
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.105028,
+      0.917418
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 16,
+     "expected_unique_B_asset": 16,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 6.117939e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.455,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 300,
+   "glb_vertices": 900,
+   "bbox_gltf_yup_min": [
+    -0.16212,
+    0.0,
+    -0.194764
+   ],
+   "bbox_gltf_yup_max": [
+    0.145505,
+    0.455,
+    0.159618
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.16212,
+    -0.159618,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.145505,
+    0.194764,
+    0.455
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.455,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.105028,
+     0.917418
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 16,
+    "expected_unique_B": 16,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Dry_A": {
+   "file": "SM_Grass_Dry_A.glb",
+   "bytes": 29592,
+   "md5": "ed057f6a65e8385cb0ed8f6666d63e25",
+   "sha256": "3cc552acc4f45736a19f5d9bb7c4c88ff6c0a98502afffaa8f7df5a19721678f",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Grass_Blade",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.62,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Grass_Blade",
+     "tris": 224,
+     "glb_vertices": 672,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 672
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 672
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 672
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 672
+      }
+     },
+     "bbox_min": [
+      -0.122944,
+      0.0,
+      -0.12883
+     ],
+     "bbox_max": [
+      0.107869,
+      0.315,
+      0.131727
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      1.0
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.102846,
+      0.909621
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 20,
+     "expected_unique_B_asset": 20,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 2.353085e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.315,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 224,
+   "glb_vertices": 672,
+   "bbox_gltf_yup_min": [
+    -0.122944,
+    0.0,
+    -0.12883
+   ],
+   "bbox_gltf_yup_max": [
+    0.107869,
+    0.315,
+    0.131727
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.122944,
+    -0.131727,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.107869,
+    0.12883,
+    0.315
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.315,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.102846,
+     0.909621
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 20,
+    "expected_unique_B": 20,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Dry_B": {
+   "file": "SM_Grass_Dry_B.glb",
+   "bytes": 34128,
+   "md5": "1dac49c6be4243b8719a3a61b4f9abab",
+   "sha256": "204609b6dce7858ec6a39c51c46fac6930f9a69fa0375bbbf25744fec0dfe5f4",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Grass_Blade",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.62,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Grass_Blade",
+     "tris": 260,
+     "glb_vertices": 780,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 780
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 780
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 780
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 780
+      }
+     },
+     "bbox_min": [
+      -0.151375,
+      0.0,
+      -0.162749
+     ],
+     "bbox_max": [
+      0.158836,
+      0.435,
+      0.154006
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      1.0
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.080644,
+      0.927565
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 24,
+     "expected_unique_B_asset": 24,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 7.723658e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.435,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 260,
+   "glb_vertices": 780,
+   "bbox_gltf_yup_min": [
+    -0.151375,
+    0.0,
+    -0.162749
+   ],
+   "bbox_gltf_yup_max": [
+    0.158836,
+    0.435,
+    0.154006
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.151375,
+    -0.154006,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.158836,
+    0.162749,
+    0.435
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.435,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.080644,
+     0.927565
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 24,
+    "expected_unique_B": 24,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Flower_White_A": {
+   "file": "SM_Flower_White_A.glb",
+   "bytes": 25796,
+   "md5": "b870ef28fc95fd2ce017ae6dc8e4b08b",
+   "sha256": "604f083162582d9b9f8d426663875cbb071e6a1d5ce2f1bd771983b40affb0b1",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Flower_Petal",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.72,
+      0.72,
+      0.72,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.52,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Flower_Heart",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.34,
+      0.34,
+      0.34,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.6,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Flower_Foliage",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.42,
+      0.42,
+      0.42,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.58,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Flower_Petal",
+     "tris": 100,
+     "glb_vertices": 300,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 300
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 300
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 300
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 300
+      }
+     },
+     "bbox_min": [
+      -0.047373,
+      0.173044,
+      -0.046135
+     ],
+     "bbox_max": [
+      0.067305,
+      0.265,
+      0.042853
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      0.1
+     ],
+     "R_range": [
+      0.652995,
+      1.0
+     ],
+     "G_range": [
+      0.900008,
+      1.0
+     ],
+     "B_range": [
+      0.188098,
+      0.73994
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 10,
+     "expected_unique_B_asset": 14,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 0.999999999,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 2.5953651e-05,
+     "root_ground_wind_max": null,
+     "height_y": 0.265,
+     "ymin": 0.173044,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Flower_Heart",
+     "tris": 12,
+     "glb_vertices": 36,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 36
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 36
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 36
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 36
+      }
+     },
+     "bbox_min": [
+      -0.016092,
+      0.179239,
+      -0.018641
+     ],
+     "bbox_max": [
+      0.042847,
+      0.250883,
+      0.01769
+     ],
+     "u_range": [
+      1.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.1,
+      0.1
+     ],
+     "R_range": [
+      0.676371,
+      0.946731
+     ],
+     "G_range": [
+      0.900008,
+      0.900008
+     ],
+     "B_range": [
+      0.44892,
+      0.703822
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 2,
+     "expected_unique_B_asset": 14,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 0.053269,
+     "corr_R_vs_y": 0.999999999,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 2.4448096e-05,
+     "root_ground_wind_max": null,
+     "height_y": 0.250883,
+     "ymin": 0.179239,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Flower_Foliage",
+     "tris": 64,
+     "glb_vertices": 192,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 192
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 192
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 192
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 192
+      }
+     },
+     "bbox_min": [
+      -0.055729,
+      0.0,
+      -0.012509
+     ],
+     "bbox_max": [
+      0.043128,
+      0.245584,
+      0.042179
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.1,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      0.926726
+     ],
+     "G_range": [
+      0.0,
+      0.900008
+     ],
+     "B_range": [
+      0.12134,
+      0.869017
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 4,
+     "expected_unique_B_asset": 14,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 0.073274,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 1.824389e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.245584,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 176,
+   "glb_vertices": 528,
+   "bbox_gltf_yup_min": [
+    -0.055729,
+    0.0,
+    -0.046135
+   ],
+   "bbox_gltf_yup_max": [
+    0.067305,
+    0.265,
+    0.042853
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.055729,
+    -0.042853,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.067305,
+    0.046135,
+    0.265
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.265,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.12134,
+     0.869017
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 14,
+    "expected_unique_B": 14,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Flower_Pink_A": {
+   "file": "SM_Flower_Pink_A.glb",
+   "bytes": 26300,
+   "md5": "326923011e0dd49075f462a8f853a056",
+   "sha256": "d11f87df6a9f89c96a460e3b294a222d1fec9668c976854c5db19e6fb49aaa48",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Flower_Petal",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.72,
+      0.72,
+      0.72,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.52,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Flower_Heart",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.34,
+      0.34,
+      0.34,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.6,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Flower_Foliage",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.42,
+      0.42,
+      0.42,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.58,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Flower_Petal",
+     "tris": 100,
+     "glb_vertices": 300,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 300
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 300
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 300
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 300
+      }
+     },
+     "bbox_min": [
+      -0.029672,
+      0.168804,
+      -0.038636
+     ],
+     "bbox_max": [
+      0.080963,
+      0.278,
+      0.041373
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      0.1
+     ],
+     "R_range": [
+      0.607202,
+      1.0
+     ],
+     "G_range": [
+      0.900008,
+      1.0
+     ],
+     "B_range": [
+      0.062257,
+      0.936187
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 10,
+     "expected_unique_B_asset": 15,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 3.6653659e-05,
+     "root_ground_wind_max": null,
+     "height_y": 0.278,
+     "ymin": 0.168804,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Flower_Heart",
+     "tris": 12,
+     "glb_vertices": 36,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 36
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 36
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 36
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 36
+      }
+     },
+     "bbox_min": [
+      -0.00467,
+      0.171856,
+      -0.015173
+     ],
+     "bbox_max": [
+      0.058761,
+      0.261492,
+      0.015543
+     ],
+     "u_range": [
+      1.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.1,
+      0.1
+     ],
+     "R_range": [
+      0.618189,
+      0.940627
+     ],
+     "G_range": [
+      0.900008,
+      0.900008
+     ],
+     "B_range": [
+      0.079881,
+      0.603662
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 2,
+     "expected_unique_B_asset": 15,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 0.059373,
+     "corr_R_vs_y": 0.999999999,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 2.5217973e-05,
+     "root_ground_wind_max": null,
+     "height_y": 0.261492,
+     "ymin": 0.171856,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Flower_Foliage",
+     "tris": 68,
+     "glb_vertices": 204,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 204
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 204
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 204
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 204
+      }
+     },
+     "bbox_min": [
+      -0.064332,
+      0.0,
+      -0.018218
+     ],
+     "bbox_max": [
+      0.05318,
+      0.256326,
+      0.059222
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.1,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      0.922042
+     ],
+     "G_range": [
+      0.0,
+      0.900008
+     ],
+     "B_range": [
+      0.079881,
+      0.853254
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 5,
+     "expected_unique_B_asset": 15,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 0.077958,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 1.980737e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.256326,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 180,
+   "glb_vertices": 540,
+   "bbox_gltf_yup_min": [
+    -0.064332,
+    0.0,
+    -0.038636
+   ],
+   "bbox_gltf_yup_max": [
+    0.080963,
+    0.278,
+    0.059222
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.064332,
+    -0.059222,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.080963,
+    0.038636,
+    0.278
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.278,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.062257,
+     0.936187
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 15,
+    "expected_unique_B": 15,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Flower_Yellow_A": {
+   "file": "SM_Flower_Yellow_A.glb",
+   "bytes": 25428,
+   "md5": "79e6251e7499a07c8aa981c22dfd6d96",
+   "sha256": "d7f961a81cf379ee908e0c22a78c9543a7696d405bc3621c0b75c67fd862193a",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Flower_Petal",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.72,
+      0.72,
+      0.72,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.52,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Flower_Heart",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.34,
+      0.34,
+      0.34,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.6,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Flower_Foliage",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.42,
+      0.42,
+      0.42,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.58,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Flower_Petal",
+     "tris": 90,
+     "glb_vertices": 270,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 270
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 270
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 270
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 270
+      }
+     },
+     "bbox_min": [
+      -0.064308,
+      0.123036,
+      -0.044946
+     ],
+     "bbox_max": [
+      0.074806,
+      0.208,
+      0.029721
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      0.1
+     ],
+     "R_range": [
+      0.591516,
+      1.0
+     ],
+     "G_range": [
+      0.900008,
+      1.0
+     ],
+     "B_range": [
+      0.081621,
+      0.819471
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 15,
+     "expected_unique_B_asset": 20,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 1.8966256e-05,
+     "root_ground_wind_max": null,
+     "height_y": 0.208,
+     "ymin": 0.123036,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Flower_Heart",
+     "tris": 18,
+     "glb_vertices": 54,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 54
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 54
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 54
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 54
+      }
+     },
+     "bbox_min": [
+      -0.043717,
+      0.124605,
+      -0.030529
+     ],
+     "bbox_max": [
+      0.053945,
+      0.197132,
+      0.008451
+     ],
+     "u_range": [
+      1.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.1,
+      0.1
+     ],
+     "R_range": [
+      0.599069,
+      0.947753
+     ],
+     "G_range": [
+      0.900008,
+      0.900008
+     ],
+     "B_range": [
+      0.18143,
+      0.709224
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 3,
+     "expected_unique_B_asset": 20,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 0.052247,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 1.3955052e-05,
+     "root_ground_wind_max": null,
+     "height_y": 0.197132,
+     "ymin": 0.124605,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Flower_Foliage",
+     "tris": 65,
+     "glb_vertices": 195,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 195
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 195
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 195
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 195
+      }
+     },
+     "bbox_min": [
+      -0.03996,
+      0.0,
+      -0.04101
+     ],
+     "bbox_max": [
+      0.050014,
+      0.192546,
+      0.047163
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.1,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      0.925704
+     ],
+     "G_range": [
+      0.0,
+      0.900008
+     ],
+     "B_range": [
+      0.18143,
+      0.907103
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 5,
+     "expected_unique_B_asset": 20,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 8e-06,
+     "max_abs_G_minus_uv_v": 8e-06,
+     "max_abs_G_plus_rawV_minus_1": 8e-06,
+     "max_abs_R_minus_y_over_H": 0.074296,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 1.447544e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.192546,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 173,
+   "glb_vertices": 519,
+   "bbox_gltf_yup_min": [
+    -0.064308,
+    0.0,
+    -0.044946
+   ],
+   "bbox_gltf_yup_max": [
+    0.074806,
+    0.208,
+    0.047163
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.064308,
+    -0.047163,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.074806,
+    0.044946,
+    0.208
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.208,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.081621,
+     0.907103
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 20,
+    "expected_unique_B": 20,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 8e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 8e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Reed_A": {
+   "file": "SM_Reed_A.glb",
+   "bytes": 25492,
+   "md5": "e64b5370ab8926a26f980af29e0da240",
+   "sha256": "ba742c7a6e8bd1018481eb10939ad615f021fc8bf7326a8334498f70b31e18b2",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Reed_Foliage",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.46,
+      0.46,
+      0.46,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.58,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Reed_Spike",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.38,
+      0.38,
+      0.38,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.7,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Reed_Foliage",
+     "tris": 121,
+     "glb_vertices": 361,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 361
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 361
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 361
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 361
+      }
+     },
+     "bbox_min": [
+      -0.130844,
+      0.0,
+      -0.140082
+     ],
+     "bbox_max": [
+      0.076618,
+      0.674612,
+      0.112138
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      0.864881
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.108324,
+      0.846708
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 7,
+     "expected_unique_B_asset": 8,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 7e-06,
+     "max_abs_G_minus_uv_v": 7e-06,
+     "max_abs_G_plus_rawV_minus_1": 7e-06,
+     "max_abs_R_minus_y_over_H": 0.135119,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 8.776597e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.674612,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 2,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Reed_Spike",
+     "tris": 64,
+     "glb_vertices": 186,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 186
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 186
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 186
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 186
+      }
+     },
+     "bbox_min": [
+      0.02362,
+      0.657283,
+      -0.030622
+     ],
+     "bbox_max": [
+      0.061051,
+      0.78,
+      -0.000957
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      0.07
+     ],
+     "R_range": [
+      0.842664,
+      1.0
+     ],
+     "G_range": [
+      0.930007,
+      1.0
+     ],
+     "B_range": [
+      0.335409,
+      0.335409
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 1,
+     "expected_unique_B_asset": 8,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 7e-06,
+     "max_abs_G_minus_uv_v": 7e-06,
+     "max_abs_G_plus_rawV_minus_1": 7e-06,
+     "max_abs_R_minus_y_over_H": 7e-06,
+     "corr_R_vs_y": 0.999999997,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 4.7316452e-05,
+     "root_ground_wind_max": null,
+     "height_y": 0.78,
+     "ymin": 0.657283,
+     "corner_split_saved_vertices": 6,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 185,
+   "glb_vertices": 547,
+   "bbox_gltf_yup_min": [
+    -0.130844,
+    0.0,
+    -0.140082
+   ],
+   "bbox_gltf_yup_max": [
+    0.076618,
+    0.78,
+    0.112138
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.130844,
+    -0.112138,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.076618,
+    0.140082,
+    0.78
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.78,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.108324,
+     0.846708
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 8,
+    "expected_unique_B": 8,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 7e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 7e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  },
+  "SM_Reed_B": {
+   "file": "SM_Reed_B.glb",
+   "bytes": 34924,
+   "md5": "c11e032d883e069b82dd828eabd8379c",
+   "sha256": "827f42e014ac5e1e5917ac66dd94f9ce731ede7b4835b50a04ba315582c2fdfd",
+   "generator": "Khronos glTF Blender I/O v5.2.41",
+   "gltf_version": "2.0",
+   "materials": [
+    {
+     "name": "Reed_Foliage",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.46,
+      0.46,
+      0.46,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.58,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    },
+    {
+     "name": "Reed_Spike",
+     "doubleSided": true,
+     "baseColorFactor": [
+      0.38,
+      0.38,
+      0.38,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.7,
+     "alphaMode": "OPAQUE",
+     "has_texture": false
+    }
+   ],
+   "node_has_transform": false,
+   "primitives": [
+    {
+     "material": "Reed_Foliage",
+     "tris": 138,
+     "glb_vertices": 412,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 412
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 412
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 412
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 412
+      }
+     },
+     "bbox_min": [
+      -0.084408,
+      0.0,
+      -0.14088
+     ],
+     "bbox_max": [
+      0.13477,
+      0.781693,
+      0.123106
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      1.0
+     ],
+     "R_range": [
+      0.0,
+      0.953277
+     ],
+     "G_range": [
+      0.0,
+      1.0
+     ],
+     "B_range": [
+      0.208942,
+      0.81677
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 7,
+     "expected_unique_B_asset": 13,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 7e-06,
+     "max_abs_G_minus_uv_v": 7e-06,
+     "max_abs_G_plus_rawV_minus_1": 7e-06,
+     "max_abs_R_minus_y_over_H": 0.046723,
+     "corr_R_vs_y": 1.0,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 3.476365e-06,
+     "root_ground_wind_max": 0.0,
+     "height_y": 0.781693,
+     "ymin": 0.0,
+     "corner_split_saved_vertices": 2,
+     "role_wind_ok": true
+    },
+    {
+     "material": "Reed_Spike",
+     "tris": 120,
+     "glb_vertices": 360,
+     "indices_componentType": 5123,
+     "accessor_formats": {
+      "POSITION": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 360
+      },
+      "NORMAL": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC3",
+       "count": 360
+      },
+      "TEXCOORD_0": {
+       "componentType": 5126,
+       "normalized": false,
+       "type": "VEC2",
+       "count": 360
+      },
+      "COLOR_0": {
+       "componentType": 5123,
+       "normalized": true,
+       "type": "VEC4",
+       "count": 360
+      }
+     },
+     "bbox_min": [
+      -0.20091,
+      0.629654,
+      -0.249694
+     ],
+     "bbox_max": [
+      0.102499,
+      0.82,
+      0.185684
+     ],
+     "u_range": [
+      0.0,
+      1.0
+     ],
+     "v_raw_range": [
+      0.0,
+      0.07
+     ],
+     "R_range": [
+      0.767864,
+      1.0
+     ],
+     "G_range": [
+      0.930007,
+      1.0
+     ],
+     "B_range": [
+      0.223148,
+      0.666209
+     ],
+     "A_range": [
+      1.0,
+      1.0
+     ],
+     "unique_B_values": 6,
+     "expected_unique_B_asset": 13,
+     "max_abs_G_minus_uv_v_blender_is_one_minus": 7e-06,
+     "max_abs_G_minus_uv_v": 7e-06,
+     "max_abs_G_plus_rawV_minus_1": 7e-06,
+     "max_abs_R_minus_y_over_H": 8e-06,
+     "corr_R_vs_y": 0.999999998,
+     "normal_length_min": 1.0,
+     "normal_length_max": 1.0,
+     "normal_vs_geometric_face_dot_min": 1.0,
+     "min_tri_area_m2": 6.809068e-06,
+     "root_ground_wind_max": null,
+     "height_y": 0.82,
+     "ymin": 0.629654,
+     "corner_split_saved_vertices": 0,
+     "role_wind_ok": true
+    }
+   ],
+   "tris": 258,
+   "glb_vertices": 772,
+   "bbox_gltf_yup_min": [
+    -0.20091,
+    0.0,
+    -0.249694
+   ],
+   "bbox_gltf_yup_max": [
+    0.13477,
+    0.82,
+    0.185684
+   ],
+   "bbox_recovered_blender_zup_min": [
+    -0.20091,
+    -0.185684,
+    0.0
+   ],
+   "bbox_recovered_blender_zup_max": [
+    0.13477,
+    0.249694,
+    0.82
+   ],
+   "bbox_vs_source_max_abs_error_m": 0.0,
+   "asset_level": {
+    "height_y": 0.82,
+    "ymin_y": 0.0,
+    "max_abs_R_minus_y_over_H": 8e-06,
+    "corr_R_vs_y": 1.0,
+    "G_range": [
+     0.0,
+     1.0
+    ],
+    "B_range": [
+     0.208942,
+     0.81677
+    ],
+    "root_vertices": 3,
+    "root_ground_wind_max": 0.0,
+    "unique_B_values": 13,
+    "expected_unique_B": 13,
+    "max_abs_colorG_plus_TEXCOORD0_y_minus_1": 7e-06,
+    "max_abs_TEXCOORD0_v_minus_one_minus_colorG": 7e-06,
+    "TEXCOORD0_u_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "errors": [],
+   "pass": true
+  }
+ },
+ "fbx_raw": {
+  "SM_Grass_Short_A": {
+   "file": "SM_Grass_Short_A.fbx",
+   "bytes": 21452,
+   "md5": "2516e4a66e718f57f36b9aa3eb455155",
+   "sha256": "8c61757df7b3a2ac394024a6f1c66f9f657f48bc5c51cb0019d771d03fe0eb9a",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Grass_Blade"
+   ],
+   "material_props": [
+    {
+     "name": "Grass_Blade",
+     "DiffuseColor": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 110,
+    "triangles": 120,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.086972,
+     -0.076365,
+     0.0
+    ],
+    "bbox_max": [
+     0.111464,
+     0.101392,
+     0.25
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Grass_Short_A",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 120,
+    "normals_index_length": 360,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 110,
+    "colors_stored": 110,
+    "polygon_vertices": 360,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.096991,
+     0.915046
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 8,
+    "expected_unique_B_asset": 8,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Short_B": {
+   "file": "SM_Grass_Short_B.fbx",
+   "bytes": 21196,
+   "md5": "bfc493b3efe0cbe1b26f4e509b32440e",
+   "sha256": "03f1f2c6d31b022463fc07af186ccb8e5fefb3390cce31697c80af4d092c0a4f",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Grass_Blade"
+   ],
+   "material_props": [
+    {
+     "name": "Grass_Blade",
+     "DiffuseColor": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 100,
+    "triangles": 110,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.103422,
+     -0.101372,
+     0.0
+    ],
+    "bbox_max": [
+     0.112394,
+     0.118315,
+     0.215
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Grass_Short_B",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 110,
+    "normals_index_length": 330,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 100,
+    "colors_stored": 100,
+    "polygon_vertices": 330,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.114171,
+     0.865755
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 7,
+    "expected_unique_B_asset": 7,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Short_C": {
+   "file": "SM_Grass_Short_C.fbx",
+   "bytes": 23356,
+   "md5": "6085d3d65b9d6022fffddd988772eba7",
+   "sha256": "ab0e4bece7dab9ecfb614e7df6ddfc4baebfc5d3f27a58f6efecc6ee8706af0b",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Grass_Blade"
+   ],
+   "material_props": [
+    {
+     "name": "Grass_Blade",
+     "DiffuseColor": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 138,
+    "triangles": 154,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.149028,
+     -0.124871,
+     0.0
+    ],
+    "bbox_max": [
+     0.157813,
+     0.151403,
+     0.3
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Grass_Short_C",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 154,
+    "normals_index_length": 462,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 138,
+    "colors_stored": 138,
+    "polygon_vertices": 462,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.22458,
+     0.77622
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 9,
+    "expected_unique_B_asset": 9,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Lush_A": {
+   "file": "SM_Grass_Lush_A.fbx",
+   "bytes": 28204,
+   "md5": "0eef3a742384ca3109d5ceb5cc257195",
+   "sha256": "922f48b0675c702bacc909a1ac5ea269c0f443792b549269d20371c5602d3ce9",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Grass_Blade"
+   ],
+   "material_props": [
+    {
+     "name": "Grass_Blade",
+     "DiffuseColor": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 227,
+    "triangles": 256,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.140405,
+     -0.161219,
+     0.0
+    ],
+    "bbox_max": [
+     0.18061,
+     0.100843,
+     0.36
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Grass_Lush_A",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 256,
+    "normals_index_length": 768,
+    "max_abs_length_error": 2e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 227,
+    "colors_stored": 227,
+    "polygon_vertices": 768,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.143064,
+     0.939853
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 14,
+    "expected_unique_B_asset": 14,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Lush_B": {
+   "file": "SM_Grass_Lush_B.fbx",
+   "bytes": 30316,
+   "md5": "065d4b497a04b5e082a776dcce2bbe60",
+   "sha256": "5db9152a82431d4005ad3cc8e998bc469166bb33fdc2e143932489f551ad057e",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Grass_Blade"
+   ],
+   "material_props": [
+    {
+     "name": "Grass_Blade",
+     "DiffuseColor": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 265,
+    "triangles": 300,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.16212,
+     -0.159618,
+     0.0
+    ],
+    "bbox_max": [
+     0.145505,
+     0.194764,
+     0.455
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Grass_Lush_B",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 300,
+    "normals_index_length": 900,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 265,
+    "colors_stored": 265,
+    "polygon_vertices": 900,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.105034,
+     0.917415
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 16,
+    "expected_unique_B_asset": 16,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Dry_A": {
+   "file": "SM_Grass_Dry_A.fbx",
+   "bytes": 26796,
+   "md5": "e87c14c6e5156c09f19ba162d2602df2",
+   "sha256": "5221e0953e470ba9551443cfee6d4831c7d7c7c301b7e5ee1bf81d1570afd988",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Grass_Blade"
+   ],
+   "material_props": [
+    {
+     "name": "Grass_Blade",
+     "DiffuseColor": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 218,
+    "triangles": 224,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.122944,
+     -0.131727,
+     0.0
+    ],
+    "bbox_max": [
+     0.107869,
+     0.12883,
+     0.315
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Grass_Dry_A",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 224,
+    "normals_index_length": 672,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 218,
+    "colors_stored": 206,
+    "polygon_vertices": 672,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.102839,
+     0.909618
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 20,
+    "expected_unique_B_asset": 20,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Grass_Dry_B": {
+   "file": "SM_Grass_Dry_B.fbx",
+   "bytes": 28588,
+   "md5": "b4ea9c376161c268662e2e6cad2018ae",
+   "sha256": "04a5f1166cebcdf16ba579ff53cf587a0a6eb2d00ad35442503835c655c36481",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Grass_Blade"
+   ],
+   "material_props": [
+    {
+     "name": "Grass_Blade",
+     "DiffuseColor": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 255,
+    "triangles": 260,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.151375,
+     -0.154006,
+     0.0
+    ],
+    "bbox_max": [
+     0.158836,
+     0.162749,
+     0.435
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Grass_Dry_B",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 260,
+    "normals_index_length": 780,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 255,
+    "colors_stored": 237,
+    "polygon_vertices": 780,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.080649,
+     0.927563
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 24,
+    "expected_unique_B_asset": 24,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Flower_White_A": {
+   "file": "SM_Flower_White_A.fbx",
+   "bytes": 26412,
+   "md5": "e65fc8481c713c072b3d2df43ac4c918",
+   "sha256": "853c4f2351f9593d6274d9c07ab2b1318a8dbb046dd91cd98b683679b53f3ae4",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Flower_Petal",
+    "Flower_Heart",
+    "Flower_Foliage"
+   ],
+   "material_props": [
+    {
+     "name": "Flower_Petal",
+     "DiffuseColor": [
+      0.72,
+      0.72,
+      0.72
+     ]
+    },
+    {
+     "name": "Flower_Heart",
+     "DiffuseColor": [
+      0.34,
+      0.34,
+      0.34
+     ]
+    },
+    {
+     "name": "Flower_Foliage",
+     "DiffuseColor": [
+      0.42,
+      0.42,
+      0.42
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 161,
+    "triangles": 176,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.055729,
+     -0.042853,
+     0.0
+    ],
+    "bbox_max": [
+     0.067305,
+     0.046135,
+     0.265
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Flower_White_A",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 176,
+    "normals_index_length": 528,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 161,
+    "colors_stored": 161,
+    "polygon_vertices": 528,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.121341,
+     0.869023
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 14,
+    "expected_unique_B_asset": 14,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Flower_Pink_A": {
+   "file": "SM_Flower_Pink_A.fbx",
+   "bytes": 26716,
+   "md5": "67a61a5b92cf9f47caeed2d21d39938a",
+   "sha256": "b740ab9c721a574a4c639cada76d9f567390dc7f126b1b2f9d8e7490baf773e9",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Flower_Petal",
+    "Flower_Heart",
+    "Flower_Foliage"
+   ],
+   "material_props": [
+    {
+     "name": "Flower_Petal",
+     "DiffuseColor": [
+      0.72,
+      0.72,
+      0.72
+     ]
+    },
+    {
+     "name": "Flower_Heart",
+     "DiffuseColor": [
+      0.34,
+      0.34,
+      0.34
+     ]
+    },
+    {
+     "name": "Flower_Foliage",
+     "DiffuseColor": [
+      0.42,
+      0.42,
+      0.42
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 168,
+    "triangles": 180,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.064332,
+     -0.059222,
+     0.0
+    ],
+    "bbox_max": [
+     0.080963,
+     0.038636,
+     0.278
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Flower_Pink_A",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 180,
+    "normals_index_length": 540,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 168,
+    "colors_stored": 168,
+    "polygon_vertices": 540,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.06226,
+     0.936187
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 15,
+    "expected_unique_B_asset": 15,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Flower_Yellow_A": {
+   "file": "SM_Flower_Yellow_A.fbx",
+   "bytes": 26652,
+   "md5": "94f4609394b2f27a6ac7e277a0829fb7",
+   "sha256": "06b26d8a01cc28363adad907c25722b65875aaf4703c95f4ad158d335307e267",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Flower_Petal",
+    "Flower_Heart",
+    "Flower_Foliage"
+   ],
+   "material_props": [
+    {
+     "name": "Flower_Petal",
+     "DiffuseColor": [
+      0.72,
+      0.72,
+      0.72
+     ]
+    },
+    {
+     "name": "Flower_Heart",
+     "DiffuseColor": [
+      0.34,
+      0.34,
+      0.34
+     ]
+    },
+    {
+     "name": "Flower_Foliage",
+     "DiffuseColor": [
+      0.42,
+      0.42,
+      0.42
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 176,
+    "triangles": 173,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.064308,
+     -0.047163,
+     0.0
+    ],
+    "bbox_max": [
+     0.074806,
+     0.044946,
+     0.208
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Flower_Yellow_A",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 173,
+    "normals_index_length": 519,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 176,
+    "colors_stored": 176,
+    "polygon_vertices": 519,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.081624,
+     0.907106
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 20,
+    "expected_unique_B_asset": 20,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Reed_A": {
+   "file": "SM_Reed_A.fbx",
+   "bytes": 25052,
+   "md5": "41352c29379468613e2edbfefff6b858",
+   "sha256": "1cf26deb70bb9546b104ca525678f18112138cd1f9cb271af19a34677038e521",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Reed_Foliage",
+    "Reed_Spike"
+   ],
+   "material_props": [
+    {
+     "name": "Reed_Foliage",
+     "DiffuseColor": [
+      0.46,
+      0.46,
+      0.46
+     ]
+    },
+    {
+     "name": "Reed_Spike",
+     "DiffuseColor": [
+      0.38,
+      0.38,
+      0.38
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 136,
+    "triangles": 185,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.130844,
+     -0.112138,
+     0.0
+    ],
+    "bbox_max": [
+     0.076618,
+     0.140082,
+     0.78
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Reed_A",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 185,
+    "normals_index_length": 555,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 136,
+    "colors_stored": 136,
+    "polygon_vertices": 555,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.108319,
+     0.846715
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 8,
+    "expected_unique_B_asset": 8,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  },
+  "SM_Reed_B": {
+   "file": "SM_Reed_B.fbx",
+   "bytes": 28204,
+   "md5": "0297de174e4cfcfcaa88da8d62253b90",
+   "sha256": "a32d9f879885825e3ff4a47f26defb2be93781f43c556543e4130513c1ecc695",
+   "fbx_version": 7400,
+   "geometry_count": 1,
+   "model_count": 1,
+   "fbx_materials": [
+    "Reed_Foliage",
+    "Reed_Spike"
+   ],
+   "material_props": [
+    {
+     "name": "Reed_Foliage",
+     "DiffuseColor": [
+      0.46,
+      0.46,
+      0.46
+     ]
+    },
+    {
+     "name": "Reed_Spike",
+     "DiffuseColor": [
+      0.38,
+      0.38,
+      0.38
+     ]
+    }
+   ],
+   "raw_geometry": {
+    "vertices": 187,
+    "triangles": 258,
+    "all_triangles": true,
+    "bbox_min": [
+     -0.20091,
+     -0.185684,
+     0.0
+    ],
+    "bbox_max": [
+     0.13477,
+     0.249694,
+     0.82
+    ],
+    "axes_note": "raw FBX Geometry vertices are Blender Z-up (metres); FBX Model node transform below converts to FBX world axes/units",
+    "bbox_vs_source_max_abs_error": 0.0
+   },
+   "model_name": "SM_Reed_B",
+   "model_lcl_rotation": [
+    -90.000009,
+    0.0,
+    0.0
+   ],
+   "model_lcl_scaling": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "model_culling": "CullingOff",
+   "global_settings": {
+    "UpAxis": [
+     1
+    ],
+    "UpAxisSign": [
+     1
+    ],
+    "FrontAxis": [
+     2
+    ],
+    "FrontAxisSign": [
+     1
+    ],
+    "CoordAxis": [
+     0
+    ],
+    "CoordAxisSign": [
+     1
+    ],
+    "UnitScaleFactor": [
+     1.0
+    ],
+    "OriginalUnitScaleFactor": [
+     1.0
+    ]
+   },
+   "normals_layer": {
+    "mapping": "ByPolygonVertex",
+    "reference": "IndexToDirect",
+    "unique_normal_vectors": 258,
+    "normals_index_length": 774,
+    "max_abs_length_error": 1e-07,
+    "index_range_valid": true,
+    "normal_vs_geometric_face_dot_min": 1.0
+   },
+   "uv_color_layer": {
+    "uv_name": "UV0",
+    "color_name": "COLOR_0",
+    "uv_mapping": "ByPolygonVertex",
+    "uv_reference": "IndexToDirect",
+    "color_mapping": "ByPolygonVertex",
+    "color_reference": "IndexToDirect",
+    "uv_unique_pairs": 187,
+    "colors_stored": 179,
+    "polygon_vertices": 774,
+    "raw_uv_u_range": [
+     0.0,
+     1.0
+    ],
+    "raw_uv_v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.20894,
+     0.816764
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "unique_B_values": 13,
+    "expected_unique_B_asset": 13,
+    "max_abs_rawUVv_minus_colorG_same_index_pair": 0.0,
+    "max_abs_rawUVv_plus_colorG_minus_1": 1.0,
+    "raw_uv_v_equals_color_G_directly": true,
+    "root_ground_wind_max": null,
+    "colors_type_requested": "LINEAR",
+    "colors_linear_readback": true,
+    "polygon_vertex_G_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "fbx_two_sided_flag_present": false,
+   "errors": [],
+   "pass": true
+  }
+ },
+ "reimport": {
+  "glb": {
+   "SM_Grass_Short_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Short_A",
+    "mesh_name": "SM_Grass_Short_A_Mesh",
+    "verts": 360,
+    "polygons": 120,
+    "triangles": 120,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.086972,
+     -0.076365,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.111464,
+     0.101392,
+     0.25
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.097587,
+     0.913099
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.00291,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.00291,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.284608,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 7,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Short_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Short_B",
+    "mesh_name": "SM_Grass_Short_B_Mesh",
+    "verts": 330,
+    "polygons": 110,
+    "triangles": 110,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.103422,
+     -0.101372,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.112394,
+     0.118315,
+     0.215
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.114435,
+     0.863157
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.003229,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.003229,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.283697,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 6,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Short_C": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Short_C",
+    "mesh_name": "SM_Grass_Short_C_Mesh",
+    "verts": 462,
+    "polygons": 154,
+    "triangles": 154,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.149028,
+     -0.124871,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.157813,
+     0.151403,
+     0.3
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.223228,
+     0.775822
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.003144,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.003144,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.287462,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 9,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Lush_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Lush_A",
+    "mesh_name": "SM_Grass_Lush_A_Mesh",
+    "verts": 768,
+    "polygons": 256,
+    "triangles": 256,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.140405,
+     -0.161219,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.18061,
+     0.100843,
+     0.36
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.144129,
+     0.938686
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.003144,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.003144,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.288135,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 12,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Lush_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Lush_B",
+    "mesh_name": "SM_Grass_Lush_B_Mesh",
+    "verts": 900,
+    "polygons": 300,
+    "triangles": 300,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.16212,
+     -0.159618,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.145505,
+     0.194764,
+     0.455
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.104616,
+     0.921582
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.003144,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.003144,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.286475,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 15,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Dry_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Dry_A",
+    "mesh_name": "SM_Grass_Dry_A_Mesh",
+    "verts": 672,
+    "polygons": 224,
+    "triangles": 224,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.122944,
+     -0.131727,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.107869,
+     0.12883,
+     0.315
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.102242,
+     0.913099
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.003934,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.003934,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.283697,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 19,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Dry_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Dry_B",
+    "mesh_name": "SM_Grass_Dry_B_Mesh",
+    "verts": 780,
+    "polygons": 260,
+    "triangles": 260,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.151375,
+     -0.154006,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.158836,
+     0.162749,
+     0.435
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.08022,
+     0.930111
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.004394,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.004394,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.283697,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 24,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Flower_White_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Flower_White_A",
+    "mesh_name": "SM_Flower_White_A_Mesh",
+    "verts": 528,
+    "polygons": 176,
+    "triangles": 176,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.055729,
+     -0.042853,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.067305,
+     0.046135,
+     0.265
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.122139,
+     0.871367
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.004223,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.004223,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.285143,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 13,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Flower_Pink_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Flower_Pink_A",
+    "mesh_name": "SM_Flower_Pink_A_Mesh",
+    "verts": 540,
+    "polygons": 180,
+    "triangles": 180,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.064332,
+     -0.059222,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.080963,
+     0.038636,
+     0.278
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.06301,
+     0.938686
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.004223,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.004223,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.286145,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 15,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Flower_Yellow_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Flower_Yellow_A",
+    "mesh_name": "SM_Flower_Yellow_A_Mesh",
+    "verts": 519,
+    "polygons": 173,
+    "triangles": 173,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.064308,
+     -0.047163,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.074806,
+     0.044946,
+     0.208
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.082283,
+     0.904661
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.00373,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.00373,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.285143,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 20,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Reed_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Reed_A",
+    "mesh_name": "SM_Reed_A_Mesh",
+    "verts": 547,
+    "polygons": 185,
+    "triangles": 185,
+    "material_slots": [
+     "Reed_Foliage",
+     "Reed_Spike"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.130844,
+     -0.112138,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.076618,
+     0.140082,
+     0.78
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.109462,
+     0.846873
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.003868,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.003868,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.283165,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 8,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Reed_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Reed_B",
+    "mesh_name": "SM_Reed_B_Mesh",
+    "verts": 772,
+    "polygons": 258,
+    "triangles": 258,
+    "material_slots": [
+     "Reed_Foliage",
+     "Reed_Spike"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [
+     [
+      "Color",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.20091,
+     -0.185684,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.13477,
+     0.249694,
+     0.82
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.208637,
+     0.814847
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.004095,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.004095,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.286279,
+    "reimport_uv_v_equals_wind": true,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": false,
+    "unique_B_values": 13,
+    "uv_layer_used": "UVMap",
+    "color_attribute_used": "Color",
+    "importer_color_notes": "Blender glTF importer stores COLOR_0 as BYTE_COLOR/CORNER named 'Color'; UV layer named 'UVMap'. V is flipped back to wind=UV.v; linear channels are preserved within 8-bit quantization (~0.003 max).",
+    "errors": [],
+    "pass": true
+   }
+  },
+  "fbx": {
+   "SM_Grass_Short_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Short_A",
+    "mesh_name": "SM_Grass_Short_A_Mesh.001",
+    "verts": 110,
+    "polygons": 120,
+    "triangles": 120,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.086972,
+     -0.076365,
+     -0.0
+    ],
+    "world_bbox_max": [
+     0.111464,
+     0.101392,
+     0.25
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.009721,
+     0.814847
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.286028,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.286028,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001938,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 7,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Short_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Short_B",
+    "mesh_name": "SM_Grass_Short_B_Mesh.001",
+    "verts": 100,
+    "polygons": 110,
+    "triangles": 110,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.103422,
+     -0.101372,
+     -0.0
+    ],
+    "world_bbox_max": [
+     0.112394,
+     0.118315,
+     0.215
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.012286,
+     0.723055
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.287471,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.287471,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001938,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 7,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Short_C": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Short_C",
+    "mesh_name": "SM_Grass_Short_C_Mesh.001",
+    "verts": 138,
+    "polygons": 154,
+    "triangles": 154,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.149028,
+     -0.124871,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.157813,
+     0.151403,
+     0.3
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.040915,
+     0.564712
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.28699,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.28699,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001938,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 9,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Lush_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Lush_A",
+    "mesh_name": "SM_Grass_Lush_A_Mesh.001",
+    "verts": 227,
+    "polygons": 256,
+    "triangles": 256,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.140405,
+     -0.161219,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.18061,
+     0.100843,
+     0.36
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.017642,
+     0.871367
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.28876,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.28876,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001938,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 12,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Lush_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Lush_B",
+    "mesh_name": "SM_Grass_Lush_B_Mesh.001",
+    "verts": 265,
+    "polygons": 300,
+    "triangles": 300,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.16212,
+     -0.159618,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.145505,
+     0.194764,
+     0.455
+    ],
+    "world_bbox_vs_source_max_abs_error": 1e-07,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.01096,
+     0.822786
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.28876,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.28876,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001938,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 15,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Dry_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Dry_A",
+    "mesh_name": "SM_Grass_Dry_A_Mesh.001",
+    "verts": 218,
+    "polygons": 224,
+    "triangles": 224,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.122944,
+     -0.131727,
+     -0.0
+    ],
+    "world_bbox_max": [
+     0.107869,
+     0.12883,
+     0.315
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.01033,
+     0.806952
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.286509,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.286509,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001893,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 20,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Grass_Dry_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Grass_Dry_B",
+    "mesh_name": "SM_Grass_Dry_B_Mesh.001",
+    "verts": 255,
+    "polygons": 260,
+    "triangles": 260,
+    "material_slots": [
+     "Grass_Blade"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.151375,
+     -0.154006,
+     -0.0
+    ],
+    "world_bbox_max": [
+     0.158836,
+     0.162749,
+     0.435
+    ],
+    "world_bbox_vs_source_max_abs_error": 1e-07,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.007499,
+     0.846873
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.286509,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.286509,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001808,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 24,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Flower_White_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Flower_White_A",
+    "mesh_name": "SM_Flower_White_A_Mesh.001",
+    "verts": 161,
+    "polygons": 176,
+    "triangles": 176,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.055729,
+     -0.042853,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.067305,
+     0.046135,
+     0.265
+    ],
+    "world_bbox_vs_source_max_abs_error": 1e-07,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.013702,
+     0.730461
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.285195,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.285195,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001961,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 14,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Flower_Pink_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Flower_Pink_A",
+    "mesh_name": "SM_Flower_Pink_A_Mesh.001",
+    "verts": 168,
+    "polygons": 180,
+    "triangles": 180,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.064332,
+     -0.059222,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.080963,
+     0.038636,
+     0.278
+    ],
+    "world_bbox_vs_source_max_abs_error": 1e-07,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.005182,
+     0.863157
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.28859,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.28859,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001961,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 15,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Flower_Yellow_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Flower_Yellow_A",
+    "mesh_name": "SM_Flower_Yellow_A_Mesh.001",
+    "verts": 176,
+    "polygons": 173,
+    "triangles": 173,
+    "material_slots": [
+     "Flower_Petal",
+     "Flower_Heart",
+     "Flower_Foliage"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.064308,
+     -0.047163,
+     -0.0
+    ],
+    "world_bbox_max": [
+     0.074806,
+     0.044946,
+     0.208
+    ],
+    "world_bbox_vs_source_max_abs_error": 0.0,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.007499,
+     0.799103
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.28493,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.28493,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001961,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 20,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Reed_A": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Reed_A",
+    "mesh_name": "SM_Reed_A_Mesh.001",
+    "verts": 136,
+    "polygons": 185,
+    "triangles": 185,
+    "material_slots": [
+     "Reed_Foliage",
+     "Reed_Spike"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.130844,
+     -0.112138,
+     -0.0
+    ],
+    "world_bbox_max": [
+     0.076618,
+     0.140082,
+     0.78
+    ],
+    "world_bbox_vs_source_max_abs_error": 1e-07,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.011612,
+     0.686685
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.287954,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.287954,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001872,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 8,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   },
+   "SM_Reed_B": {
+    "import_op": [
+     "FINISHED"
+    ],
+    "mesh_objects": 1,
+    "lights": 0,
+    "cameras": 0,
+    "object_name": "SM_Reed_B",
+    "mesh_name": "SM_Reed_B_Mesh.001",
+    "verts": 187,
+    "polygons": 258,
+    "triangles": 258,
+    "material_slots": [
+     "Reed_Foliage",
+     "Reed_Spike"
+    ],
+    "uv_layers": [
+     "UV0"
+    ],
+    "color_attributes": [
+     [
+      "COLOR_0",
+      "BYTE_COLOR",
+      "CORNER"
+     ]
+    ],
+    "world_bbox_min": [
+     -0.20091,
+     -0.185684,
+     0.0
+    ],
+    "world_bbox_max": [
+     0.13477,
+     0.249694,
+     0.82
+    ],
+    "world_bbox_vs_source_max_abs_error": 2e-07,
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "color_R_range": [
+     0.0,
+     1.0
+    ],
+    "color_G_range": [
+     0.0,
+     1.0
+    ],
+    "color_B_range": [
+     0.035601,
+     0.630757
+    ],
+    "color_A_range": [
+     1.0,
+     1.0
+    ],
+    "max_abs_colorG_minus_uv_v": 0.287954,
+    "max_abs_colorG_plus_uv_v_minus_1": 1.0,
+    "max_abs_uv_v_minus_imported_colorG_linear": 0.287954,
+    "max_abs_uv_v_minus_linear_to_srgb_of_imported_G": 0.001942,
+    "reimport_uv_v_equals_wind": false,
+    "reimport_uv_v_flipped_vs_wind": false,
+    "reimport_uv_v_equals_wind_after_importers_srgb_encode": true,
+    "unique_B_values": 13,
+    "uv_layer_used": "UV0",
+    "color_attribute_used": "COLOR_0",
+    "importer_color_notes": "Blender 5.2.3 FBX importer reads the raw linear FBX color layer as if sRGB and re-encodes to linear BYTE_COLOR ('COLOR_0'), darkening channels (imported linear color.G = srgb_to_linear(raw G)). Raw FBX bytes were measured separately and equal wind/height exactly. UV layer keeps name 'UV0' and v == wind.",
+    "errors": [],
+    "pass": true
+   }
+  }
+ },
+ "previews": {
+  "Previews_Clean/Clean_01_PaletteTriptych.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 2400,
+   "height": 1350,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 3088630,
+   "md5": "33373e5f617b19a038f468d7f3bf6595"
+  },
+  "Previews_Clean/Clean_02_FlowersReeds.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 2400,
+   "height": 1500,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 3037878,
+   "md5": "89cf518fd5bcfb0862170fac690392bd"
+  },
+  "Previews_Clean/Clean_03_Attr_Height_R.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 1800,
+   "height": 1200,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 1776989,
+   "md5": "b4771cb414b3fcdffde76641fbfa8dc8"
+  },
+  "Previews_Clean/Clean_03_Attr_Wind_G.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 1800,
+   "height": 1200,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 1781691,
+   "md5": "8ebfd2641744fb01d73dbd18e1b7711f"
+  },
+  "Previews_Clean/Clean_03_Attr_Random_B.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 1800,
+   "height": 1200,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 1785363,
+   "md5": "9d576ddf6f021a14950cd4a627cd09e5"
+  },
+  "Previews_Clean/Clean_03_Attr_RawRGB.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 1800,
+   "height": 1200,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 1846833,
+   "md5": "a0723a598c1f7e761439d091da317eb6"
+  },
+  "Preview_01_PaletteTriptych.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 2600,
+   "height": 2000,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 2687194,
+   "md5": "2c0a0bd6d1a67a31e686209cee02ec3a"
+  },
+  "Preview_02_FlowersReeds.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 2600,
+   "height": 2080,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 2540349,
+   "md5": "9e9acc96c86dc3980932220a11161891"
+  },
+  "Preview_03_Attributes.png": {
+   "exists": true,
+   "png_signature": true,
+   "width": 2500,
+   "height": 2300,
+   "bit_depth": 8,
+   "color_type": 2,
+   "bytes": 1940272,
+   "md5": "775444dae446964b6ea0d906f2313851"
+  }
+ },
+ "render_report": {
+  "palette": {
+   "out": "Clean_01_PaletteTriptych.png",
+   "res": [
+    2400,
+    1350
+   ],
+   "samples": 128,
+   "device": "GPU",
+   "ndc": {
+    "worst_ndc": 0.9488,
+    "min_depth": 4.0935,
+    "behind": 0
+   },
+   "seconds": 3.73,
+   "instances": 24
+  },
+  "blender": "5.2.3 LTS",
+  "note": "Preview-only: palettes read vertex attributes at render time; raw GLB/FBX carry neutral gray source materials.",
+  "attr": {
+   "res": {
+    "R": {
+     "out": "Clean_03_Attr_Height_R.png",
+     "seconds": 1.16
+    },
+    "G": {
+     "out": "Clean_03_Attr_Wind_G.png",
+     "seconds": 1.06
+    },
+    "B": {
+     "out": "Clean_03_Attr_Random_B.png",
+     "seconds": 0.97
+    },
+    "RGB": {
+     "out": "Clean_03_Attr_RawRGB.png",
+     "seconds": 0.94
+    }
+   },
+   "res_px": [
+    1800,
+    1200
+   ],
+   "samples": 192,
+   "device": "GPU",
+   "ndc": {
+    "worst_ndc": 0.9469,
+    "min_depth": 2.7226,
+    "behind": 0
+   }
+  },
+  "flowers_reeds": {
+   "out": "Clean_02_FlowersReeds.png",
+   "res": [
+    2400,
+    1500
+   ],
+   "samples": 128,
+   "device": "GPU",
+   "ndc": {
+    "worst_ndc": 0.9236,
+    "min_depth": 2.5511,
+    "behind": 0
+   },
+   "seconds": 4.08,
+   "instances": 8
+  }
+ },
+ "checks": [
+  {
+   "id": "files_present",
+   "verdict": "pass",
+   "detail": "12 GLB + 12 FBX + blend + 6 clean PNG + 3 annotated sheets exist"
+  },
+  {
+   "id": "blend_assets_contract",
+   "verdict": "pass",
+   "detail": "12 single-mesh objects, identity, budgets, slots, UV0+COLOR_0 FLOAT_COLOR/CORNER, G==v, R==z/H, A==1, root wind==0, unique B == elements"
+  },
+  {
+   "id": "glb_raw_decode",
+   "verdict": "pass",
+   "detail": "all 12 GLB: glTF2.0, +Y-up, single mesh node without TRS, TEXCOORD_0 float, COLOR_0 ushort normalized linear RGBA, doubleSided gray materials, normals align with CCW winding, budgets"
+  },
+  {
+   "id": "fbx_raw_binary",
+   "verdict": "pass",
+   "detail": "all 12 FBX 7400: single geometry/model, triangles, raw UV.v == color.G == wind, color A=1, unique B == elements, linear gray materials"
+  },
+  {
+   "id": "reimport_glb",
+   "verdict": "pass",
+   "detail": "all 12 GLB re-imported into Blender: tri counts/slots/attributes intact, unit scale/axes recovered"
+  },
+  {
+   "id": "reimport_fbx",
+   "verdict": "pass",
+   "detail": "all 12 FBX re-imported into Blender: tri counts/slots/attributes intact; CAVEAT: Blender FBX importer reinterprets raw linear color bytes as sRGB (darkens .color); UV.v==wind and linear_to_srgb(imported COLOR_0.G)==UV.v within .00196. Raw FBX layer itself is linear and exact."
+  }
+ ],
+ "limitations": [
+  "UE 5.9 import, UAsset/Material/HISM setup and runtime FPS were NOT executed by grass-artist; raw files only. Any density/cull figures are recommendations, not measured UE performance.",
+  "GLB raw TEXCOORD_0.y is 1 - wind by standard glTF V flip; COLOR_0.G is direct linear wind. Blender reimport flips V back (UVMap) and stores color as BYTE_COLOR (<=0.0044 error vs u16 raw).",
+  "FBX raw (binary 7400) stores geometry vertices Z-up in metres with FBX Model Lcl Rotation [-90,0,0] / Lcl Scaling [100,100,100] and GlobalSettings UpAxis=1(Y). Blender reimport restores world Z-up bbox within 2e-7 m. Raw FBX UV.v equals COLOR_0.G equals wind exactly (no V flip); raw FBX color bytes are linear.",
+  "Blender 5.2.3 FBX importer applies an sRGB-to-linear conversion to the raw linear FBX colors, so .color readback is darkened (G 0.103 -> 0.0103). This is an importer color-space interpretation, not raw FBX corruption. Prefer GLB or test FBX vertex-color gamma in the target UE importer.",
+  "FBX materials carry names/gray diffuse factors but no FBX 'TwoSided' property; the FBX Model records Culling='CullingOff' (measured on all 12). Source Blender materials are double sided and GLB has doubleSided=true. Set TwoSided in UE for both formats.",
+  "Leaves/petals are thin single-layer folded open ribbons (not closed solids, roots buried/hidden, no alpha textures).",
+  "No optional clover/trifoliate variant was delivered; all 12 required core assets are complete within triangle budgets."
+ ],
+ "verdict": "pass",
+ "failed_checks": [],
+ "elapsed_s": 1.05
+}
