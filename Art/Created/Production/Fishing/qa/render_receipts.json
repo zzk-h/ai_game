@@ -1,0 +1,111 @@
+{
+  "engine": "CYCLES",
+  "renderer_version": "5.2.3 LTS",
+  "shots": [
+    {
+      "shot": "fish_pair",
+      "max_abs_ndc_x": 0.893,
+      "max_abs_ndc_y": 0.4701,
+      "ndc_x_min_max": [
+        -0.893,
+        0.8748
+      ],
+      "ndc_y_min_max": [
+        -0.2993,
+        0.4701
+      ],
+      "inside_frame": true,
+      "resolution": [
+        1680,
+        1080
+      ],
+      "samples": 160,
+      "render_seconds": 2.31,
+      "file": "previews\\clean\\fish_states_raw.png"
+    },
+    {
+      "shot": "unripe",
+      "max_abs_ndc_x": 0.4064,
+      "max_abs_ndc_y": 0.6404,
+      "ndc_x_min_max": [
+        -0.4064,
+        0.3451
+      ],
+      "ndc_y_min_max": [
+        -0.2144,
+        0.6404
+      ],
+      "inside_frame": true,
+      "resolution": [
+        1500,
+        1060
+      ],
+      "samples": 160,
+      "render_seconds": 1.84,
+      "file": "previews\\clean\\fish_unripe_raw.png"
+    },
+    {
+      "shot": "ripe",
+      "max_abs_ndc_x": 0.4064,
+      "max_abs_ndc_y": 0.6404,
+      "ndc_x_min_max": [
+        -0.4064,
+        0.3451
+      ],
+      "ndc_y_min_max": [
+        -0.2144,
+        0.6404
+      ],
+      "inside_frame": true,
+      "resolution": [
+        1500,
+        1060
+      ],
+      "samples": 160,
+      "render_seconds": 1.83,
+      "file": "previews\\clean\\fish_ripe_raw.png"
+    },
+    {
+      "shot": "rod",
+      "max_abs_ndc_x": 0.9475,
+      "max_abs_ndc_y": 0.9624,
+      "ndc_x_min_max": [
+        -0.9475,
+        0.8336
+      ],
+      "ndc_y_min_max": [
+        -0.9624,
+        0.4917
+      ],
+      "inside_frame": true,
+      "resolution": [
+        1760,
+        1088
+      ],
+      "samples": 160,
+      "render_seconds": 2.14,
+      "file": "previews\\clean\\rod_bobber_raw.png"
+    },
+    {
+      "shot": "waterline",
+      "max_abs_ndc_x": 0.88,
+      "max_abs_ndc_y": 0.5513,
+      "ndc_x_min_max": [
+        -0.88,
+        0.8623
+      ],
+      "ndc_y_min_max": [
+        -0.5513,
+        0.213
+      ],
+      "inside_frame": true,
+      "resolution": [
+        1680,
+        1080
+      ],
+      "samples": 160,
+      "render_seconds": 2.03,
+      "file": "previews\\clean\\fish_at_waterline_raw.png"
+    }
+  ]
+}

@@ -1,0 +1,1493 @@
+{
+  "blender": "5.2.3 LTS",
+  "palette": {
+    "paddy_side": {
+      "srgb": "#8A5837",
+      "roughness": 0.78
+    },
+    "paddy_rim": {
+      "srgb": "#B77D4B",
+      "roughness": 0.72
+    },
+    "paddy_bowl": {
+      "srgb": "#6B4429",
+      "roughness": 0.86
+    },
+    "paddy_mud": {
+      "srgb": "#6E472B",
+      "roughness": 0.74
+    },
+    "paddy_mudtop": {
+      "srgb": "#8D5D39",
+      "roughness": 0.72
+    },
+    "water": {
+      "srgb": "#25B4C6",
+      "roughness": 0.1
+    },
+    "ripple": {
+      "srgb": "#BFF2EE",
+      "roughness": 0.22
+    },
+    "pad": {
+      "srgb": "#62C586",
+      "roughness": 0.46
+    },
+    "unripe_deep": {
+      "srgb": "#1B9557",
+      "roughness": 0.56
+    },
+    "unripe_fresh": {
+      "srgb": "#35BF58",
+      "roughness": 0.54
+    },
+    "unripe_lime": {
+      "srgb": "#98DA55",
+      "roughness": 0.52
+    },
+    "unripe_stem": {
+      "srgb": "#79CB68",
+      "roughness": 0.52
+    },
+    "ripe_fresh": {
+      "srgb": "#2FB454",
+      "roughness": 0.55
+    },
+    "ripe_fresh2": {
+      "srgb": "#1E9D62",
+      "roughness": 0.55
+    },
+    "ripe_lime": {
+      "srgb": "#8FD052",
+      "roughness": 0.52
+    },
+    "ripe_deep": {
+      "srgb": "#178F54",
+      "roughness": 0.56
+    },
+    "ripe_olive": {
+      "srgb": "#C4AE43",
+      "roughness": 0.56
+    },
+    "ripe_stem": {
+      "srgb": "#86C25B",
+      "roughness": 0.52
+    },
+    "ripe_straw": {
+      "srgb": "#E8BB4C",
+      "roughness": 0.48
+    },
+    "ripe_gold": {
+      "srgb": "#FDC03A",
+      "roughness": 0.36
+    },
+    "ripe_amber": {
+      "srgb": "#E99624",
+      "roughness": 0.38
+    },
+    "ripe_light": {
+      "srgb": "#FFD765",
+      "roughness": 0.34
+    }
+  },
+  "unripe": {
+    "leaf_tips": [
+      {
+        "tip_z": 0.38521039485931396,
+        "tip_xy": [
+          -0.03794224560260773,
+          0.11114013940095901
+        ],
+        "peak_z": 0.3862546533346176,
+        "name": "GEO_Rice_Unripe_Leaf_01_Flag",
+        "role": "flag",
+        "mat": "unripe_lime",
+        "az": 119.2,
+        "L": 0.1945,
+        "a0": 86.2,
+        "a1": -10.6
+      },
+      {
+        "tip_z": 0.31086263060569763,
+        "tip_xy": [
+          0.1731661558151245,
+          0.06838060170412064
+        ],
+        "peak_z": 0.3329184204339981,
+        "name": "GEO_Rice_Unripe_Leaf_02_Mid",
+        "role": "mid",
+        "mat": "unripe_fresh",
+        "az": 8.77,
+        "L": 0.2538,
+        "a0": 76.8,
+        "a1": -43.0
+      },
+      {
+        "tip_z": 0.2376611828804016,
+        "tip_xy": [
+          -0.18811698257923126,
+          -0.06227404624223709
+        ],
+        "peak_z": 0.2764400839805603,
+        "name": "GEO_Rice_Unripe_Leaf_03_Mid",
+        "role": "mid",
+        "mat": "unripe_fresh",
+        "az": 205.82,
+        "L": 0.2728,
+        "a0": 69.8,
+        "a1": -57.2
+      },
+      {
+        "tip_z": 0.33761119842529297,
+        "tip_xy": [
+          -0.09904903173446655,
+          -0.14074115455150604
+        ],
+        "peak_z": 0.34050071239471436,
+        "name": "GEO_Rice_Unripe_Leaf_04_Flag",
+        "role": "flag",
+        "mat": "unripe_lime",
+        "az": 235.23,
+        "L": 0.2083,
+        "a0": 82.0,
+        "a1": -16.6
+      },
+      {
+        "tip_z": 0.24307602643966675,
+        "tip_xy": [
+          -0.20097282528877258,
+          0.012844279408454895
+        ],
+        "peak_z": 0.2718914672732353,
+        "name": "GEO_Rice_Unripe_Leaf_05_Mid",
+        "role": "mid",
+        "mat": "unripe_deep",
+        "az": 174.83,
+        "L": 0.2467,
+        "a0": 74.2,
+        "a1": -51.3
+      },
+      {
+        "tip_z": 0.12605006992816925,
+        "tip_xy": [
+          0.05478823184967041,
+          -0.23711392283439636
+        ],
+        "peak_z": 0.1895201951265335,
+        "name": "GEO_Rice_Unripe_Leaf_06_Low",
+        "role": "low",
+        "mat": "unripe_deep",
+        "az": 282.38,
+        "L": 0.29,
+        "a0": 54.1,
+        "a1": -68.3
+      },
+      {
+        "tip_z": 0.34967148303985596,
+        "tip_xy": [
+          0.14366041123867035,
+          -0.11039726436138153
+        ],
+        "peak_z": 0.3535829782485962,
+        "name": "GEO_Rice_Unripe_Leaf_07_Flag",
+        "role": "flag",
+        "mat": "unripe_lime",
+        "az": 324.58,
+        "L": 0.2149,
+        "a0": 82.9,
+        "a1": -19.4
+      },
+      {
+        "tip_z": 0.2522929906845093,
+        "tip_xy": [
+          0.1617165207862854,
+          0.09493641555309296
+        ],
+        "peak_z": 0.27504630386829376,
+        "name": "GEO_Rice_Unripe_Leaf_08_Mid",
+        "role": "mid",
+        "mat": "unripe_fresh",
+        "az": 35.76,
+        "L": 0.2401,
+        "a0": 74.0,
+        "a1": -44.7
+      },
+      {
+        "tip_z": 0.11742055416107178,
+        "tip_xy": [
+          0.2373066544532776,
+          -0.12656867504119873
+        ],
+        "peak_z": 0.1862281784415245,
+        "name": "GEO_Rice_Unripe_Leaf_09_Low",
+        "role": "low",
+        "mat": "unripe_deep",
+        "az": 341.63,
+        "L": 0.3033,
+        "a0": 51.0,
+        "a1": -68.7
+      },
+      {
+        "tip_z": 0.2581632137298584,
+        "tip_xy": [
+          0.1771945357322693,
+          -0.0851094126701355
+        ],
+        "peak_z": 0.2849009409546852,
+        "name": "GEO_Rice_Unripe_Leaf_10_Mid",
+        "role": "mid",
+        "mat": "unripe_fresh",
+        "az": 311.37,
+        "L": 0.2385,
+        "a0": 73.0,
+        "a1": -49.6
+      },
+      {
+        "tip_z": 0.15242764353752136,
+        "tip_xy": [
+          0.06444959342479706,
+          0.23161020874977112
+        ],
+        "peak_z": 0.20180335640907288,
+        "name": "GEO_Rice_Unripe_Leaf_11_Low",
+        "role": "low",
+        "mat": "unripe_deep",
+        "az": 85.03,
+        "L": 0.2681,
+        "a0": 54.6,
+        "a1": -61.2
+      },
+      {
+        "tip_z": 0.3318046033382416,
+        "tip_xy": [
+          0.11594808101654053,
+          0.13084426522254944
+        ],
+        "peak_z": 0.3340943828225136,
+        "name": "GEO_Rice_Unripe_Leaf_12_Flag",
+        "role": "flag",
+        "mat": "unripe_lime",
+        "az": 54.95,
+        "L": 0.1848,
+        "a0": 83.0,
+        "a1": -15.7
+      },
+      {
+        "tip_z": 0.24793562293052673,
+        "tip_xy": [
+          -0.2068749964237213,
+          -0.04716607928276062
+        ],
+        "peak_z": 0.27487168461084366,
+        "name": "GEO_Rice_Unripe_Leaf_13_Mid",
+        "role": "mid",
+        "mat": "unripe_fresh",
+        "az": 207.0,
+        "L": 0.2424,
+        "a0": 72.2,
+        "a1": -49.1
+      },
+      {
+        "tip_z": 0.13655908405780792,
+        "tip_xy": [
+          -0.17862175405025482,
+          0.15078645944595337
+        ],
+        "peak_z": 0.1876474767923355,
+        "name": "GEO_Rice_Unripe_Leaf_14_Low",
+        "role": "low",
+        "mat": "unripe_deep",
+        "az": 132.19,
+        "L": 0.2595,
+        "a0": 55.4,
+        "a1": -64.8
+      },
+      {
+        "tip_z": 0.31716862320899963,
+        "tip_xy": [
+          -0.13789203763008118,
+          0.0815948098897934
+        ],
+        "peak_z": 0.31940560787916183,
+        "name": "GEO_Rice_Unripe_Leaf_15_Flag",
+        "role": "flag",
+        "mat": "unripe_lime",
+        "az": 147.68,
+        "L": 0.1805,
+        "a0": 86.0,
+        "a1": -16.0
+      },
+      {
+        "tip_z": 0.2501825988292694,
+        "tip_xy": [
+          0.008484563790261745,
+          -0.1456221491098404
+        ],
+        "peak_z": 0.25490862131118774,
+        "name": "GEO_Rice_Unripe_Leaf_16_Young",
+        "role": "young",
+        "mat": "unripe_lime",
+        "az": 264.89,
+        "L": 0.166,
+        "a0": 82.9,
+        "a1": -24.1
+      },
+      {
+        "tip_z": 0.18284867703914642,
+        "tip_xy": [
+          0.08701063692569733,
+          -0.11082052439451218
+        ],
+        "peak_z": 0.1958053782582283,
+        "name": "GEO_Rice_Unripe_Leaf_17_Young",
+        "role": "young",
+        "mat": "unripe_lime",
+        "az": 319.82,
+        "L": 0.1589,
+        "a0": 73.4,
+        "a1": -41.2
+      },
+      {
+        "tip_z": 0.1413566768169403,
+        "tip_xy": [
+          0.07531873881816864,
+          -0.05618054419755936
+        ],
+        "peak_z": 0.1441248208284378,
+        "name": "GEO_Rice_Unripe_Leaf_18_Bud",
+        "role": "bud",
+        "mat": "unripe_lime",
+        "az": 315.91,
+        "L": 0.164,
+        "a0": 88.8,
+        "a1": -18.9
+      }
+    ]
+  },
+  "mature": {
+    "leaf_tips": [
+      {
+        "tip_z": 0.5188648700714111,
+        "tip_xy": [
+          -0.07914920896291733,
+          0.12907648086547852
+        ],
+        "peak_z": 0.5237896293401718,
+        "name": "GEO_Rice_Mature_Leaf_01_Flag",
+        "role": "flag",
+        "mat": "ripe_fresh",
+        "az": 133.27,
+        "L": 0.2437,
+        "a0": 86.8,
+        "a1": -21.0
+      },
+      {
+        "tip_z": 0.39275285601615906,
+        "tip_xy": [
+          0.16221068799495697,
+          0.04145766422152519
+        ],
+        "peak_z": 0.4149038568139076,
+        "name": "GEO_Rice_Mature_Leaf_02_Mid",
+        "role": "mid",
+        "mat": "ripe_fresh2",
+        "az": -3.04,
+        "L": 0.2359,
+        "a0": 79.1,
+        "a1": -45.7
+      },
+      {
+        "tip_z": 0.24136149883270264,
+        "tip_xy": [
+          -0.1978352814912796,
+          -0.08927641063928604
+        ],
+        "peak_z": 0.28657401353120804,
+        "name": "GEO_Rice_Mature_Leaf_03_Low",
+        "role": "low",
+        "mat": "ripe_olive",
+        "az": 213.29,
+        "L": 0.2753,
+        "a0": 59.2,
+        "a1": -58.1
+      },
+      {
+        "tip_z": 0.48489394783973694,
+        "tip_xy": [
+          0.1768353283405304,
+          -0.09214593470096588
+        ],
+        "peak_z": 0.49018117785453796,
+        "name": "GEO_Rice_Mature_Leaf_04_Flag",
+        "role": "flag",
+        "mat": "ripe_lime",
+        "az": 324.09,
+        "L": 0.2263,
+        "a0": 84.0,
+        "a1": -22.4
+      },
+      {
+        "tip_z": 0.3780498206615448,
+        "tip_xy": [
+          0.05128350108861923,
+          0.1216382160782814
+        ],
+        "peak_z": 0.3907129094004631,
+        "name": "GEO_Rice_Mature_Leaf_05_Mid",
+        "role": "mid",
+        "mat": "ripe_fresh",
+        "az": 94.62,
+        "L": 0.2132,
+        "a0": 79.9,
+        "a1": -35.2
+      },
+      {
+        "tip_z": 0.1780659258365631,
+        "tip_xy": [
+          0.23006199300289154,
+          -0.08838865160942078
+        ],
+        "peak_z": 0.2398989424109459,
+        "name": "GEO_Rice_Mature_Leaf_06_Low",
+        "role": "low",
+        "mat": "ripe_fresh2",
+        "az": 332.19,
+        "L": 0.2794,
+        "a0": 55.4,
+        "a1": -69.5
+      },
+      {
+        "tip_z": 0.4833671450614929,
+        "tip_xy": [
+          -0.17245377600193024,
+          -0.08785673975944519
+        ],
+        "peak_z": 0.48814554512500763,
+        "name": "GEO_Rice_Mature_Leaf_07_Flag",
+        "role": "flag",
+        "mat": "ripe_lime",
+        "az": 217.62,
+        "L": 0.2303,
+        "a0": 86.7,
+        "a1": -21.3
+      },
+      {
+        "tip_z": 0.3759617507457733,
+        "tip_xy": [
+          -0.08360153436660767,
+          0.11880524456501007
+        ],
+        "peak_z": 0.3887189105153084,
+        "name": "GEO_Rice_Mature_Leaf_08_Mid",
+        "role": "mid",
+        "mat": "ripe_fresh",
+        "az": 100.21,
+        "L": 0.2177,
+        "a0": 81.7,
+        "a1": -35.3
+      },
+      {
+        "tip_z": 0.17871248722076416,
+        "tip_xy": [
+          -0.23236683011054993,
+          -0.08617210388183594
+        ],
+        "peak_z": 0.23846923559904099,
+        "name": "GEO_Rice_Mature_Leaf_09_Low",
+        "role": "low",
+        "mat": "ripe_deep",
+        "az": 207.99,
+        "L": 0.2808,
+        "a0": 55.7,
+        "a1": -67.5
+      },
+      {
+        "tip_z": 0.35357606410980225,
+        "tip_xy": [
+          0.20113548636436462,
+          0.08868598937988281
+        ],
+        "peak_z": 0.3758866414427757,
+        "name": "GEO_Rice_Mature_Leaf_10_Mid",
+        "role": "mid",
+        "mat": "ripe_fresh2",
+        "az": 14.05,
+        "L": 0.2223,
+        "a0": 71.4,
+        "a1": -45.7
+      },
+      {
+        "tip_z": 0.2052607238292694,
+        "tip_xy": [
+          0.14833731949329376,
+          0.1754816472530365
+        ],
+        "peak_z": 0.2492656409740448,
+        "name": "GEO_Rice_Mature_Leaf_11_Low",
+        "role": "low",
+        "mat": "ripe_olive",
+        "az": 57.99,
+        "L": 0.2468,
+        "a0": 56.2,
+        "a1": -60.5
+      },
+      {
+        "tip_z": 0.4636771082878113,
+        "tip_xy": [
+          -0.034891046583652496,
+          0.12220937013626099
+        ],
+        "peak_z": 0.46808677911758423,
+        "name": "GEO_Rice_Mature_Leaf_12_Flag",
+        "role": "flag",
+        "mat": "ripe_fresh",
+        "az": 145.53,
+        "L": 0.2136,
+        "a0": 85.9,
+        "a1": -21.1
+      },
+      {
+        "tip_z": 0.33753952383995056,
+        "tip_xy": [
+          -0.20204535126686096,
+          0.07676523923873901
+        ],
+        "peak_z": 0.36487381905317307,
+        "name": "GEO_Rice_Mature_Leaf_13_Mid",
+        "role": "mid",
+        "mat": "ripe_fresh2",
+        "az": 167.28,
+        "L": 0.221,
+        "a0": 73.0,
+        "a1": -53.0
+      },
+      {
+        "tip_z": 0.1999761313199997,
+        "tip_xy": [
+          -0.1542081981897354,
+          0.15650932490825653
+        ],
+        "peak_z": 0.24592319875955582,
+        "name": "GEO_Rice_Mature_Leaf_14_Low",
+        "role": "low",
+        "mat": "ripe_olive",
+        "az": 128.46,
+        "L": 0.2418,
+        "a0": 59.5,
+        "a1": -64.9
+      },
+      {
+        "tip_z": 0.45451974868774414,
+        "tip_xy": [
+          0.041816346347332,
+          0.08658722043037415
+        ],
+        "peak_z": 0.45717957615852356,
+        "name": "GEO_Rice_Mature_Leaf_15_Flag",
+        "role": "flag",
+        "mat": "ripe_fresh",
+        "az": 16.82,
+        "L": 0.2076,
+        "a0": 85.8,
+        "a1": -16.3
+      },
+      {
+        "tip_z": 0.39880433678627014,
+        "tip_xy": [
+          0.010421820916235447,
+          -0.17104333639144897
+        ],
+        "peak_z": 0.4045596197247505,
+        "name": "GEO_Rice_Mature_Leaf_16_Flag",
+        "role": "flag",
+        "mat": "ripe_lime",
+        "az": 267.84,
+        "L": 0.1928,
+        "a0": 82.8,
+        "a1": -25.2
+      },
+      {
+        "tip_z": 0.2392197996377945,
+        "tip_xy": [
+          -0.09642446786165237,
+          -0.14336389303207397
+        ],
+        "peak_z": 0.26399362087249756,
+        "name": "GEO_Rice_Mature_Leaf_17_Low",
+        "role": "low",
+        "mat": "ripe_fresh",
+        "az": 234.07,
+        "L": 0.2005,
+        "a0": 66.2,
+        "a1": -51.8
+      }
+    ],
+    "panicles": [
+      {
+        "id": 1,
+        "tiller": 1,
+        "peak_z": 0.50153998285532,
+        "tip": [
+          0.13142676651477814,
+          0.13689130544662476,
+          0.3866170644760132
+        ],
+        "Lr": 0.285,
+        "theta": 32
+      },
+      {
+        "id": 2,
+        "tiller": 2,
+        "peak_z": 0.48005443066358566,
+        "tip": [
+          0.24770772457122803,
+          -0.10020705312490463,
+          0.3560355007648468
+        ],
+        "Lr": 0.3,
+        "theta": -14
+      },
+      {
+        "id": 3,
+        "tiller": 3,
+        "peak_z": 0.4700544402003288,
+        "tip": [
+          -0.2455056756734848,
+          -0.09995350241661072,
+          0.34603551030158997
+        ],
+        "Lr": 0.3,
+        "theta": 196
+      },
+      {
+        "id": 4,
+        "tiller": 4,
+        "peak_z": 0.46510353684425354,
+        "tip": [
+          0.1302129328250885,
+          0.23454442620277405,
+          0.3581806719303131
+        ],
+        "Lr": 0.275,
+        "theta": 70
+      },
+      {
+        "id": 5,
+        "tiller": 5,
+        "peak_z": 0.45256272703409195,
+        "tip": [
+          -0.23347151279449463,
+          0.15723523497581482,
+          0.3418758511543274
+        ],
+        "Lr": 0.28,
+        "theta": 150
+      },
+      {
+        "id": 6,
+        "tiller": 6,
+        "peak_z": 0.4044356197118759,
+        "tip": [
+          -0.043720997869968414,
+          -0.20363914966583252,
+          0.30492815375328064
+        ],
+        "Lr": 0.235,
+        "theta": 243
+      }
+    ],
+    "grain_count": 135
+  },
+  "exports": {
+    "Unripe": {
+      "paddy": {
+        "verts": 2658,
+        "tris": 5180,
+        "materials": [
+          "MAT_Rice_Pad",
+          "MAT_Rice_PaddyBowl",
+          "MAT_Rice_PaddyMud",
+          "MAT_Rice_PaddyMudtop",
+          "MAT_Rice_PaddyRim",
+          "MAT_Rice_PaddySide",
+          "MAT_Rice_Ripple",
+          "MAT_Rice_UnripeDeep",
+          "MAT_Rice_UnripeFresh",
+          "MAT_Rice_UnripeLime",
+          "MAT_Rice_UnripeStem",
+          "MAT_Rice_Water"
+        ],
+        "bbox_min": [
+          -0.21175,
+          -0.23797,
+          0.0
+        ],
+        "bbox_max": [
+          0.23803,
+          0.23277,
+          0.38804
+        ],
+        "size": [
+          0.44978,
+          0.47074,
+          0.38804
+        ]
+      },
+      "clump": {
+        "verts": 2004,
+        "tris": 3912,
+        "materials": [
+          "MAT_Rice_UnripeDeep",
+          "MAT_Rice_UnripeFresh",
+          "MAT_Rice_UnripeLime",
+          "MAT_Rice_UnripeStem"
+        ],
+        "bbox_min": [
+          -0.20844,
+          -0.23797,
+          0.0
+        ],
+        "bbox_max": [
+          0.23803,
+          0.23277,
+          0.35873
+        ],
+        "size": [
+          0.44648,
+          0.47074,
+          0.35873
+        ],
+        "z_shift_applied": -0.02931
+      }
+    },
+    "Mature": {
+      "paddy": {
+        "verts": 8791,
+        "tris": 16654,
+        "materials": [
+          "MAT_Rice_Pad",
+          "MAT_Rice_PaddyBowl",
+          "MAT_Rice_PaddyMud",
+          "MAT_Rice_PaddyMudtop",
+          "MAT_Rice_PaddyRim",
+          "MAT_Rice_PaddySide",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeDeep",
+          "MAT_Rice_RipeFresh",
+          "MAT_Rice_RipeFresh2",
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeLight",
+          "MAT_Rice_RipeLime",
+          "MAT_Rice_RipeOlive",
+          "MAT_Rice_RipeStem",
+          "MAT_Rice_RipeStraw",
+          "MAT_Rice_Ripple",
+          "MAT_Rice_Water"
+        ],
+        "bbox_min": [
+          -0.27402,
+          -0.23266,
+          0.0
+        ],
+        "bbox_max": [
+          0.27656,
+          0.25779,
+          0.52584
+        ],
+        "size": [
+          0.55057,
+          0.49044,
+          0.52584
+        ]
+      },
+      "clump": {
+        "verts": 8137,
+        "tris": 15386,
+        "materials": [
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeDeep",
+          "MAT_Rice_RipeFresh",
+          "MAT_Rice_RipeFresh2",
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeLight",
+          "MAT_Rice_RipeLime",
+          "MAT_Rice_RipeOlive",
+          "MAT_Rice_RipeStem",
+          "MAT_Rice_RipeStraw"
+        ],
+        "bbox_min": [
+          -0.27402,
+          -0.23266,
+          0.0
+        ],
+        "bbox_max": [
+          0.27656,
+          0.25779,
+          0.49627
+        ],
+        "size": [
+          0.55057,
+          0.49044,
+          0.49627
+        ],
+        "z_shift_applied": -0.02956
+      }
+    }
+  },
+  "parts": {
+    "Unripe": [
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Bank",
+        "verts": 180,
+        "tris": 356,
+        "materials": [
+          "MAT_Rice_PaddySide",
+          "MAT_Rice_PaddyRim",
+          "MAT_Rice_PaddyBowl"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Water",
+        "verts": 146,
+        "tris": 288,
+        "materials": [
+          "MAT_Rice_Water"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Mound",
+        "verts": 109,
+        "tris": 214,
+        "materials": [
+          "MAT_Rice_PaddyMud",
+          "MAT_Rice_PaddyMudtop"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Ripple_01",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Ripple_02",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Ripple_03",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Ripple_04",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Pad_01",
+        "verts": 25,
+        "tris": 46,
+        "materials": [
+          "MAT_Rice_Pad"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Pad_02",
+        "verts": 25,
+        "tris": 46,
+        "materials": [
+          "MAT_Rice_Pad"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Paddy_Pad_03",
+        "verts": 25,
+        "tris": 46,
+        "materials": [
+          "MAT_Rice_Pad"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Stem_01",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_UnripeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Stem_02",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_UnripeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Stem_03",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_UnripeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Stem_04",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_UnripeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Stem_05",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_UnripeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Stem_06",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_UnripeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_01_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_02_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_03_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_04_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_05_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeDeep"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_06_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeDeep"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_07_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_08_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_09_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeDeep"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_10_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_11_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeDeep"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_12_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_13_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_14_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeDeep"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_15_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_16_Young",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_17_Young",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Unripe_Leaf_18_Bud",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_UnripeLime"
+        ]
+      }
+    ],
+    "Mature": [
+      {
+        "name": "GEO_Rice_Mature_Paddy_Bank",
+        "verts": 180,
+        "tris": 356,
+        "materials": [
+          "MAT_Rice_PaddySide",
+          "MAT_Rice_PaddyRim",
+          "MAT_Rice_PaddyBowl"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Water",
+        "verts": 146,
+        "tris": 288,
+        "materials": [
+          "MAT_Rice_Water"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Mound",
+        "verts": 109,
+        "tris": 214,
+        "materials": [
+          "MAT_Rice_PaddyMud",
+          "MAT_Rice_PaddyMudtop"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Ripple_01",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Ripple_02",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Ripple_03",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Ripple_04",
+        "verts": 36,
+        "tris": 68,
+        "materials": [
+          "MAT_Rice_Ripple"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Pad_01",
+        "verts": 25,
+        "tris": 46,
+        "materials": [
+          "MAT_Rice_Pad"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Pad_02",
+        "verts": 25,
+        "tris": 46,
+        "materials": [
+          "MAT_Rice_Pad"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Paddy_Pad_03",
+        "verts": 25,
+        "tris": 46,
+        "materials": [
+          "MAT_Rice_Pad"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Stem_01",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_RipeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Stem_02",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_RipeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Stem_03",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_RipeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Stem_04",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_RipeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Stem_05",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_RipeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Stem_06",
+        "verts": 67,
+        "tris": 130,
+        "materials": [
+          "MAT_Rice_RipeStem"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_01_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_02_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh2"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_03_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeOlive"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_04_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_05_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_06_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh2"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_07_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_08_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_09_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeDeep"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_10_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh2"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_11_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeOlive"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_12_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_13_Mid",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh2"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_14_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeOlive"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_15_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_16_Flag",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeLime"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Leaf_17_Low",
+        "verts": 89,
+        "tris": 174,
+        "materials": [
+          "MAT_Rice_RipeFresh"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_01_Stalk",
+        "verts": 325,
+        "tris": 606,
+        "materials": [
+          "MAT_Rice_RipeStraw"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_01_Grains",
+        "verts": 768,
+        "tris": 1440,
+        "materials": [
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeLight"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_02_Stalk",
+        "verts": 349,
+        "tris": 650,
+        "materials": [
+          "MAT_Rice_RipeStraw"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_02_Grains",
+        "verts": 928,
+        "tris": 1740,
+        "materials": [
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeLight"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_03_Stalk",
+        "verts": 349,
+        "tris": 650,
+        "materials": [
+          "MAT_Rice_RipeStraw"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_03_Grains",
+        "verts": 864,
+        "tris": 1620,
+        "materials": [
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeLight"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_04_Stalk",
+        "verts": 301,
+        "tris": 562,
+        "materials": [
+          "MAT_Rice_RipeStraw"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_04_Grains",
+        "verts": 640,
+        "tris": 1200,
+        "materials": [
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeLight"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_05_Stalk",
+        "verts": 301,
+        "tris": 562,
+        "materials": [
+          "MAT_Rice_RipeStraw"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_05_Grains",
+        "verts": 672,
+        "tris": 1260,
+        "materials": [
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeLight"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_06_Stalk",
+        "verts": 277,
+        "tris": 518,
+        "materials": [
+          "MAT_Rice_RipeStraw"
+        ]
+      },
+      {
+        "name": "GEO_Rice_Mature_Panicle_06_Grains",
+        "verts": 448,
+        "tris": 840,
+        "materials": [
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeLight"
+        ]
+      }
+    ]
+  }
+}

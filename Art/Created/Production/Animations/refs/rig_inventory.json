@@ -1,0 +1,645 @@
+{
+ "source_glb": "D:\\ai_game\\Art\\KayKit\\Adventurers\\addons\\kaykit_character_pack_adventures\\Characters\\gltf\\Rogue.glb",
+ "glb_bytes": 3616284,
+ "gltf_asset": {
+  "generator": "Khronos glTF Blender I/O v1.7.33",
+  "version": "2.0"
+ },
+ "animation_count": 76,
+ "skin_count": 1,
+ "joint_count": 41,
+ "joints": [
+  "root",
+  "hips",
+  "spine",
+  "chest",
+  "upperarm.l",
+  "lowerarm.l",
+  "wrist.l",
+  "hand.l",
+  "handslot.l",
+  "upperarm.r",
+  "lowerarm.r",
+  "wrist.r",
+  "hand.r",
+  "handslot.r",
+  "head",
+  "upperleg.l",
+  "lowerleg.l",
+  "foot.l",
+  "toes.l",
+  "upperleg.r",
+  "lowerleg.r",
+  "foot.r",
+  "toes.r",
+  "kneeIK.l",
+  "control-toe-roll.l",
+  "control-heel-roll.l",
+  "control-foot-roll.l",
+  "heelIK.l",
+  "IK-foot.l",
+  "IK-toe.l",
+  "kneeIK.r",
+  "control-toe-roll.r",
+  "control-heel-roll.r",
+  "control-foot-roll.r",
+  "heelIK.r",
+  "IK-foot.r",
+  "IK-toe.r",
+  "elbowIK.l",
+  "handIK.l",
+  "elbowIK.r",
+  "handIK.r"
+ ],
+ "mesh_node_names": [
+  "Knife_Offhand",
+  "1H_Crossbow",
+  "2H_Crossbow",
+  "Knife",
+  "Throwable",
+  "Rogue_Cape",
+  "Rogue_ArmLeft",
+  "Rogue_ArmRight",
+  "Rogue_Body",
+  "Rogue_Head",
+  "Rogue_LegLeft",
+  "Rogue_LegRight"
+ ],
+ "blender_import_fps": 24,
+ "blender_import_rest_bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.30052
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "head": [
+    0.0,
+    0.0,
+    0.40566
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.59764
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "head": [
+    0.0,
+    0.0,
+    0.59764
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.97263
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "head": [
+    0.0,
+    0.0,
+    0.97263
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.2235
+   ]
+  },
+  {
+   "name": "upperarm.l",
+   "parent": "chest",
+   "head": [
+    0.21201,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    0.45351,
+    0.01386,
+    1.10676
+   ]
+  },
+  {
+   "name": "lowerarm.l",
+   "parent": "upperarm.l",
+   "head": [
+    0.45351,
+    0.01386,
+    1.10676
+   ],
+   "tail": [
+    0.71318,
+    -0.0,
+    1.10676
+   ]
+  },
+  {
+   "name": "wrist.l",
+   "parent": "lowerarm.l",
+   "head": [
+    0.71318,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    0.78701,
+    -0.0,
+    1.10676
+   ]
+  },
+  {
+   "name": "hand.l",
+   "parent": "wrist.l",
+   "head": [
+    0.78701,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    0.89902,
+    -0.0,
+    1.10676
+   ]
+  },
+  {
+   "name": "handslot.l",
+   "parent": "hand.l",
+   "head": [
+    0.88313,
+    -0.0,
+    1.04926
+   ],
+   "tail": [
+    0.88313,
+    -0.11201,
+    1.04926
+   ]
+  },
+  {
+   "name": "upperarm.r",
+   "parent": "chest",
+   "head": [
+    -0.21201,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    -0.45351,
+    0.01386,
+    1.10676
+   ]
+  },
+  {
+   "name": "lowerarm.r",
+   "parent": "upperarm.r",
+   "head": [
+    -0.45351,
+    0.01386,
+    1.10676
+   ],
+   "tail": [
+    -0.71318,
+    -0.0,
+    1.10676
+   ]
+  },
+  {
+   "name": "wrist.r",
+   "parent": "lowerarm.r",
+   "head": [
+    -0.71318,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    -0.78701,
+    -0.0,
+    1.10676
+   ]
+  },
+  {
+   "name": "hand.r",
+   "parent": "wrist.r",
+   "head": [
+    -0.78701,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    -0.89902,
+    -0.0,
+    1.10676
+   ]
+  },
+  {
+   "name": "handslot.r",
+   "parent": "hand.r",
+   "head": [
+    -0.88313,
+    -0.0,
+    1.04926
+   ],
+   "tail": [
+    -0.88313,
+    -0.11201,
+    1.04926
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "chest",
+   "head": [
+    0.0,
+    0.0,
+    1.24143
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.4923
+   ]
+  },
+  {
+   "name": "upperleg.l",
+   "parent": "hips",
+   "head": [
+    0.17095,
+    0.0,
+    0.51925
+   ],
+   "tail": [
+    0.17095,
+    -0.00789,
+    0.29231
+   ]
+  },
+  {
+   "name": "lowerleg.l",
+   "parent": "upperleg.l",
+   "head": [
+    0.17095,
+    -0.00789,
+    0.29231
+   ],
+   "tail": [
+    0.17095,
+    0.01859,
+    0.14524
+   ]
+  },
+  {
+   "name": "foot.l",
+   "parent": "lowerleg.l",
+   "head": [
+    0.17095,
+    0.01859,
+    0.14524
+   ],
+   "tail": [
+    0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "toes.l",
+   "parent": "foot.l",
+   "head": [
+    0.17095,
+    -0.09639,
+    0.02599
+   ],
+   "tail": [
+    0.17095,
+    -0.26204,
+    0.02599
+   ]
+  },
+  {
+   "name": "upperleg.r",
+   "parent": "hips",
+   "head": [
+    -0.17095,
+    0.0,
+    0.51925
+   ],
+   "tail": [
+    -0.17095,
+    -0.00789,
+    0.29231
+   ]
+  },
+  {
+   "name": "lowerleg.r",
+   "parent": "upperleg.r",
+   "head": [
+    -0.17095,
+    -0.00789,
+    0.29231
+   ],
+   "tail": [
+    -0.17095,
+    0.01859,
+    0.14524
+   ]
+  },
+  {
+   "name": "foot.r",
+   "parent": "lowerleg.r",
+   "head": [
+    -0.17095,
+    0.01859,
+    0.14524
+   ],
+   "tail": [
+    -0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "toes.r",
+   "parent": "foot.r",
+   "head": [
+    -0.17095,
+    -0.09639,
+    0.02599
+   ],
+   "tail": [
+    -0.17095,
+    -0.26204,
+    0.02599
+   ]
+  },
+  {
+   "name": "kneeIK.l",
+   "parent": "root",
+   "head": [
+    0.17095,
+    -0.57581,
+    0.29231
+   ],
+   "tail": [
+    0.17095,
+    -0.87633,
+    0.29231
+   ]
+  },
+  {
+   "name": "control-toe-roll.l",
+   "parent": "root",
+   "head": [
+    0.17095,
+    -0.24579,
+    0.02599
+   ],
+   "tail": [
+    0.17095,
+    0.11704,
+    0.02599
+   ]
+  },
+  {
+   "name": "control-heel-roll.l",
+   "parent": "control-toe-roll.l",
+   "head": [
+    0.17095,
+    0.11704,
+    0.02599
+   ],
+   "tail": [
+    0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "control-foot-roll.l",
+   "parent": "control-heel-roll.l",
+   "head": [
+    0.17095,
+    -0.09639,
+    0.02599
+   ],
+   "tail": [
+    0.17095,
+    0.01859,
+    0.14524
+   ]
+  },
+  {
+   "name": "heelIK.l",
+   "parent": "control-foot-roll.l",
+   "head": [
+    0.17095,
+    0.01859,
+    0.14524
+   ],
+   "tail": [
+    0.17095,
+    0.18424,
+    0.14524
+   ]
+  },
+  {
+   "name": "IK-foot.l",
+   "parent": "control-foot-roll.l",
+   "head": [
+    0.17095,
+    0.01859,
+    0.14524
+   ],
+   "tail": [
+    0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "IK-toe.l",
+   "parent": "control-heel-roll.l",
+   "head": [
+    0.17095,
+    0.11704,
+    0.02599
+   ],
+   "tail": [
+    0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "kneeIK.r",
+   "parent": "root",
+   "head": [
+    -0.17094,
+    -0.57581,
+    0.29231
+   ],
+   "tail": [
+    -0.17094,
+    -0.87633,
+    0.29231
+   ]
+  },
+  {
+   "name": "control-toe-roll.r",
+   "parent": "root",
+   "head": [
+    -0.17095,
+    -0.24579,
+    0.02599
+   ],
+   "tail": [
+    -0.17095,
+    0.11704,
+    0.02599
+   ]
+  },
+  {
+   "name": "control-heel-roll.r",
+   "parent": "control-toe-roll.r",
+   "head": [
+    -0.17095,
+    0.11704,
+    0.02599
+   ],
+   "tail": [
+    -0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "control-foot-roll.r",
+   "parent": "control-heel-roll.r",
+   "head": [
+    -0.17095,
+    -0.09639,
+    0.02599
+   ],
+   "tail": [
+    -0.17095,
+    0.01859,
+    0.14524
+   ]
+  },
+  {
+   "name": "heelIK.r",
+   "parent": "control-foot-roll.r",
+   "head": [
+    -0.17095,
+    0.01859,
+    0.14524
+   ],
+   "tail": [
+    -0.17095,
+    0.18424,
+    0.14524
+   ]
+  },
+  {
+   "name": "IK-foot.r",
+   "parent": "control-foot-roll.r",
+   "head": [
+    -0.17095,
+    0.01859,
+    0.14524
+   ],
+   "tail": [
+    -0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "IK-toe.r",
+   "parent": "control-heel-roll.r",
+   "head": [
+    -0.17095,
+    0.11704,
+    0.02599
+   ],
+   "tail": [
+    -0.17095,
+    -0.09639,
+    0.02599
+   ]
+  },
+  {
+   "name": "elbowIK.l",
+   "parent": "root",
+   "head": [
+    0.45351,
+    0.58886,
+    1.10676
+   ],
+   "tail": [
+    0.45351,
+    0.88938,
+    1.10676
+   ]
+  },
+  {
+   "name": "handIK.l",
+   "parent": "root",
+   "head": [
+    0.71318,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    1.0137,
+    -0.0,
+    1.10676
+   ]
+  },
+  {
+   "name": "elbowIK.r",
+   "parent": "root",
+   "head": [
+    -0.45351,
+    0.58886,
+    1.10676
+   ],
+   "tail": [
+    -0.45351,
+    0.88938,
+    1.10676
+   ]
+  },
+  {
+   "name": "handIK.r",
+   "parent": "root",
+   "head": [
+    -0.71318,
+    -0.0,
+    1.10676
+   ],
+   "tail": [
+    -1.0137,
+    -0.0,
+    1.10676
+   ]
+  }
+ ]
+}

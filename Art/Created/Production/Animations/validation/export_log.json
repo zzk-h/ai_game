@@ -1,0 +1,45 @@
+{
+ "blender": "4.5.18 LTS",
+ "exports": {
+  "blend": {
+   "path": "D:\\ai_game\\Art\\Created\\Production\\Animations\\source\\WorkAnimations.blend",
+   "bytes": 588570,
+   "md5": "f8e6bdb3d75e1ae3a3537c518f8acd18"
+  },
+  "Planting.glb": {
+   "path": "D:\\ai_game\\Art\\Created\\Production\\Animations\\raw\\Planting.glb",
+   "bytes": 405152,
+   "md5": "6a6958b33f6f919d815fb466f8228ff0",
+   "animation_name": "Planting",
+   "blender_default_anim_name": "Animation"
+  },
+  "Fishing.glb": {
+   "path": "D:\\ai_game\\Art\\Created\\Production\\Animations\\raw\\Fishing.glb",
+   "bytes": 405144,
+   "md5": "7e48a8646cf070d914550117d1b6e740",
+   "animation_name": "Fishing",
+   "blender_default_anim_name": "Animation"
+  },
+  "Planting.fbx": {
+   "path": "D:\\ai_game\\Art\\Created\\Production\\Animations\\raw\\Planting.fbx",
+   "bytes": 489308,
+   "md5": "4023d62a950dbf7f42e7c86edb714498"
+  },
+  "Fishing.fbx": {
+   "path": "D:\\ai_game\\Art\\Created\\Production\\Animations\\raw\\Fishing.fbx",
+   "bytes": 489404,
+   "md5": "390e01721d89ca5027706b5abb983f5f"
+  }
+ },
+ "fbx_bone_rename_examples": {
+  "upperarm.l": "upperarm_l",
+  "lowerarm.l": "lowerarm_l",
+  "wrist.l": "wrist_l",
+  "hand.l": "hand_l",
+  "handslot.l": "handslot_l",
+  "upperarm.r": "upperarm_r",
+  "lowerarm.r": "lowerarm_r",
+  "wrist.r": "wrist_r"
+ },
+ "fbx_fcurve_paths_rewritten": 144
+}

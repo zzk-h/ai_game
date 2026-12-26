@@ -1,0 +1,575 @@
+{
+ "fps": 30,
+ "frame_start": 0,
+ "frame_end": 90,
+ "armature_object": "Rig",
+ "deform_meshes": [
+  "Rogue_ArmLeft",
+  "Rogue_ArmRight",
+  "Rogue_Body",
+  "Rogue_Head",
+  "Rogue_LegLeft",
+  "Rogue_LegRight",
+  "Rogue_Cape"
+ ],
+ "actions": {
+  "Planting": {
+   "frame_range": [
+    0,
+    90
+   ],
+   "frames": 91,
+   "duration_s": 3.0,
+   "fcurves": 167,
+   "all_fcurves_are_pose_bones": true,
+   "root_has_no_fcurves": false,
+   "armature_object_matrix_max_drift": 0.0,
+   "root_pose_matrix_max_drift": 0.0,
+   "loop_all_bones_head_gap_m": 0.0,
+   "loop_all_bones_rot_gap_deg": 0.0,
+   "chest_forward_pitch_deg": {
+    "min": 55.95805869400278,
+    "max": 77.55010525420997,
+    "range": 21.592046560207187,
+    "at_min_frame": 60,
+    "at_max_frame": 45
+   },
+   "head_forward_pitch_deg": {
+    "min": 34.92414783853437,
+    "max": 50.58211883814279
+   },
+   "knee_interior_angle_deg": {
+    "l": {
+     "rest": 12.195758678184864,
+     "min": 66.70378452869544,
+     "max": 92.03080215983054,
+     "range": 25.327017631135107,
+     "at_max_frame": 45
+    },
+    "r": {
+     "rest": 12.195758678184864,
+     "min": 68.09717044013472,
+     "max": 95.38185689117888,
+     "range": 27.284686451044166,
+     "at_max_frame": 45
+    }
+   },
+   "elbow_interior_angle_deg": {
+    "l": {
+     "rest": 6.339730788073884,
+     "min": 107.94883805830123,
+     "max": 129.28820000668614,
+     "range": 21.339361948384905,
+     "at_max_frame": 74
+    },
+    "r": {
+     "rest": 6.339730788073884,
+     "min": 70.29133456005546,
+     "max": 154.98910902317692,
+     "range": 84.69777446312146,
+     "at_max_frame": 0
+    }
+   },
+   "hips_head_range_m": {
+    "x": [
+     -0.035999998450279236,
+     0.0006085925851948559
+    ],
+    "y": [
+     -0.033999986946582794,
+     0.005000014323741198
+    ],
+    "z": [
+     0.28766337037086487,
+     0.3456633687019348
+    ]
+   },
+   "palm_z_range_m": {
+    "l": [
+     0.6999505758285522,
+     0.7749878168106079
+    ],
+    "r": [
+     0.21144862473011017,
+     0.6995693445205688
+    ]
+   },
+   "palm_z_at_frames": {
+    "0": {
+     "l": 0.765,
+     "r": 0.6996
+    },
+    "15": {
+     "l": 0.705,
+     "r": 0.2344
+    },
+    "23": {
+     "l": 0.7413,
+     "r": 0.4824
+    },
+    "44": {
+     "l": 0.7007,
+     "r": 0.2171
+    },
+    "45": {
+     "l": 0.7,
+     "r": 0.2114
+    },
+    "59": {
+     "l": 0.7739,
+     "r": 0.688
+    },
+    "75": {
+     "l": 0.7039,
+     "r": 0.2218
+    },
+    "90": {
+     "l": 0.765,
+     "r": 0.6996
+    }
+   },
+   "foot_head_max_travel_m": {
+    "l": 1.475139697881291e-07,
+    "r": 1.1274774335638848e-07
+   },
+   "evaluated_mesh_z_bounds_m": {
+    "min": -0.00042927885078825057,
+    "min_at_frame": 1,
+    "max": 1.873643159866333
+   },
+   "evaluated_mesh_min_z_per_mesh_m": {
+    "Rogue_ArmLeft": {
+     "min_z": 0.480809,
+     "at_frame": 45
+    },
+    "Rogue_ArmRight": {
+     "min_z": 0.093953,
+     "at_frame": 45
+    },
+    "Rogue_Body": {
+     "min_z": 0.19672,
+     "at_frame": 45
+    },
+    "Rogue_Head": {
+     "min_z": 0.488433,
+     "at_frame": 45
+    },
+    "Rogue_LegLeft": {
+     "min_z": -0.000429,
+     "at_frame": 1
+    },
+    "Rogue_LegRight": {
+     "min_z": -0.000307,
+     "at_frame": 1
+    },
+    "Rogue_Cape": {
+     "min_z": 0.627384,
+     "at_frame": 60
+    }
+   },
+   "skinned_bones_with_ge5deg_pose_change": 15,
+   "skinned_bones_total": 20,
+   "skinned_bone_stats_deg_rot__m_head_disp": [
+    [
+     "hips",
+     5.94,
+     0.0701
+    ],
+    [
+     "spine",
+     17.58,
+     0.0828
+    ],
+    [
+     "chest",
+     29.16,
+     0.1742
+    ],
+    [
+     "head",
+     22.14,
+     0.2691
+    ],
+    [
+     "upperarm.l",
+     17.62,
+     0.1469
+    ],
+    [
+     "lowerarm.l",
+     15.77,
+     0.1608
+    ],
+    [
+     "wrist.l",
+     15.77,
+     0.0965
+    ],
+    [
+     "hand.l",
+     3.29,
+     0.0807
+    ],
+    [
+     "upperarm.r",
+     63.86,
+     0.2951
+    ],
+    [
+     "lowerarm.r",
+     102.6,
+     0.4756
+    ],
+    [
+     "wrist.r",
+     102.6,
+     0.5252
+    ],
+    [
+     "hand.r",
+     17.35,
+     0.5403
+    ],
+    [
+     "upperleg.l",
+     6.86,
+     0.0697
+    ],
+    [
+     "lowerleg.l",
+     25.66,
+     0.0662
+    ],
+    [
+     "foot.l",
+     0.0,
+     0.0
+    ],
+    [
+     "toes.l",
+     0.0,
+     0.0
+    ],
+    [
+     "upperleg.r",
+     5.84,
+     0.0855
+    ],
+    [
+     "lowerleg.r",
+     31.33,
+     0.0807
+    ],
+    [
+     "foot.r",
+     0.0,
+     0.0
+    ],
+    [
+     "toes.r",
+     0.0,
+     0.0
+    ]
+   ],
+   "all_bone_rotation_change_deg": {
+    "hips": 5.937,
+    "spine": 17.576,
+    "chest": 29.164,
+    "upperarm.l": 17.618,
+    "lowerarm.l": 15.771,
+    "wrist.l": 15.771,
+    "hand.l": 3.292,
+    "handslot.l": 3.292,
+    "upperarm.r": 63.857,
+    "lowerarm.r": 102.601,
+    "wrist.r": 102.601,
+    "hand.r": 17.347,
+    "handslot.r": 17.347,
+    "head": 22.139,
+    "upperleg.l": 6.86,
+    "lowerleg.l": 25.659,
+    "upperleg.r": 5.838,
+    "lowerleg.r": 31.33
+   }
+  },
+  "Fishing": {
+   "frame_range": [
+    0,
+    90
+   ],
+   "frames": 91,
+   "duration_s": 3.0,
+   "fcurves": 167,
+   "all_fcurves_are_pose_bones": true,
+   "root_has_no_fcurves": false,
+   "armature_object_matrix_max_drift": 0.0,
+   "root_pose_matrix_max_drift": 0.0,
+   "loop_all_bones_head_gap_m": 0.0,
+   "loop_all_bones_rot_gap_deg": 0.0,
+   "chest_forward_pitch_deg": {
+    "min": -2.324356665827243,
+    "max": 42.86271140392869,
+    "range": 45.18706806975594,
+    "at_min_frame": 58,
+    "at_max_frame": 21
+   },
+   "head_forward_pitch_deg": {
+    "min": 0.5923004268221378,
+    "max": 27.464961434598226
+   },
+   "knee_interior_angle_deg": {
+    "l": {
+     "rest": 12.195758678184864,
+     "min": 51.24650636144464,
+     "max": 90.30363173384191,
+     "range": 39.05712537239727,
+     "at_max_frame": 22
+    },
+    "r": {
+     "rest": 12.195758678184864,
+     "min": 51.23281183215877,
+     "max": 70.65302039736432,
+     "range": 19.42020856520555,
+     "at_max_frame": 21
+    }
+   },
+   "elbow_interior_angle_deg": {
+    "l": {
+     "rest": 6.339730788073884,
+     "min": 6.4747802765511375,
+     "max": 64.57485554553749,
+     "range": 58.10007526898635,
+     "at_max_frame": 60
+    },
+    "r": {
+     "rest": 6.339730788073884,
+     "min": 111.5244215982354,
+     "max": 155.68427201652247,
+     "range": 44.159850418287064,
+     "at_max_frame": 20
+    }
+   },
+   "hips_head_range_m": {
+    "x": [
+     -0.025349795818328857,
+     0.020223742350935936
+    ],
+    "y": [
+     -0.04958649352192879,
+     0.046498853713274
+    ],
+    "z": [
+     0.30119001865386963,
+     0.36553841829299927
+    ]
+   },
+   "palm_z_range_m": {
+    "l": [
+     0.830132782459259,
+     1.213338851928711
+    ],
+    "r": [
+     0.7849255204200745,
+     1.0392374992370605
+    ]
+   },
+   "palm_z_at_frames": {
+    "0": {
+     "l": 1.0355,
+     "r": 0.9001
+    },
+    "15": {
+     "l": 1.2043,
+     "r": 1.0302
+    },
+    "23": {
+     "l": 0.8493,
+     "r": 0.7907
+    },
+    "44": {
+     "l": 1.0982,
+     "r": 0.9309
+    },
+    "45": {
+     "l": 1.0701,
+     "r": 0.9138
+    },
+    "59": {
+     "l": 1.1756,
+     "r": 0.9877
+    },
+    "75": {
+     "l": 1.0413,
+     "r": 0.8907
+    },
+    "90": {
+     "l": 1.0355,
+     "r": 0.9001
+    }
+   },
+   "foot_head_max_travel_m": {
+    "l": 1.4675941767984784e-07,
+    "r": 1.6272313645364013e-07
+   },
+   "evaluated_mesh_z_bounds_m": {
+    "min": -0.00843437947332859,
+    "min_at_frame": 58,
+    "max": 2.1399755477905273
+   },
+   "evaluated_mesh_min_z_per_mesh_m": {
+    "Rogue_ArmLeft": {
+     "min_z": 0.718404,
+     "at_frame": 22
+    },
+    "Rogue_ArmRight": {
+     "min_z": 0.614026,
+     "at_frame": 22
+    },
+    "Rogue_Body": {
+     "min_z": 0.244741,
+     "at_frame": 22
+    },
+    "Rogue_Head": {
+     "min_z": 0.821175,
+     "at_frame": 21
+    },
+    "Rogue_LegLeft": {
+     "min_z": -0.000571,
+     "at_frame": 13
+    },
+    "Rogue_LegRight": {
+     "min_z": -0.000428,
+     "at_frame": 42
+    },
+    "Rogue_Cape": {
+     "min_z": -0.008434,
+     "at_frame": 58
+    }
+   },
+   "skinned_bones_with_ge5deg_pose_change": 16,
+   "skinned_bones_total": 20,
+   "skinned_bone_stats_deg_rot__m_head_disp": [
+    [
+     "hips",
+     9.32,
+     0.0789
+    ],
+    [
+     "spine",
+     24.81,
+     0.0944
+    ],
+    [
+     "chest",
+     38.11,
+     0.2088
+    ],
+    [
+     "head",
+     24.0,
+     0.3355
+    ],
+    [
+     "upperarm.l",
+     153.13,
+     0.1795
+    ],
+    [
+     "lowerarm.l",
+     130.65,
+     0.346
+    ],
+    [
+     "wrist.l",
+     130.65,
+     0.4783
+    ],
+    [
+     "hand.l",
+     53.18,
+     0.5223
+    ],
+    [
+     "upperarm.r",
+     42.08,
+     0.3662
+    ],
+    [
+     "lowerarm.r",
+     121.0,
+     0.3473
+    ],
+    [
+     "wrist.r",
+     121.0,
+     0.298
+    ],
+    [
+     "hand.r",
+     50.59,
+     0.3002
+    ],
+    [
+     "upperleg.l",
+     9.66,
+     0.0723
+    ],
+    [
+     "lowerleg.l",
+     29.07,
+     0.075
+    ],
+    [
+     "foot.l",
+     0.0,
+     0.0
+    ],
+    [
+     "toes.l",
+     0.0,
+     0.0
+    ],
+    [
+     "upperleg.r",
+     18.06,
+     0.1053
+    ],
+    [
+     "lowerleg.r",
+     28.07,
+     0.0724
+    ],
+    [
+     "foot.r",
+     0.0,
+     0.0
+    ],
+    [
+     "toes.r",
+     0.0,
+     0.0
+    ]
+   ],
+   "all_bone_rotation_change_deg": {
+    "hips": 9.321,
+    "spine": 24.813,
+    "chest": 38.105,
+    "upperarm.l": 153.132,
+    "lowerarm.l": 130.654,
+    "wrist.l": 130.654,
+    "hand.l": 53.177,
+    "handslot.l": 53.177,
+    "upperarm.r": 42.077,
+    "lowerarm.r": 120.999,
+    "wrist.r": 120.999,
+    "hand.r": 50.592,
+    "handslot.r": 50.592,
+    "head": 24.004,
+    "upperleg.l": 9.662,
+    "lowerleg.l": 29.072,
+    "upperleg.r": 18.059,
+    "lowerleg.r": 28.072
+   }
+  }
+ }
+}

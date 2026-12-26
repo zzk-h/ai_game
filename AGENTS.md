@@ -14,6 +14,7 @@
 
 ## 当前必须知道的事实
 
+- **P10美术表现已升级并实机验收（2026-12-26）**：玩法仍以P9记录为准，服务器规则未改。子智能体交付原创水稻Paddy未熟/成熟真模型、普通鱼冷青蓝/暖橙金两态模型、真骨骼3s种植点种与持竿上举/前甩/提竿动画；客户端实装`Content/AITown/Art/Created`约120 uasset，`TownEconomyVisuals/TownPlayerPawn`仅表现，两个stock骨架只追加compatible skeletons。默认镜头鱼竿较小/未熟鱼首用shader编译瞬态等限制见[P10验收单](docs/04-设计与验收/P10-玩家生产美术升级验收单.md)，实拍`Art/TownShots/P10`。
 - **当前默认与已保存关卡**：`/Game/AITown/Maps/L_ToyTown_Residential_v3`；地图169格静态美术+运行时登录/角色/寻路/CharacterMovement与固定20Hz服务器权威。S1/S2、P1固定步主循环与时钟、P1~P6 NPC生命周期/H01农民日程/H02第二移动者与权威交叉让行均保留并实测；证据原在P6。**P9为最新玩家玩法并取代P7**：无种子直接种水稻；种植/捕鱼各持续3现实秒，服务器状态与Pawn复制驱动种植/捕鱼不同工作动画；完成后生成本人所有的未熟水稻/浮鱼，120现实秒可配置成熟后仅本人即时收取；水稻6、普通鱼5、初始120，背包只2项；NPC本轮未改，无NPC生产消费。详见[P9](docs/02-学习计划/第一阶段/P9-水稻与普通鱼时序生产闭环.md)。
 - [Source/AITown](Source/AITown) 已含 `TownSimClock.h`、`TownWorldRuntime`、`TownGameState`、`TownNpcBase`/`TownNpcPlaceholder`/`TownNpcMovement`/`TownNpcCatalog`、`TownEconomy`/`TownEconomyVisuals`、`TownPlayerPawn`（复制WorkState与工作姿态）、`TownPlayUI`（无种子HUD/商店）及`Tests/TownProductionTest.h`（仅`-TownProductionPlay`本地验收）；NPC档案来自`Content/AITown/Data/NpcProfiles.json`。P9仅在单进程内存，3/3/120秒默认可由服务器`-TownPlantingTicks/-TownFishingTicks/-TownProductWaitTicks`覆盖；尚无独立Server Target/持久化/正式压测；H03–H20与NPC经济未动。
 - 历史关卡 `L_ToyTown_Residential_v2`、`L_ToyTown_MarketDay` 保留作对照，**不要覆盖或删除**。

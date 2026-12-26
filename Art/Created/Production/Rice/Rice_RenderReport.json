@@ -1,0 +1,311 @@
+{
+  "engine": "CYCLES",
+  "device": "GPU",
+  "view_transform": "Standard",
+  "look": "None",
+  "exposure": -0.4000000059604645,
+  "heroes": {
+    "unripe": {
+      "file": "Preview_Rice_Unripe.png",
+      "res": [
+        2400,
+        2400
+      ],
+      "samples": 320,
+      "seconds": 11.2,
+      "az": 22.0,
+      "elev": 17.0,
+      "lens": 75.0,
+      "margin": 1.19,
+      "dist": 1.18777,
+      "look": [
+        0.01131,
+        -0.01313,
+        0.16431
+      ],
+      "ndc_target": 0.8403,
+      "ndc_measured_max": 0.84,
+      "ndc_center": [
+        -0.0002,
+        -0.0007
+      ]
+    },
+    "mature": {
+      "file": "Preview_Rice_Mature.png",
+      "res": [
+        2400,
+        2400
+      ],
+      "samples": 320,
+      "seconds": 11.63,
+      "az": 22.0,
+      "elev": 17.0,
+      "lens": 75.0,
+      "margin": 1.19,
+      "dist": 1.5373,
+      "look": [
+        -0.01772,
+        -0.00497,
+        0.233
+      ],
+      "ndc_target": 0.8403,
+      "ndc_measured_max": 0.8396,
+      "ndc_center": [
+        0.0002,
+        -0.0002
+      ]
+    }
+  },
+  "compare": {
+    "file": "Preview_Rice_Compare.png",
+    "res": [
+      3840,
+      2160
+    ],
+    "samples": 320,
+    "seconds": 17.24,
+    "az": 16.0,
+    "elev": 15.0,
+    "lens": 72.0,
+    "margin": 1.2,
+    "dist": 2.42339,
+    "look": [
+      0.05072,
+      0.0039,
+      0.22251
+    ],
+    "ndc_target": 0.8333,
+    "ndc_measured_max": 0.833,
+    "ndc_center": [
+      0.0001,
+      -0.0
+    ]
+  },
+  "qc": [
+    {
+      "file": "unripe_front.png",
+      "az": 0.0,
+      "elev": 9.0,
+      "seconds": 1.16,
+      "dist": 1.09968,
+      "look": [
+        0.02115,
+        -0.00779,
+        0.16125
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.877,
+      "ndc_center": [
+        0.0001,
+        -0.0002
+      ]
+    },
+    {
+      "file": "unripe_threequarter.png",
+      "az": 28.0,
+      "elev": 18.0,
+      "seconds": 1.14,
+      "dist": 1.10444,
+      "look": [
+        0.01354,
+        -0.0139,
+        0.16274
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8765,
+      "ndc_center": [
+        -0.0,
+        -0.0008
+      ]
+    },
+    {
+      "file": "unripe_right.png",
+      "az": 98.0,
+      "elev": 11.0,
+      "seconds": 1.14,
+      "dist": 1.09465,
+      "look": [
+        0.01897,
+        0.00035,
+        0.1622
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8765,
+      "ndc_center": [
+        0.0001,
+        -0.0002
+      ]
+    },
+    {
+      "file": "unripe_back.png",
+      "az": 197.0,
+      "elev": 14.0,
+      "seconds": 1.15,
+      "dist": 1.07301,
+      "look": [
+        0.00031,
+        0.00355,
+        0.15538
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8768,
+      "ndc_center": [
+        0.0001,
+        -0.0001
+      ]
+    },
+    {
+      "file": "unripe_top.png",
+      "az": 20.0,
+      "elev": 55.0,
+      "seconds": 1.15,
+      "dist": 1.14628,
+      "look": [
+        0.00202,
+        -0.02383,
+        0.18272
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8762,
+      "ndc_center": [
+        0.0001,
+        0.0002
+      ]
+    },
+    {
+      "file": "mature_front.png",
+      "az": 0.0,
+      "elev": 9.0,
+      "seconds": 1.2,
+      "dist": 1.365,
+      "look": [
+        0.00177,
+        0.00709,
+        0.22837
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8768,
+      "ndc_center": [
+        0.0,
+        -0.0004
+      ]
+    },
+    {
+      "file": "mature_threequarter.png",
+      "az": 28.0,
+      "elev": 18.0,
+      "seconds": 1.17,
+      "dist": 1.42658,
+      "look": [
+        -0.0196,
+        -0.01002,
+        0.2317
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8766,
+      "ndc_center": [
+        0.0003,
+        -0.0003
+      ]
+    },
+    {
+      "file": "mature_right.png",
+      "az": 98.0,
+      "elev": 11.0,
+      "seconds": 1.18,
+      "dist": 1.3697,
+      "look": [
+        0.00603,
+        0.02319,
+        0.23104
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8769,
+      "ndc_center": [
+        -0.0002,
+        -0.0003
+      ]
+    },
+    {
+      "file": "mature_back.png",
+      "az": 197.0,
+      "elev": 14.0,
+      "seconds": 1.21,
+      "dist": 1.35891,
+      "look": [
+        -0.01647,
+        0.01529,
+        0.23167
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8762,
+      "ndc_center": [
+        -0.0005,
+        0.0002
+      ]
+    },
+    {
+      "file": "mature_top.png",
+      "az": 20.0,
+      "elev": 55.0,
+      "seconds": 1.18,
+      "dist": 1.37793,
+      "look": [
+        -0.0182,
+        -0.0062,
+        0.25523
+      ],
+      "ndc_target": 0.8772,
+      "ndc_measured_max": 0.8762,
+      "ndc_center": [
+        0.0001,
+        0.0003
+      ]
+    }
+  ],
+  "details": {
+    "mature_panicle": {
+      "file": "Preview_Rice_Mature_Panicle_Closeup.png",
+      "res": [
+        1800,
+        1800
+      ],
+      "samples": 256,
+      "seconds": 6.86,
+      "camera": [
+        0.385,
+        -0.687,
+        0.551
+      ],
+      "look_at": [
+        0.185,
+        -0.055,
+        0.41
+      ],
+      "lens": 80.0,
+      "note": "intentional feature close-up (golden drooping panicle of the front-right tiller)"
+    },
+    "unripe_foliage": {
+      "file": "Preview_Rice_Unripe_Closeup.png",
+      "res": [
+        1800,
+        1800
+      ],
+      "samples": 256,
+      "seconds": 5.54,
+      "camera": [
+        0.379,
+        -0.8,
+        0.557
+      ],
+      "look_at": [
+        0.0,
+        0.0,
+        0.27
+      ],
+      "lens": 100.0,
+      "note": "intentional upper-foliage detail; tall leaves fully in frame, lower base falls outside"
+    }
+  },
+  "qc_backdrop_emission_strength": 0.35
+}

@@ -1,0 +1,24 @@
+﻿16:15:02 | INFO: Data are loaded, start creating Blender stuff
+16:15:02 | INFO: Blender create Mesh node GEO_Fish_Normal_Unripe_Mesh
+16:15:02 | INFO: glTF import finished in 0.01s
+[validate] Fish_Normal_Unripe: pass=True tris=3364 mats=8 sha=fdd8fcf8686d
+16:15:02 | INFO: Data are loaded, start creating Blender stuff
+16:15:02 | INFO: Blender create Mesh node GEO_Fish_Normal_Ripe_Mesh
+16:15:02 | INFO: glTF import finished in 0.01s
+[validate] Fish_Normal_Ripe: pass=True tris=3364 mats=8 sha=43eb17f9e76c
+16:15:02 | INFO: Data are loaded, start creating Blender stuff
+16:15:02 | INFO: Blender create Mesh node GEO_Prop_FishingRod_Mesh
+16:15:02 | INFO: glTF import finished in 0.01s
+[validate] Prop_FishingRod: pass=True tris=6740 mats=7 sha=630e925558d3
+16:15:02 | INFO: Data are loaded, start creating Blender stuff
+16:15:02 | INFO: Blender create Mesh node GEO_Prop_FishingRod_Core_Mesh
+16:15:02 | INFO: glTF import finished in 0.01s
+[validate] Prop_FishingRod_Core: pass=True tris=5888 mats=7 sha=56554ec1426f
+16:15:02 | INFO: Data are loaded, start creating Blender stuff
+16:15:02 | INFO: Blender create Mesh node GEO_Prop_Bobber_Mesh
+16:15:02 | INFO: glTF import finished in 0.00s
+[validate] Prop_Bobber: pass=True tris=976 mats=3 sha=303846e99d99
+FISHING_VALIDATE_OK
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

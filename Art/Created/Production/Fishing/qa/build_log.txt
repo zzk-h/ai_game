@@ -1,0 +1,45 @@
+﻿D:\ai_game\Tools\BlenderArt\Fishing\build_fishing_art.py:72: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+[fishing] Building fish shells...
+[fishing] Fish Unripe: 16 shells; Ripe: 16 shells
+[fishing] Building rod core + line...
+[fishing] Rod core: 28 shells, line: 2 shells, bobber: 4 shells
+INFO Draco is available, use library at C:\Users\Administrator\AppData\Local\Temp\fishing-art-blender\blender-5.2.3-windows-x64\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Users\Administrator\AppData\Local\Temp\fishing-art-blender\blender-5.2.3-windows-x64\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+16:12:41 | INFO: Starting glTF 2.0 export
+16:12:41 | INFO: Extracting primitive: GEO_Fish_Normal_Unripe_Mesh
+16:12:41 | INFO: Primitives created: 8
+16:12:41 | INFO: Finished glTF 2.0 export in 0.014474153518676758 s
+
+16:12:41 | INFO: Starting glTF 2.0 export
+16:12:41 | INFO: Extracting primitive: GEO_Fish_Normal_Ripe_Mesh
+16:12:41 | INFO: Primitives created: 8
+16:12:41 | INFO: Finished glTF 2.0 export in 0.010865211486816406 s
+
+16:12:41 | INFO: Starting glTF 2.0 export
+16:12:41 | INFO: Extracting primitive: GEO_Prop_FishingRod_Mesh
+16:12:41 | INFO: Primitives created: 7
+16:12:41 | INFO: Finished glTF 2.0 export in 0.01231837272644043 s
+
+16:12:41 | INFO: Starting glTF 2.0 export
+16:12:41 | INFO: Extracting primitive: GEO_Prop_FishingRod_Core_Mesh
+16:12:41 | INFO: Primitives created: 7
+16:12:41 | INFO: Finished glTF 2.0 export in 0.01041102409362793 s
+
+16:12:41 | INFO: Starting glTF 2.0 export
+16:12:41 | INFO: Extracting primitive: GEO_Prop_Bobber_Mesh
+16:12:41 | INFO: Primitives created: 3
+16:12:41 | INFO: Finished glTF 2.0 export in 0.004666328430175781 s
+
+[fishing] Exported GLBs
+Info: Saved as "FishingAssets.blend"
+[fishing] Fish_Normal_Unripe: 3364 tris, 1712 verts, 16 shells, size(m)=(0.4441,0.2098,0.2590), glb=fdd8fcf8686d
+[fishing] Fish_Normal_Ripe: 3364 tris, 1712 verts, 16 shells, size(m)=(0.4441,0.2098,0.2590), glb=43eb17f9e76c
+[fishing] Prop_FishingRod: 6740 tris, 3416 verts, 30 shells, size(m)=(0.8723,0.0850,0.2248), glb=630e925558d3
+[fishing] Prop_FishingRod_Core: 5888 tris, 2988 verts, 28 shells, size(m)=(0.8608,0.0850,0.1468), glb=56554ec1426f
+[fishing] Prop_Bobber: 976 tris, 494 verts, 4 shells, size(m)=(0.0410,0.0410,0.0743), glb=303846e99d99
+[fishing] Saved FishingAssets.blend; total 0.25s
+FISHING_BUILD_OK
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

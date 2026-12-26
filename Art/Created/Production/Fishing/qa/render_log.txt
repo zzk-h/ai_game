@@ -1,0 +1,29 @@
+﻿00:00.328  blend            | Read blend: "D:\ai_game\Art\Created\Production\Fishing\FishingAssets.blend"
+[render] Cycles device=GPU backend=OPTIX devices=[('NVIDIA GeForce RTX 5070 Ti', 'CUDA', False), ('AMD Ryzen 9 9950X3D 16-Core Processor', 'CPU', False), ('NVIDIA GeForce RTX 5070 Ti', 'OPTIX', True), ('AMD Radeon(TM) Graphics', 'HIP', False)]
+[render] view transform=Khronos PBR Neutral look=None exposure=-1.25
+D:\ai_game\Tools\BlenderArt\Fishing\render_fishing_previews.py:120: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+D:\ai_game\Tools\BlenderArt\Fishing\render_fishing_previews.py:135: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+[render] PROJECTION {'shot': 'fish_pair', 'max_abs_ndc_x': 0.893, 'max_abs_ndc_y': 0.4701, 'ndc_x_min_max': [-0.893, 0.8748], 'ndc_y_min_max': [-0.2993, 0.4701], 'inside_frame': True}
+00:02.719  render           | Saved: 'D:\ai_game\Art\Created\Production\Fishing\previews\clean\fish_states_raw.png'
+[render] RENDERED fish_states_raw.png 1680x1080 in 2.3s samples=160
+[render] PROJECTION {'shot': 'unripe', 'max_abs_ndc_x': 0.4064, 'max_abs_ndc_y': 0.6404, 'ndc_x_min_max': [-0.4064, 0.3451], 'ndc_y_min_max': [-0.2144, 0.6404], 'inside_frame': True}
+00:04.578  render           | Saved: 'D:\ai_game\Art\Created\Production\Fishing\previews\clean\fish_unripe_raw.png'
+[render] RENDERED fish_unripe_raw.png 1500x1060 in 1.8s samples=160
+[render] PROJECTION {'shot': 'ripe', 'max_abs_ndc_x': 0.4064, 'max_abs_ndc_y': 0.6404, 'ndc_x_min_max': [-0.4064, 0.3451], 'ndc_y_min_max': [-0.2144, 0.6404], 'inside_frame': True}
+00:06.438  render           | Saved: 'D:\ai_game\Art\Created\Production\Fishing\previews\clean\fish_ripe_raw.png'
+[render] RENDERED fish_ripe_raw.png 1500x1060 in 1.8s samples=160
+[render] PROJECTION {'shot': 'rod', 'max_abs_ndc_x': 0.9475, 'max_abs_ndc_y': 0.9624, 'ndc_x_min_max': [-0.9475, 0.8336], 'ndc_y_min_max': [-0.9624, 0.4917], 'inside_frame': True}
+00:08.594  render           | Saved: 'D:\ai_game\Art\Created\Production\Fishing\previews\clean\rod_bobber_raw.png'
+[render] RENDERED rod_bobber_raw.png 1760x1088 in 2.1s samples=160
+[render] PROJECTION {'shot': 'waterline', 'max_abs_ndc_x': 0.88, 'max_abs_ndc_y': 0.5513, 'ndc_x_min_max': [-0.88, 0.8623], 'ndc_y_min_max': [-0.5513, 0.213], 'inside_frame': True}
+00:10.672  render           | Saved: 'D:\ai_game\Art\Created\Production\Fishing\previews\clean\fish_at_waterline_raw.png'
+[render] RENDERED fish_at_waterline_raw.png 1680x1080 in 2.0s samples=160
+[render] PROJECTION {'shot': 'saved_stage', 'max_abs_ndc_x': 0.893, 'max_abs_ndc_y': 0.4701, 'ndc_x_min_max': [-0.893, 0.8748], 'ndc_y_min_max': [-0.2993, 0.4701], 'inside_frame': True}
+Info: Saved as "FishingAssets.blend"
+[render] Saved staged presentation into FishingAssets.blend
+FISHING_RENDER_OK
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

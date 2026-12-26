@@ -1,0 +1,1552 @@
+{
+  "validator": "validate_fishing_assets.py",
+  "blender": "5.2.3 LTS",
+  "method": "pure GLB chunk/JSON parse + independent Blender glTF re-import into empty scene",
+  "tolerance_m": 2e-05,
+  "assets": {
+    "Fish_Normal_Unripe": {
+      "file": "Fish_Normal_Unripe.glb",
+      "sha256": "fdd8fcf8686d66cd06fbcf375619177edc38c6794d7c8601a29243082ec30504",
+      "bytes": 74152,
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "gltf_extensions_used": [
+        "KHR_materials_clearcoat"
+      ],
+      "node": {
+        "name": "GEO_Fish_Normal_Unripe",
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "materials": [
+        {
+          "name": "M_Fish_Body_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.05612849071621895,
+            0.18782077729701996,
+            0.2622506618499756,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.46000000834465027,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Flank_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.21223075687885284,
+            0.4793201684951782,
+            0.577580451965332,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.47999998927116394,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Belly_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.9130986332893372,
+            0.838798999786377,
+            0.6653872728347778,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5199999809265137,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Fin_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.020288562402129173,
+            0.15292614698410034,
+            0.23074005544185638,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.4000000059604645,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_FinEdge_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.28744083642959595,
+            0.7083757519721985,
+            0.7454041838645935,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.3799999952316284,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Eye_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.005605391692370176,
+            0.016807375475764275,
+            0.02518685907125473,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.10999999940395355,
+          "emissiveFactor": null,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatFactor": 0.3499999940395355,
+              "clearcoatRoughnessFactor": 0.07999999821186066
+            }
+          }
+        },
+        {
+          "name": "M_Fish_Glint_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            1,
+            0.9473065137863159,
+            0.8227857351303101,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.18000000715255737,
+          "emissiveFactor": [
+            0.20000000298023224,
+            0.1894613055804566,
+            0.16455714947815459
+          ],
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Blush_Unripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.6795424818992615,
+            0.3324515223503113,
+            0.423267662525177,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5,
+          "emissiveFactor": null,
+          "extensions": null
+        }
+      ],
+      "material_names": [
+        "M_Fish_Body_Unripe",
+        "M_Fish_Flank_Unripe",
+        "M_Fish_Belly_Unripe",
+        "M_Fish_Fin_Unripe",
+        "M_Fish_FinEdge_Unripe",
+        "M_Fish_Eye_Unripe",
+        "M_Fish_Glint_Unripe",
+        "M_Fish_Blush_Unripe"
+      ],
+      "all_materials_double_sided": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "primitives": [
+        {
+          "material": "M_Fish_Body_Unripe",
+          "mode": 4,
+          "triangles": 120,
+          "position_count": 84,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Flank_Unripe",
+          "mode": 4,
+          "triangles": 132,
+          "position_count": 96,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Belly_Unripe",
+          "mode": 4,
+          "triangles": 524,
+          "position_count": 284,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Fin_Unripe",
+          "mode": 4,
+          "triangles": 980,
+          "position_count": 576,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_FinEdge_Unripe",
+          "mode": 4,
+          "triangles": 312,
+          "position_count": 234,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Eye_Unripe",
+          "mode": 4,
+          "triangles": 392,
+          "position_count": 200,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Glint_Unripe",
+          "mode": 4,
+          "triangles": 256,
+          "position_count": 136,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Blush_Unripe",
+          "mode": 4,
+          "triangles": 648,
+          "position_count": 328,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        }
+      ],
+      "triangles_from_gltf": 3364,
+      "checks_gltf": {
+        "glb_header_and_single_bin_chunk": true,
+        "no_external_buffers": true,
+        "no_images_or_textures": true,
+        "no_animations_skins_cameras": true,
+        "single_scene_single_node": true,
+        "no_lights_or_transmission_extensions": true,
+        "node_name_expected": true,
+        "node_identity_transform": true,
+        "material_names_and_order": true,
+        "all_materials_opaque_alpha_1_no_transmission": true,
+        "no_transmission_or_other_unexpected_material_extensions": true,
+        "materials_single_sided": true,
+        "one_primitive_per_material_slot": true,
+        "primitive_material_order_matches_slots": true,
+        "triangles_match_audit": true,
+        "triangles_match_per_material": true,
+        "all_primitives_triangles_with_normals_no_uv": true,
+        "no_vertex_colors_or_texture_coords": true
+      },
+      "blender_reimport": {
+        "mesh_objects": [
+          "GEO_Fish_Normal_Unripe"
+        ],
+        "import_ok": true,
+        "object_name": "GEO_Fish_Normal_Unripe",
+        "vertices": 1938,
+        "triangles": 3364,
+        "polygons": 3364,
+        "material_slots_in_order": [
+          "M_Fish_Body_Unripe",
+          "M_Fish_Flank_Unripe",
+          "M_Fish_Belly_Unripe",
+          "M_Fish_Fin_Unripe",
+          "M_Fish_FinEdge_Unripe",
+          "M_Fish_Eye_Unripe",
+          "M_Fish_Glint_Unripe",
+          "M_Fish_Blush_Unripe"
+        ],
+        "all_polygons_smooth": true,
+        "bbox_blender_after_reimport_m": {
+          "min": [
+            -0.22579999268054962,
+            -0.10487640649080276,
+            -0.10499999672174454
+          ],
+          "max": [
+            0.218299999833107,
+            0.10487640649080276,
+            0.15399999916553497
+          ],
+          "size": [
+            0.4440999925136566,
+            0.20975281298160553,
+            0.2589999958872795
+          ]
+        },
+        "loops_with_normals": 10092,
+        "loops_total": 10092,
+        "corner_normals_deviating_from_face_normal": 9936,
+        "corner_normals_deviated_fraction": 0.9845,
+        "importer_polygon_use_smooth_flag": true,
+        "checks_import": {
+          "object_name": true,
+          "triangles": true,
+          "material_slots": true,
+          "smooth_normals_present": true,
+          "bbox_min_matches_source": true,
+          "bbox_max_matches_source": true,
+          "bbox_size_matches_source": true
+        }
+      },
+      "pass": true
+    },
+    "Fish_Normal_Ripe": {
+      "file": "Fish_Normal_Ripe.glb",
+      "sha256": "43eb17f9e76c19c16f167ac1cf848b971ac48b189b586a054b4e0d453bb8f608",
+      "bytes": 74044,
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "gltf_extensions_used": [
+        "KHR_materials_clearcoat"
+      ],
+      "node": {
+        "name": "GEO_Fish_Normal_Ripe",
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "materials": [
+        {
+          "name": "M_Fish_Body_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.8069522380828857,
+            0.1384316086769104,
+            0.017641954123973846,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.4399999976158142,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Flank_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            1,
+            0.38642942905426025,
+            0.03688944876194,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.46000000834465027,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Belly_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            1,
+            0.8631572127342224,
+            0.5520114302635193,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Fin_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.7758222222328186,
+            0.07818742096424103,
+            0.03688944876194,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.3799999952316284,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_FinEdge_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            1,
+            0.6583748459815979,
+            0.10702310502529144,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.36000001430511475,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Eye_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.023153366521000862,
+            0.008568125776946545,
+            0.005181516520678997,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.10999999940395355,
+          "emissiveFactor": null,
+          "extensions": {
+            "KHR_materials_clearcoat": {
+              "clearcoatFactor": 0.3499999940395355,
+              "clearcoatRoughnessFactor": 0.07999999821186066
+            }
+          }
+        },
+        {
+          "name": "M_Fish_Glint_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            1,
+            0.9646862745285034,
+            0.8549926280975342,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.18000000715255737,
+          "emissiveFactor": [
+            0.20000000298023224,
+            0.19293725778068982,
+            0.17099852816758343
+          ],
+          "extensions": null
+        },
+        {
+          "name": "M_Fish_Blush_Ripe",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            1,
+            0.2462013214826584,
+            0.16826939582824707,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5,
+          "emissiveFactor": null,
+          "extensions": null
+        }
+      ],
+      "material_names": [
+        "M_Fish_Body_Ripe",
+        "M_Fish_Flank_Ripe",
+        "M_Fish_Belly_Ripe",
+        "M_Fish_Fin_Ripe",
+        "M_Fish_FinEdge_Ripe",
+        "M_Fish_Eye_Ripe",
+        "M_Fish_Glint_Ripe",
+        "M_Fish_Blush_Ripe"
+      ],
+      "all_materials_double_sided": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "primitives": [
+        {
+          "material": "M_Fish_Body_Ripe",
+          "mode": 4,
+          "triangles": 120,
+          "position_count": 84,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Flank_Ripe",
+          "mode": 4,
+          "triangles": 132,
+          "position_count": 96,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Belly_Ripe",
+          "mode": 4,
+          "triangles": 524,
+          "position_count": 284,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Fin_Ripe",
+          "mode": 4,
+          "triangles": 980,
+          "position_count": 576,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_FinEdge_Ripe",
+          "mode": 4,
+          "triangles": 312,
+          "position_count": 234,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Eye_Ripe",
+          "mode": 4,
+          "triangles": 392,
+          "position_count": 200,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Glint_Ripe",
+          "mode": 4,
+          "triangles": 256,
+          "position_count": 136,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Fish_Blush_Ripe",
+          "mode": 4,
+          "triangles": 648,
+          "position_count": 328,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        }
+      ],
+      "triangles_from_gltf": 3364,
+      "checks_gltf": {
+        "glb_header_and_single_bin_chunk": true,
+        "no_external_buffers": true,
+        "no_images_or_textures": true,
+        "no_animations_skins_cameras": true,
+        "single_scene_single_node": true,
+        "no_lights_or_transmission_extensions": true,
+        "node_name_expected": true,
+        "node_identity_transform": true,
+        "material_names_and_order": true,
+        "all_materials_opaque_alpha_1_no_transmission": true,
+        "no_transmission_or_other_unexpected_material_extensions": true,
+        "materials_single_sided": true,
+        "one_primitive_per_material_slot": true,
+        "primitive_material_order_matches_slots": true,
+        "triangles_match_audit": true,
+        "triangles_match_per_material": true,
+        "all_primitives_triangles_with_normals_no_uv": true,
+        "no_vertex_colors_or_texture_coords": true
+      },
+      "blender_reimport": {
+        "mesh_objects": [
+          "GEO_Fish_Normal_Ripe"
+        ],
+        "import_ok": true,
+        "object_name": "GEO_Fish_Normal_Ripe",
+        "vertices": 1938,
+        "triangles": 3364,
+        "polygons": 3364,
+        "material_slots_in_order": [
+          "M_Fish_Body_Ripe",
+          "M_Fish_Flank_Ripe",
+          "M_Fish_Belly_Ripe",
+          "M_Fish_Fin_Ripe",
+          "M_Fish_FinEdge_Ripe",
+          "M_Fish_Eye_Ripe",
+          "M_Fish_Glint_Ripe",
+          "M_Fish_Blush_Ripe"
+        ],
+        "all_polygons_smooth": true,
+        "bbox_blender_after_reimport_m": {
+          "min": [
+            -0.22579999268054962,
+            -0.10487640649080276,
+            -0.10499999672174454
+          ],
+          "max": [
+            0.218299999833107,
+            0.10487640649080276,
+            0.15399999916553497
+          ],
+          "size": [
+            0.4440999925136566,
+            0.20975281298160553,
+            0.2589999958872795
+          ]
+        },
+        "loops_with_normals": 10092,
+        "loops_total": 10092,
+        "corner_normals_deviating_from_face_normal": 9936,
+        "corner_normals_deviated_fraction": 0.9845,
+        "importer_polygon_use_smooth_flag": true,
+        "checks_import": {
+          "object_name": true,
+          "triangles": true,
+          "material_slots": true,
+          "smooth_normals_present": true,
+          "bbox_min_matches_source": true,
+          "bbox_max_matches_source": true,
+          "bbox_size_matches_source": true
+        }
+      },
+      "pass": true
+    },
+    "Prop_FishingRod": {
+      "file": "Prop_FishingRod.glb",
+      "sha256": "630e925558d36fc2eb6373c870a11f88ccacf64fd8825c901204b76da7962f67",
+      "bytes": 129108,
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "gltf_extensions_used": [],
+      "node": {
+        "name": "GEO_Prop_FishingRod",
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "materials": [
+        {
+          "name": "M_Rod_Grip",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.5647115111351013,
+            0.2581828534603119,
+            0.06847816705703735,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.49000000953674316,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Walnut",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.15592646598815918,
+            0.04970656707882881,
+            0.02518685907125473,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.4300000071525574,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Shaft",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.33716362714767456,
+            0.10702310502529144,
+            0.028426039963960648,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.4000000059604645,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Coral",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.7605245113372803,
+            0.09530746936798096,
+            0.05612849071621895,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.36000001430511475,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Line",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.09758734703063965,
+            0.48514994978904724,
+            0.4507857859134674,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Tackle_Brass",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.8879231214523315,
+            0.5149176716804504,
+            0.09084171056747437,
+            1
+          ],
+          "metallicFactor": 0.7799999713897705,
+          "roughnessFactor": 0.27000001072883606,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Tackle_Bronze",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.47353148460388184,
+            0.1946178376674652,
+            0.03560131415724754,
+            1
+          ],
+          "metallicFactor": 0.7200000286102295,
+          "roughnessFactor": 0.3400000035762787,
+          "emissiveFactor": null,
+          "extensions": null
+        }
+      ],
+      "material_names": [
+        "M_Rod_Grip",
+        "M_Rod_Walnut",
+        "M_Rod_Shaft",
+        "M_Rod_Coral",
+        "M_Rod_Line",
+        "M_Tackle_Brass",
+        "M_Tackle_Bronze"
+      ],
+      "all_materials_double_sided": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "primitives": [
+        {
+          "material": "M_Rod_Grip",
+          "mode": 4,
+          "triangles": 576,
+          "position_count": 290,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Walnut",
+          "mode": 4,
+          "triangles": 544,
+          "position_count": 276,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Shaft",
+          "mode": 4,
+          "triangles": 310,
+          "position_count": 161,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Coral",
+          "mode": 4,
+          "triangles": 302,
+          "position_count": 159,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Line",
+          "mode": 4,
+          "triangles": 1244,
+          "position_count": 626,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Tackle_Brass",
+          "mode": 4,
+          "triangles": 2608,
+          "position_count": 1322,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Tackle_Bronze",
+          "mode": 4,
+          "triangles": 1156,
+          "position_count": 592,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        }
+      ],
+      "triangles_from_gltf": 6740,
+      "checks_gltf": {
+        "glb_header_and_single_bin_chunk": true,
+        "no_external_buffers": true,
+        "no_images_or_textures": true,
+        "no_animations_skins_cameras": true,
+        "single_scene_single_node": true,
+        "no_lights_or_transmission_extensions": true,
+        "node_name_expected": true,
+        "node_identity_transform": true,
+        "material_names_and_order": true,
+        "all_materials_opaque_alpha_1_no_transmission": true,
+        "no_transmission_or_other_unexpected_material_extensions": true,
+        "materials_single_sided": true,
+        "one_primitive_per_material_slot": true,
+        "primitive_material_order_matches_slots": true,
+        "triangles_match_audit": true,
+        "triangles_match_per_material": true,
+        "all_primitives_triangles_with_normals_no_uv": true,
+        "no_vertex_colors_or_texture_coords": true
+      },
+      "blender_reimport": {
+        "mesh_objects": [
+          "GEO_Prop_FishingRod"
+        ],
+        "import_ok": true,
+        "object_name": "GEO_Prop_FishingRod",
+        "vertices": 3426,
+        "triangles": 6740,
+        "polygons": 6740,
+        "material_slots_in_order": [
+          "M_Rod_Grip",
+          "M_Rod_Walnut",
+          "M_Rod_Shaft",
+          "M_Rod_Coral",
+          "M_Rod_Line",
+          "M_Tackle_Brass",
+          "M_Tackle_Bronze"
+        ],
+        "all_polygons_smooth": false,
+        "bbox_blender_after_reimport_m": {
+          "min": [
+            -0.14000000059604645,
+            -0.029999999329447746,
+            -0.17344999313354492
+          ],
+          "max": [
+            0.732313334941864,
+            0.054999999701976776,
+            0.05132869631052017
+          ],
+          "size": [
+            0.8723133355379105,
+            0.08499999903142452,
+            0.2247786894440651
+          ]
+        },
+        "loops_with_normals": 20220,
+        "loops_total": 20220,
+        "corner_normals_deviating_from_face_normal": 19710,
+        "corner_normals_deviated_fraction": 0.9748,
+        "importer_polygon_use_smooth_flag": false,
+        "checks_import": {
+          "object_name": true,
+          "triangles": true,
+          "material_slots": true,
+          "smooth_normals_present": true,
+          "bbox_min_matches_source": true,
+          "bbox_max_matches_source": true,
+          "bbox_size_matches_source": true
+        }
+      },
+      "pass": true
+    },
+    "Prop_FishingRod_Core": {
+      "file": "Prop_FishingRod_Core.glb",
+      "sha256": "56554ec1426f3187e683c61c3267c591472ebec45ec2f4ef9a9b07588e636eab",
+      "bytes": 113744,
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "gltf_extensions_used": [],
+      "node": {
+        "name": "GEO_Prop_FishingRod_Core",
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "materials": [
+        {
+          "name": "M_Rod_Grip",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.5647115111351013,
+            0.2581828534603119,
+            0.06847816705703735,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.49000000953674316,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Walnut",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.15592646598815918,
+            0.04970656707882881,
+            0.02518685907125473,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.4300000071525574,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Shaft",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.33716362714767456,
+            0.10702310502529144,
+            0.028426039963960648,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.4000000059604645,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Coral",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.7605245113372803,
+            0.09530746936798096,
+            0.05612849071621895,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.36000001430511475,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Rod_Line",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.09758734703063965,
+            0.48514994978904724,
+            0.4507857859134674,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Tackle_Brass",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.8879231214523315,
+            0.5149176716804504,
+            0.09084171056747437,
+            1
+          ],
+          "metallicFactor": 0.7799999713897705,
+          "roughnessFactor": 0.27000001072883606,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Tackle_Bronze",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.47353148460388184,
+            0.1946178376674652,
+            0.03560131415724754,
+            1
+          ],
+          "metallicFactor": 0.7200000286102295,
+          "roughnessFactor": 0.3400000035762787,
+          "emissiveFactor": null,
+          "extensions": null
+        }
+      ],
+      "material_names": [
+        "M_Rod_Grip",
+        "M_Rod_Walnut",
+        "M_Rod_Shaft",
+        "M_Rod_Coral",
+        "M_Rod_Line",
+        "M_Tackle_Brass",
+        "M_Tackle_Bronze"
+      ],
+      "all_materials_double_sided": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "primitives": [
+        {
+          "material": "M_Rod_Grip",
+          "mode": 4,
+          "triangles": 576,
+          "position_count": 290,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Walnut",
+          "mode": 4,
+          "triangles": 544,
+          "position_count": 276,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Shaft",
+          "mode": 4,
+          "triangles": 310,
+          "position_count": 161,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Coral",
+          "mode": 4,
+          "triangles": 302,
+          "position_count": 159,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Rod_Line",
+          "mode": 4,
+          "triangles": 560,
+          "position_count": 282,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Tackle_Brass",
+          "mode": 4,
+          "triangles": 2440,
+          "position_count": 1238,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Tackle_Bronze",
+          "mode": 4,
+          "triangles": 1156,
+          "position_count": 592,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        }
+      ],
+      "triangles_from_gltf": 5888,
+      "checks_gltf": {
+        "glb_header_and_single_bin_chunk": true,
+        "no_external_buffers": true,
+        "no_images_or_textures": true,
+        "no_animations_skins_cameras": true,
+        "single_scene_single_node": true,
+        "no_lights_or_transmission_extensions": true,
+        "node_name_expected": true,
+        "node_identity_transform": true,
+        "material_names_and_order": true,
+        "all_materials_opaque_alpha_1_no_transmission": true,
+        "no_transmission_or_other_unexpected_material_extensions": true,
+        "materials_single_sided": true,
+        "one_primitive_per_material_slot": true,
+        "primitive_material_order_matches_slots": true,
+        "triangles_match_audit": true,
+        "triangles_match_per_material": true,
+        "all_primitives_triangles_with_normals_no_uv": true,
+        "no_vertex_colors_or_texture_coords": true
+      },
+      "blender_reimport": {
+        "mesh_objects": [
+          "GEO_Prop_FishingRod_Core"
+        ],
+        "import_ok": true,
+        "object_name": "GEO_Prop_FishingRod_Core",
+        "vertices": 2998,
+        "triangles": 5888,
+        "polygons": 5888,
+        "material_slots_in_order": [
+          "M_Rod_Grip",
+          "M_Rod_Walnut",
+          "M_Rod_Shaft",
+          "M_Rod_Coral",
+          "M_Rod_Line",
+          "M_Tackle_Brass",
+          "M_Tackle_Bronze"
+        ],
+        "all_polygons_smooth": false,
+        "bbox_blender_after_reimport_m": {
+          "min": [
+            -0.14000000059604645,
+            -0.029999999329447746,
+            -0.09549999982118607
+          ],
+          "max": [
+            0.72079998254776,
+            0.054999999701976776,
+            0.05132869631052017
+          ],
+          "size": [
+            0.8607999831438065,
+            0.08499999903142452,
+            0.14682869613170624
+          ]
+        },
+        "loops_with_normals": 17664,
+        "loops_total": 17664,
+        "corner_normals_deviating_from_face_normal": 17166,
+        "corner_normals_deviated_fraction": 0.9718,
+        "importer_polygon_use_smooth_flag": false,
+        "checks_import": {
+          "object_name": true,
+          "triangles": true,
+          "material_slots": true,
+          "smooth_normals_present": true,
+          "bbox_min_matches_source": true,
+          "bbox_max_matches_source": true,
+          "bbox_size_matches_source": true
+        }
+      },
+      "pass": true
+    },
+    "Prop_Bobber": {
+      "file": "Prop_Bobber.glb",
+      "sha256": "303846e99d99b1471fb63acb4274e4cef50cf32963e05062009b716ba3da20ef",
+      "bytes": 21260,
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "gltf_extensions_used": [],
+      "node": {
+        "name": "GEO_Prop_Bobber",
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "materials": [
+        {
+          "name": "M_Bobber_Red",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.8227857351303101,
+            0.07618538290262222,
+            0.04373503103852272,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.28999999165534973,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Bobber_Ivory",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            1,
+            0.8713670969009399,
+            0.6307571530342102,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.3100000023841858,
+          "emissiveFactor": null,
+          "extensions": null
+        },
+        {
+          "name": "M_Tackle_Brass",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "baseColorFactor": [
+            0.8879231214523315,
+            0.5149176716804504,
+            0.09084171056747437,
+            1
+          ],
+          "metallicFactor": 0.7799999713897705,
+          "roughnessFactor": 0.27000001072883606,
+          "emissiveFactor": null,
+          "extensions": null
+        }
+      ],
+      "material_names": [
+        "M_Bobber_Red",
+        "M_Bobber_Ivory",
+        "M_Tackle_Brass"
+      ],
+      "all_materials_double_sided": [
+        false,
+        false,
+        false
+      ],
+      "primitives": [
+        {
+          "material": "M_Bobber_Red",
+          "mode": 4,
+          "triangles": 220,
+          "position_count": 121,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Bobber_Ivory",
+          "mode": 4,
+          "triangles": 220,
+          "position_count": 121,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        },
+        {
+          "material": "M_Tackle_Brass",
+          "mode": 4,
+          "triangles": 536,
+          "position_count": 272,
+          "has_normals": true,
+          "attributes": [
+            "NORMAL",
+            "POSITION"
+          ],
+          "indices_type": 5123
+        }
+      ],
+      "triangles_from_gltf": 976,
+      "checks_gltf": {
+        "glb_header_and_single_bin_chunk": true,
+        "no_external_buffers": true,
+        "no_images_or_textures": true,
+        "no_animations_skins_cameras": true,
+        "single_scene_single_node": true,
+        "no_lights_or_transmission_extensions": true,
+        "node_name_expected": true,
+        "node_identity_transform": true,
+        "material_names_and_order": true,
+        "all_materials_opaque_alpha_1_no_transmission": true,
+        "no_transmission_or_other_unexpected_material_extensions": true,
+        "materials_single_sided": true,
+        "one_primitive_per_material_slot": true,
+        "primitive_material_order_matches_slots": true,
+        "triangles_match_audit": true,
+        "triangles_match_per_material": true,
+        "all_primitives_triangles_with_normals_no_uv": true,
+        "no_vertex_colors_or_texture_coords": true
+      },
+      "blender_reimport": {
+        "mesh_objects": [
+          "GEO_Prop_Bobber"
+        ],
+        "import_ok": true,
+        "object_name": "GEO_Prop_Bobber",
+        "vertices": 514,
+        "triangles": 976,
+        "polygons": 976,
+        "material_slots_in_order": [
+          "M_Bobber_Red",
+          "M_Bobber_Ivory",
+          "M_Tackle_Brass"
+        ],
+        "all_polygons_smooth": true,
+        "bbox_blender_after_reimport_m": {
+          "min": [
+            -0.020500000566244125,
+            -0.020500000566244125,
+            -0.029999999329447746
+          ],
+          "max": [
+            0.020500000566244125,
+            0.020500000566244125,
+            0.04430000111460686
+          ],
+          "size": [
+            0.04100000113248825,
+            0.04100000113248825,
+            0.0743000004440546
+          ]
+        },
+        "loops_with_normals": 2928,
+        "loops_total": 2928,
+        "corner_normals_deviating_from_face_normal": 2876,
+        "corner_normals_deviated_fraction": 0.9822,
+        "importer_polygon_use_smooth_flag": true,
+        "checks_import": {
+          "object_name": true,
+          "triangles": true,
+          "material_slots": true,
+          "smooth_normals_present": true,
+          "bbox_min_matches_source": true,
+          "bbox_max_matches_source": true,
+          "bbox_size_matches_source": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "overall_pass": true,
+  "files": {
+    "FishingAssets.blend": {
+      "bytes": 342344,
+      "sha256": "0f23ce6b0b1e24f81f3563e970c396fcbaaece7b1bd3829adf1479e84ac4e81a"
+    },
+    "Fish_Normal_Unripe.glb": {
+      "bytes": 74152,
+      "sha256": "fdd8fcf8686d66cd06fbcf375619177edc38c6794d7c8601a29243082ec30504"
+    },
+    "Fish_Normal_Ripe.glb": {
+      "bytes": 74044,
+      "sha256": "43eb17f9e76c19c16f167ac1cf848b971ac48b189b586a054b4e0d453bb8f608"
+    },
+    "Prop_FishingRod.glb": {
+      "bytes": 129108,
+      "sha256": "630e925558d36fc2eb6373c870a11f88ccacf64fd8825c901204b76da7962f67"
+    },
+    "Prop_FishingRod_Core.glb": {
+      "bytes": 113744,
+      "sha256": "56554ec1426f3187e683c61c3267c591472ebec45ec2f4ef9a9b07588e636eab"
+    },
+    "Prop_Bobber.glb": {
+      "bytes": 21260,
+      "sha256": "303846e99d99b1471fb63acb4274e4cef50cf32963e05062009b716ba3da20ef"
+    }
+  }
+}

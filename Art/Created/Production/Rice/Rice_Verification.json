@@ -1,0 +1,3945 @@
+{
+  "glb_audit": {
+    "SM_Rice_Unripe_Paddy.glb": {
+      "file": "SM_Rice_Unripe_Paddy.glb",
+      "bytes": 292660,
+      "gltf_version": "2.0",
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "sha256": "a0aacaa4c8eea5b124a48ab314f5296272b4f0368bcbb06d69fe8a6eba25f2f1",
+      "md5": "9cf5216ae02e2e88949df17d90e569db",
+      "meshes": 1,
+      "nodes": [
+        "SM_Rice_Unripe_Paddy"
+      ],
+      "scene_roots": [
+        "SM_Rice_Unripe_Paddy"
+      ],
+      "node_has_transform": false,
+      "primitives": 12,
+      "gltf_position_count": 10480,
+      "triangles": 5180,
+      "triangles_match_source": true,
+      "vertices_match_source_split_expected": true,
+      "gltf_bbox_min_yup": [
+        -0.21175,
+        0,
+        -0.23277
+      ],
+      "gltf_bbox_max_yup": [
+        0.23803,
+        0.38804,
+        0.23797
+      ],
+      "expected_gltf_bbox_min_yup": [
+        -0.21175,
+        0.0,
+        -0.23277
+      ],
+      "expected_gltf_bbox_max_yup": [
+        0.23803,
+        0.38804,
+        0.23797
+      ],
+      "gltf_size_yup_m": [
+        0.44978,
+        0.38804,
+        0.47074
+      ],
+      "blender_bbox_from_gltf_min": [
+        -0.21175,
+        -0.23797,
+        0
+      ],
+      "blender_bbox_from_gltf_max": [
+        0.23803,
+        0.23277,
+        0.38804
+      ],
+      "bbox_roundtrip_max_abs_dev_m": 0.0,
+      "materials": [
+        {
+          "name": "MAT_Rice_UnripeLime",
+          "baseColorFactor_linear": [
+            0.31399,
+            0.7011,
+            0.09084,
+            1
+          ],
+          "srgb_hex": "#98DA55",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_UnripeFresh",
+          "baseColorFactor_linear": [
+            0.0356,
+            0.521,
+            0.09759,
+            1
+          ],
+          "srgb_hex": "#35BF58",
+          "roughnessFactor": 0.5400000214576721,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_UnripeDeep",
+          "baseColorFactor_linear": [
+            0.01096,
+            0.30054,
+            0.09531,
+            1
+          ],
+          "srgb_hex": "#1B9557",
+          "roughnessFactor": 0.5600000023841858,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddySide",
+          "baseColorFactor_linear": [
+            0.25415,
+            0.09759,
+            0.0382,
+            1
+          ],
+          "srgb_hex": "#8A5837",
+          "roughnessFactor": 0.7799999713897705,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyRim",
+          "baseColorFactor_linear": [
+            0.47353,
+            0.20508,
+            0.07036,
+            1
+          ],
+          "srgb_hex": "#B77D4B",
+          "roughnessFactor": 0.7200000286102295,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyBowl",
+          "baseColorFactor_linear": [
+            0.14703,
+            0.05781,
+            0.02217,
+            1
+          ],
+          "srgb_hex": "#6B4429",
+          "roughnessFactor": 0.8600000143051147,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyMud",
+          "baseColorFactor_linear": [
+            0.15593,
+            0.06301,
+            0.02416,
+            1
+          ],
+          "srgb_hex": "#6E472B",
+          "roughnessFactor": 0.7400000095367432,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyMudtop",
+          "baseColorFactor_linear": [
+            0.26636,
+            0.10946,
+            0.04092,
+            1
+          ],
+          "srgb_hex": "#8D5D39",
+          "roughnessFactor": 0.7200000286102295,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_Pad",
+          "baseColorFactor_linear": [
+            0.12214,
+            0.55834,
+            0.2384,
+            1
+          ],
+          "srgb_hex": "#62C586",
+          "roughnessFactor": 0.46000000834465027,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_Ripple",
+          "baseColorFactor_linear": [
+            0.521,
+            0.88792,
+            0.85499,
+            1
+          ],
+          "srgb_hex": "#BFF2EE",
+          "roughnessFactor": 0.2199999988079071,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_Water",
+          "baseColorFactor_linear": [
+            0.0185,
+            0.45641,
+            0.56471,
+            1
+          ],
+          "srgb_hex": "#25B4C6",
+          "roughnessFactor": 0.10000000149011612,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_UnripeStem",
+          "baseColorFactor_linear": [
+            0.1912,
+            0.5972,
+            0.13843,
+            1
+          ],
+          "srgb_hex": "#79CB68",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        }
+      ],
+      "images": 0,
+      "textures": 0,
+      "buffers": [
+        {
+          "bytes": 282600,
+          "embedded_uri": false
+        }
+      ],
+      "bin_chunk_bytes": 282600,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "all_primitives_have_normals": true,
+      "all_materials_alpha_one_no_texture": true,
+      "prim_breakdown": [
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_UnripeLime",
+          "verts": 2816,
+          "tris": 1392,
+          "indices": 4176,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.13982613384723663,
+            0.03377809748053551,
+            -0.13295713067054749
+          ],
+          "bbox_max": [
+            0.1453934758901596,
+            0.388041228055954,
+            0.14790305495262146
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_UnripeFresh",
+          "verts": 1760,
+          "tris": 870,
+          "indices": 2610,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.20844465494155884,
+            0.15821623802185059,
+            -0.09616772830486298
+          ],
+          "bbox_max": [
+            0.17854514718055725,
+            0.33585357666015625,
+            0.0860065147280693
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_UnripeDeep",
+          "verts": 1760,
+          "tris": 870,
+          "indices": 2610,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2024797946214676,
+            0.10346930474042892,
+            -0.23277124762535095
+          ],
+          "bbox_max": [
+            0.23803052306175232,
+            0.27578216791152954,
+            0.23796741664409637
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_PaddySide",
+          "verts": 234,
+          "tris": 124,
+          "indices": 372,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.21174699068069458,
+            0,
+            -0.21469582617282867
+          ],
+          "bbox_max": [
+            0.22425299882888794,
+            0.018799999728798866,
+            0.2188943773508072
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_PaddyRim",
+          "verts": 216,
+          "tris": 108,
+          "indices": 324,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.19438374042510986,
+            0.018799999728798866,
+            -0.1970907747745514
+          ],
+          "bbox_max": [
+            0.20586426556110382,
+            0.025200000032782555,
+            0.20094504952430725
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_PaddyBowl",
+          "verts": 234,
+          "tris": 124,
+          "indices": 372,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.15711626410484314,
+            0.013500000350177288,
+            -0.15930430591106415
+          ],
+          "bbox_max": [
+            0.16639572381973267,
+            0.02199999988079071,
+            0.1624196320772171
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_PaddyMud",
+          "verts": 90,
+          "tris": 52,
+          "indices": 156,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.07093524187803268,
+            0.017500000074505806,
+            -0.07192310690879822
+          ],
+          "bbox_max": [
+            0.07512475550174713,
+            0.02250000089406967,
+            0.0733296200633049
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_PaddyMudtop",
+          "verts": 342,
+          "tris": 162,
+          "indices": 486,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.06458283215761185,
+            0.02250000089406967,
+            -0.0654822289943695
+          ],
+          "bbox_max": [
+            0.0683971643447876,
+            0.03500000014901161,
+            0.06676279008388519
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_Pad",
+          "verts": 288,
+          "tris": 138,
+          "indices": 414,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.09663140773773193,
+            0.020912611857056618,
+            -0.11093705892562866
+          ],
+          "bbox_max": [
+            0.12939487397670746,
+            0.02480277419090271,
+            0.10114748775959015
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_Ripple",
+          "verts": 544,
+          "tris": 272,
+          "indices": 816,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.11116736382246017,
+            0.02016589604318142,
+            -0.09911424666643143
+          ],
+          "bbox_max": [
+            0.12626084685325623,
+            0.022584060207009315,
+            0.11147370934486389
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_Water",
+          "verts": 612,
+          "tris": 288,
+          "indices": 864,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.159868985414505,
+            0.018200000748038292,
+            -0.1620953530073166
+          ],
+          "bbox_max": [
+            0.1693110167980194,
+            0.021549999713897705,
+            0.1652652621269226
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Paddy_mesh",
+          "material": "MAT_Rice_UnripeStem",
+          "verts": 1584,
+          "tris": 780,
+          "indices": 2340,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.08445753902196884,
+            0.02930872142314911,
+            -0.0605781152844429
+          ],
+          "bbox_max": [
+            0.09255079180002213,
+            0.2920920252799988,
+            0.07181411981582642
+          ]
+        }
+      ]
+    },
+    "SM_Rice_Unripe_Clump.glb": {
+      "file": "SM_Rice_Unripe_Clump.glb",
+      "bytes": 217128,
+      "gltf_version": "2.0",
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "sha256": "1233b7f1d54c3ee496ea88550fbacd4f30bf91ff6013bcba49235d9d92310d9e",
+      "md5": "a1de2b403214056b483fc1f46bc2dad8",
+      "meshes": 1,
+      "nodes": [
+        "SM_Rice_Unripe_Clump"
+      ],
+      "scene_roots": [
+        "SM_Rice_Unripe_Clump"
+      ],
+      "node_has_transform": false,
+      "primitives": 4,
+      "gltf_position_count": 7920,
+      "triangles": 3912,
+      "triangles_match_source": true,
+      "vertices_match_source_split_expected": true,
+      "gltf_bbox_min_yup": [
+        -0.20844,
+        0,
+        -0.23277
+      ],
+      "gltf_bbox_max_yup": [
+        0.23803,
+        0.35873,
+        0.23797
+      ],
+      "expected_gltf_bbox_min_yup": [
+        -0.20844,
+        0.0,
+        -0.23277
+      ],
+      "expected_gltf_bbox_max_yup": [
+        0.23803,
+        0.35873,
+        0.23797
+      ],
+      "gltf_size_yup_m": [
+        0.44648,
+        0.35873,
+        0.47074
+      ],
+      "blender_bbox_from_gltf_min": [
+        -0.20844,
+        -0.23797,
+        0
+      ],
+      "blender_bbox_from_gltf_max": [
+        0.23803,
+        0.23277,
+        0.35873
+      ],
+      "bbox_roundtrip_max_abs_dev_m": 5e-06,
+      "materials": [
+        {
+          "name": "MAT_Rice_UnripeLime",
+          "baseColorFactor_linear": [
+            0.31399,
+            0.7011,
+            0.09084,
+            1
+          ],
+          "srgb_hex": "#98DA55",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_UnripeFresh",
+          "baseColorFactor_linear": [
+            0.0356,
+            0.521,
+            0.09759,
+            1
+          ],
+          "srgb_hex": "#35BF58",
+          "roughnessFactor": 0.5400000214576721,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_UnripeDeep",
+          "baseColorFactor_linear": [
+            0.01096,
+            0.30054,
+            0.09531,
+            1
+          ],
+          "srgb_hex": "#1B9557",
+          "roughnessFactor": 0.5600000023841858,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_UnripeStem",
+          "baseColorFactor_linear": [
+            0.1912,
+            0.5972,
+            0.13843,
+            1
+          ],
+          "srgb_hex": "#79CB68",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        }
+      ],
+      "images": 0,
+      "textures": 0,
+      "buffers": [
+        {
+          "bytes": 213552,
+          "embedded_uri": false
+        }
+      ],
+      "bin_chunk_bytes": 213552,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "all_primitives_have_normals": true,
+      "all_materials_alpha_one_no_texture": true,
+      "prim_breakdown": [
+        {
+          "mesh": "SM_Rice_Unripe_Clump_mesh",
+          "material": "MAT_Rice_UnripeLime",
+          "verts": 2816,
+          "tris": 1392,
+          "indices": 4176,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.13982613384723663,
+            0.004469376057386398,
+            -0.13295713067054749
+          ],
+          "bbox_max": [
+            0.1453934758901596,
+            0.35873252153396606,
+            0.14790305495262146
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Clump_mesh",
+          "material": "MAT_Rice_UnripeFresh",
+          "verts": 1760,
+          "tris": 870,
+          "indices": 2610,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.20844465494155884,
+            0.12890751659870148,
+            -0.09616772830486298
+          ],
+          "bbox_max": [
+            0.17854514718055725,
+            0.30654484033584595,
+            0.0860065147280693
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Clump_mesh",
+          "material": "MAT_Rice_UnripeDeep",
+          "verts": 1760,
+          "tris": 870,
+          "indices": 2610,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2024797946214676,
+            0.07416058331727982,
+            -0.23277124762535095
+          ],
+          "bbox_max": [
+            0.23803052306175232,
+            0.24647344648838043,
+            0.23796741664409637
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Unripe_Clump_mesh",
+          "material": "MAT_Rice_UnripeStem",
+          "verts": 1584,
+          "tris": 780,
+          "indices": 2340,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.08445753902196884,
+            0,
+            -0.0605781152844429
+          ],
+          "bbox_max": [
+            0.09255079180002213,
+            0.2627832889556885,
+            0.07181411981582642
+          ]
+        }
+      ]
+    },
+    "SM_Rice_Mature_Paddy.glb": {
+      "file": "SM_Rice_Mature_Paddy.glb",
+      "bytes": 956492,
+      "gltf_version": "2.0",
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "sha256": "0f3104b06e63a35c25a9cc1518fcec114b7bb151c16331a0de062c664a210902",
+      "md5": "d83def4be929946a1f24d727df919c81",
+      "meshes": 1,
+      "nodes": [
+        "SM_Rice_Mature_Paddy"
+      ],
+      "scene_roots": [
+        "SM_Rice_Mature_Paddy"
+      ],
+      "node_has_transform": false,
+      "primitives": 18,
+      "gltf_position_count": 35068,
+      "triangles": 16654,
+      "triangles_match_source": true,
+      "vertices_match_source_split_expected": true,
+      "gltf_bbox_min_yup": [
+        -0.27402,
+        0,
+        -0.25779
+      ],
+      "gltf_bbox_max_yup": [
+        0.27656,
+        0.52584,
+        0.23266
+      ],
+      "expected_gltf_bbox_min_yup": [
+        -0.27402,
+        0.0,
+        -0.25779
+      ],
+      "expected_gltf_bbox_max_yup": [
+        0.27656,
+        0.52584,
+        0.23266
+      ],
+      "gltf_size_yup_m": [
+        0.55057,
+        0.52584,
+        0.49044
+      ],
+      "blender_bbox_from_gltf_min": [
+        -0.27402,
+        -0.23266,
+        0
+      ],
+      "blender_bbox_from_gltf_max": [
+        0.27656,
+        0.25779,
+        0.52584
+      ],
+      "bbox_roundtrip_max_abs_dev_m": 0.0,
+      "materials": [
+        {
+          "name": "MAT_Rice_RipeFresh",
+          "baseColorFactor_linear": [
+            0.02843,
+            0.45641,
+            0.08866,
+            1
+          ],
+          "srgb_hex": "#2FB454",
+          "roughnessFactor": 0.550000011920929,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeFresh2",
+          "baseColorFactor_linear": [
+            0.01298,
+            0.33716,
+            0.12214,
+            1
+          ],
+          "srgb_hex": "#1E9D62",
+          "roughnessFactor": 0.550000011920929,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeOlive",
+          "baseColorFactor_linear": [
+            0.55201,
+            0.42327,
+            0.05613,
+            1
+          ],
+          "srgb_hex": "#C4AE43",
+          "roughnessFactor": 0.5600000023841858,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeLime",
+          "baseColorFactor_linear": [
+            0.27468,
+            0.63076,
+            0.08438,
+            1
+          ],
+          "srgb_hex": "#8FD052",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeDeep",
+          "baseColorFactor_linear": [
+            0.00857,
+            0.27468,
+            0.08866,
+            1
+          ],
+          "srgb_hex": "#178F54",
+          "roughnessFactor": 0.5600000023841858,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddySide",
+          "baseColorFactor_linear": [
+            0.25415,
+            0.09759,
+            0.0382,
+            1
+          ],
+          "srgb_hex": "#8A5837",
+          "roughnessFactor": 0.7799999713897705,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyRim",
+          "baseColorFactor_linear": [
+            0.47353,
+            0.20508,
+            0.07036,
+            1
+          ],
+          "srgb_hex": "#B77D4B",
+          "roughnessFactor": 0.7200000286102295,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyBowl",
+          "baseColorFactor_linear": [
+            0.14703,
+            0.05781,
+            0.02217,
+            1
+          ],
+          "srgb_hex": "#6B4429",
+          "roughnessFactor": 0.8600000143051147,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyMud",
+          "baseColorFactor_linear": [
+            0.15593,
+            0.06301,
+            0.02416,
+            1
+          ],
+          "srgb_hex": "#6E472B",
+          "roughnessFactor": 0.7400000095367432,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_PaddyMudtop",
+          "baseColorFactor_linear": [
+            0.26636,
+            0.10946,
+            0.04092,
+            1
+          ],
+          "srgb_hex": "#8D5D39",
+          "roughnessFactor": 0.7200000286102295,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_Pad",
+          "baseColorFactor_linear": [
+            0.12214,
+            0.55834,
+            0.2384,
+            1
+          ],
+          "srgb_hex": "#62C586",
+          "roughnessFactor": 0.46000000834465027,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_Ripple",
+          "baseColorFactor_linear": [
+            0.521,
+            0.88792,
+            0.85499,
+            1
+          ],
+          "srgb_hex": "#BFF2EE",
+          "roughnessFactor": 0.2199999988079071,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_Water",
+          "baseColorFactor_linear": [
+            0.0185,
+            0.45641,
+            0.56471,
+            1
+          ],
+          "srgb_hex": "#25B4C6",
+          "roughnessFactor": 0.10000000149011612,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeGold",
+          "baseColorFactor_linear": [
+            0.98225,
+            0.52712,
+            0.04231,
+            1
+          ],
+          "srgb_hex": "#FDC03A",
+          "roughnessFactor": 0.36000001430511475,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeAmber",
+          "baseColorFactor_linear": [
+            0.81485,
+            0.30499,
+            0.01764,
+            1
+          ],
+          "srgb_hex": "#E99624",
+          "roughnessFactor": 0.3799999952316284,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeLight",
+          "baseColorFactor_linear": [
+            1,
+            0.67954,
+            0.13014,
+            1
+          ],
+          "srgb_hex": "#FFD765",
+          "roughnessFactor": 0.3400000035762787,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeStraw",
+          "baseColorFactor_linear": [
+            0.80695,
+            0.49693,
+            0.07227,
+            1
+          ],
+          "srgb_hex": "#E8BB4C",
+          "roughnessFactor": 0.47999998927116394,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeStem",
+          "baseColorFactor_linear": [
+            0.2384,
+            0.53948,
+            0.10462,
+            1
+          ],
+          "srgb_hex": "#86C25B",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        }
+      ],
+      "images": 0,
+      "textures": 0,
+      "buffers": [
+        {
+          "bytes": 941556,
+          "embedded_uri": false
+        }
+      ],
+      "bin_chunk_bytes": 941556,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "all_primitives_have_normals": true,
+      "all_materials_alpha_one_no_texture": true,
+      "prim_breakdown": [
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeFresh",
+          "verts": 2112,
+          "tris": 1044,
+          "indices": 3132,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.09751063585281372,
+            0.17735981941223145,
+            -0.13101597130298615
+          ],
+          "bbox_max": [
+            0.062091000378131866,
+            0.525836706161499,
+            0.144464373588562
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeFresh2",
+          "verts": 1408,
+          "tris": 696,
+          "indices": 2088,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2034541219472885,
+            0.15604250133037567,
+            -0.08937568217515945
+          ],
+          "bbox_max": [
+            0.23091676831245422,
+            0.4180578291416168,
+            0.09370076656341553
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeOlive",
+          "verts": 1056,
+          "tris": 522,
+          "indices": 1566,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.19907239079475403,
+            0.16281521320343018,
+            -0.17637184262275696
+          ],
+          "bbox_max": [
+            0.1491885930299759,
+            0.28927603363990784,
+            0.09073571115732193
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeLime",
+          "verts": 1056,
+          "tris": 522,
+          "indices": 1566,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.17457006871700287,
+            0.28400424122810364,
+            0.01906086876988411
+          ],
+          "bbox_max": [
+            0.17895066738128662,
+            0.49201515316963196,
+            0.17330136895179749
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeDeep",
+          "verts": 352,
+          "tris": 174,
+          "indices": 522,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.23330290615558624,
+            0.15269900858402252,
+            0.007089427672326565
+          ],
+          "bbox_max": [
+            -0.019512508064508438,
+            0.24292847514152527,
+            0.0918276458978653
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_PaddySide",
+          "verts": 234,
+          "tris": 124,
+          "indices": 372,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.21174699068069458,
+            0,
+            -0.21469582617282867
+          ],
+          "bbox_max": [
+            0.22425299882888794,
+            0.018799999728798866,
+            0.2188943773508072
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_PaddyRim",
+          "verts": 216,
+          "tris": 108,
+          "indices": 324,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.19438374042510986,
+            0.018799999728798866,
+            -0.1970907747745514
+          ],
+          "bbox_max": [
+            0.20586426556110382,
+            0.025200000032782555,
+            0.20094504952430725
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_PaddyBowl",
+          "verts": 234,
+          "tris": 124,
+          "indices": 372,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.15711626410484314,
+            0.013500000350177288,
+            -0.15930430591106415
+          ],
+          "bbox_max": [
+            0.16639572381973267,
+            0.02199999988079071,
+            0.1624196320772171
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_PaddyMud",
+          "verts": 90,
+          "tris": 52,
+          "indices": 156,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.07093524187803268,
+            0.017500000074505806,
+            -0.07192310690879822
+          ],
+          "bbox_max": [
+            0.07512475550174713,
+            0.02250000089406967,
+            0.0733296200633049
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_PaddyMudtop",
+          "verts": 342,
+          "tris": 162,
+          "indices": 486,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.06458283215761185,
+            0.02250000089406967,
+            -0.0654822289943695
+          ],
+          "bbox_max": [
+            0.0683971643447876,
+            0.03500000014901161,
+            0.06676279008388519
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_Pad",
+          "verts": 288,
+          "tris": 138,
+          "indices": 414,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.09663140773773193,
+            0.020912611857056618,
+            -0.11093705892562866
+          ],
+          "bbox_max": [
+            0.12939487397670746,
+            0.02480277419090271,
+            0.10114748775959015
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_Ripple",
+          "verts": 544,
+          "tris": 272,
+          "indices": 816,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.11116736382246017,
+            0.02016589604318142,
+            -0.09911424666643143
+          ],
+          "bbox_max": [
+            0.12626084685325623,
+            0.022584060207009315,
+            0.11147370934486389
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_Water",
+          "verts": 612,
+          "tris": 288,
+          "indices": 864,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.159868985414505,
+            0.018200000748038292,
+            -0.1620953530073166
+          ],
+          "bbox_max": [
+            0.1693110167980194,
+            0.021549999713897705,
+            0.1652652621269226
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeGold",
+          "verts": 9108,
+          "tris": 4140,
+          "indices": 12420,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.274017333984375,
+            0.26345130801200867,
+            -0.25538596510887146
+          ],
+          "bbox_max": [
+            0.2765568494796753,
+            0.4919402003288269,
+            0.23265500366687775
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeAmber",
+          "verts": 3960,
+          "tris": 1800,
+          "indices": 5400,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2728532552719116,
+            0.31071925163269043,
+            -0.25778698921203613
+          ],
+          "bbox_max": [
+            0.2708718180656433,
+            0.4963415563106537,
+            0.23164786398410797
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeLight",
+          "verts": 4752,
+          "tris": 2160,
+          "indices": 6480,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2733405530452728,
+            0.27270078659057617,
+            -0.25313788652420044
+          ],
+          "bbox_max": [
+            0.27092331647872925,
+            0.47998708486557007,
+            0.22832414507865906
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeStraw",
+          "verts": 7120,
+          "tris": 3548,
+          "indices": 10644,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.26570838689804077,
+            0.2878545820713043,
+            -0.24866731464862823
+          ],
+          "bbox_max": [
+            0.2659400999546051,
+            0.5048960447311401,
+            0.22439540922641754
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Paddy_mesh",
+          "material": "MAT_Rice_RipeStem",
+          "verts": 1584,
+          "tris": 780,
+          "indices": 2340,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.09530148655176163,
+            0.029561739414930344,
+            -0.07107708603143692
+          ],
+          "bbox_max": [
+            0.08935856819152832,
+            0.43697646260261536,
+            0.08057239651679993
+          ]
+        }
+      ]
+    },
+    "SM_Rice_Mature_Clump.glb": {
+      "file": "SM_Rice_Mature_Clump.glb",
+      "bytes": 880948,
+      "gltf_version": "2.0",
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "sha256": "4ce532bd5312eec31ca7271514a8c9be1b5848e6d7eac28a2cd32a042b86c546",
+      "md5": "8324b741c0cb6cd2d837c4aa0e1832a6",
+      "meshes": 1,
+      "nodes": [
+        "SM_Rice_Mature_Clump"
+      ],
+      "scene_roots": [
+        "SM_Rice_Mature_Clump"
+      ],
+      "node_has_transform": false,
+      "primitives": 10,
+      "gltf_position_count": 32508,
+      "triangles": 15386,
+      "triangles_match_source": true,
+      "vertices_match_source_split_expected": true,
+      "gltf_bbox_min_yup": [
+        -0.27402,
+        0,
+        -0.25779
+      ],
+      "gltf_bbox_max_yup": [
+        0.27656,
+        0.49627,
+        0.23266
+      ],
+      "expected_gltf_bbox_min_yup": [
+        -0.27402,
+        0.0,
+        -0.25779
+      ],
+      "expected_gltf_bbox_max_yup": [
+        0.27656,
+        0.49627,
+        0.23266
+      ],
+      "gltf_size_yup_m": [
+        0.55057,
+        0.49627,
+        0.49044
+      ],
+      "blender_bbox_from_gltf_min": [
+        -0.27402,
+        -0.23266,
+        0
+      ],
+      "blender_bbox_from_gltf_max": [
+        0.27656,
+        0.25779,
+        0.49627
+      ],
+      "bbox_roundtrip_max_abs_dev_m": 5e-06,
+      "materials": [
+        {
+          "name": "MAT_Rice_RipeFresh",
+          "baseColorFactor_linear": [
+            0.02843,
+            0.45641,
+            0.08866,
+            1
+          ],
+          "srgb_hex": "#2FB454",
+          "roughnessFactor": 0.550000011920929,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeFresh2",
+          "baseColorFactor_linear": [
+            0.01298,
+            0.33716,
+            0.12214,
+            1
+          ],
+          "srgb_hex": "#1E9D62",
+          "roughnessFactor": 0.550000011920929,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeOlive",
+          "baseColorFactor_linear": [
+            0.55201,
+            0.42327,
+            0.05613,
+            1
+          ],
+          "srgb_hex": "#C4AE43",
+          "roughnessFactor": 0.5600000023841858,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeLime",
+          "baseColorFactor_linear": [
+            0.27468,
+            0.63076,
+            0.08438,
+            1
+          ],
+          "srgb_hex": "#8FD052",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeDeep",
+          "baseColorFactor_linear": [
+            0.00857,
+            0.27468,
+            0.08866,
+            1
+          ],
+          "srgb_hex": "#178F54",
+          "roughnessFactor": 0.5600000023841858,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeGold",
+          "baseColorFactor_linear": [
+            0.98225,
+            0.52712,
+            0.04231,
+            1
+          ],
+          "srgb_hex": "#FDC03A",
+          "roughnessFactor": 0.36000001430511475,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeAmber",
+          "baseColorFactor_linear": [
+            0.81485,
+            0.30499,
+            0.01764,
+            1
+          ],
+          "srgb_hex": "#E99624",
+          "roughnessFactor": 0.3799999952316284,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeLight",
+          "baseColorFactor_linear": [
+            1,
+            0.67954,
+            0.13014,
+            1
+          ],
+          "srgb_hex": "#FFD765",
+          "roughnessFactor": 0.3400000035762787,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeStraw",
+          "baseColorFactor_linear": [
+            0.80695,
+            0.49693,
+            0.07227,
+            1
+          ],
+          "srgb_hex": "#E8BB4C",
+          "roughnessFactor": 0.47999998927116394,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        },
+        {
+          "name": "MAT_Rice_RipeStem",
+          "baseColorFactor_linear": [
+            0.2384,
+            0.53948,
+            0.10462,
+            1
+          ],
+          "srgb_hex": "#86C25B",
+          "roughnessFactor": 0.5199999809265137,
+          "metallicFactor": 0,
+          "alphaMode": "OPAQUE",
+          "has_baseColorTexture": false,
+          "extensions": []
+        }
+      ],
+      "images": 0,
+      "textures": 0,
+      "buffers": [
+        {
+          "bytes": 872508,
+          "embedded_uri": false
+        }
+      ],
+      "bin_chunk_bytes": 872508,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "all_primitives_have_normals": true,
+      "all_materials_alpha_one_no_texture": true,
+      "prim_breakdown": [
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeFresh",
+          "verts": 2112,
+          "tris": 1044,
+          "indices": 3132,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.09751063585281372,
+            0.1477980762720108,
+            -0.13101597130298615
+          ],
+          "bbox_max": [
+            0.062091000378131866,
+            0.4962749779224396,
+            0.144464373588562
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeFresh2",
+          "verts": 1408,
+          "tris": 696,
+          "indices": 2088,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2034541219472885,
+            0.12648075819015503,
+            -0.08937568217515945
+          ],
+          "bbox_max": [
+            0.23091676831245422,
+            0.3884961009025574,
+            0.09370076656341553
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeOlive",
+          "verts": 1056,
+          "tris": 522,
+          "indices": 1566,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.19907239079475403,
+            0.13325347006320953,
+            -0.17637184262275696
+          ],
+          "bbox_max": [
+            0.1491885930299759,
+            0.2597143054008484,
+            0.09073571115732193
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeLime",
+          "verts": 1056,
+          "tris": 522,
+          "indices": 1566,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.17457006871700287,
+            0.2544425129890442,
+            0.01906086876988411
+          ],
+          "bbox_max": [
+            0.17895066738128662,
+            0.4624534249305725,
+            0.17330136895179749
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeDeep",
+          "verts": 352,
+          "tris": 174,
+          "indices": 522,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.23330290615558624,
+            0.12313726544380188,
+            0.007089427672326565
+          ],
+          "bbox_max": [
+            -0.019512508064508438,
+            0.21336673200130463,
+            0.0918276458978653
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeGold",
+          "verts": 9108,
+          "tris": 4140,
+          "indices": 12420,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.274017333984375,
+            0.23388956487178802,
+            -0.25538596510887146
+          ],
+          "bbox_max": [
+            0.2765568494796753,
+            0.46237847208976746,
+            0.23265500366687775
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeAmber",
+          "verts": 3960,
+          "tris": 1800,
+          "indices": 5400,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2728532552719116,
+            0.281157523393631,
+            -0.25778698921203613
+          ],
+          "bbox_max": [
+            0.2708718180656433,
+            0.46677982807159424,
+            0.23164786398410797
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeLight",
+          "verts": 4752,
+          "tris": 2160,
+          "indices": 6480,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.2733405530452728,
+            0.24313904345035553,
+            -0.25313788652420044
+          ],
+          "bbox_max": [
+            0.27092331647872925,
+            0.4504253566265106,
+            0.22832414507865906
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeStraw",
+          "verts": 7120,
+          "tris": 3548,
+          "indices": 10644,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.26570838689804077,
+            0.2582928538322449,
+            -0.24866731464862823
+          ],
+          "bbox_max": [
+            0.2659400999546051,
+            0.4753343164920807,
+            0.22439540922641754
+          ]
+        },
+        {
+          "mesh": "SM_Rice_Mature_Clump_mesh",
+          "material": "MAT_Rice_RipeStem",
+          "verts": 1584,
+          "tris": 780,
+          "indices": 2340,
+          "has_normals": true,
+          "has_texcoords": false,
+          "bbox_min": [
+            -0.09530148655176163,
+            0,
+            -0.07107708603143692
+          ],
+          "bbox_max": [
+            0.08935856819152832,
+            0.4074147343635559,
+            0.08057239651679993
+          ]
+        }
+      ]
+    }
+  },
+  "png_audit": {
+    "Preview_Rice_Compare.png": {
+      "width": 3840,
+      "height": 2160,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 8318041,
+      "sha256": "e3c924903efba7906b8763be895b2ac4f8e834a4607ba555845a7458272551e2"
+    },
+    "Preview_Rice_Mature.png": {
+      "width": 2400,
+      "height": 2400,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 6088799,
+      "sha256": "d8364dad17c786c173750a389968ee03ad7ff747fd3e1739dc9f9904e4cdcfb2"
+    },
+    "Preview_Rice_Mature_Panicle_Closeup.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 3186484,
+      "sha256": "912de67dfc524203c972b5f9a4e61e536ffbc6a801d03fefce264bce21886ca9"
+    },
+    "Preview_Rice_Unripe.png": {
+      "width": 2400,
+      "height": 2400,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 5673858,
+      "sha256": "91d743bfa87a7dc69973dfd30a8252cc97ad730dd58b98195ed1836e464f015a"
+    },
+    "Preview_Rice_Unripe_Closeup.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 3193855,
+      "sha256": "c1352588b935014c61b169aedc46ffb897623f17e607c9531b03e7114261d688"
+    }
+  },
+  "blend_audit": {
+    "file": "Rice.blend",
+    "blender": "5.2.3 LTS",
+    "engine": "CYCLES",
+    "units": {
+      "system": "METRIC",
+      "scale_length": 1.0
+    },
+    "world": "WORLD_Rice_Studio",
+    "camera": "STUDIO_Camera",
+    "stages": {
+      "Unripe": {
+        "stage": "Unripe",
+        "totals": {
+          "objects": 34,
+          "verts": 2658,
+          "tris": 5180,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "loose_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "shells": 34,
+          "inward_shells": 0,
+          "zero_area_tris": 0,
+          "nonfinite_verts": 0
+        },
+        "pass": true,
+        "parts": [
+          {
+            "name": "GEO_Rice_Unripe_Leaf_01_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_02_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_03_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_04_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_05_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_06_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_07_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_08_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_09_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_10_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_11_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_12_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_13_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_14_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_15_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_16_Young",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_17_Young",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Leaf_18_Bud",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Bank",
+            "verts": 180,
+            "edges": 342,
+            "faces": 164,
+            "tris": 356,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Mound",
+            "verts": 109,
+            "edges": 216,
+            "faces": 109,
+            "tris": 214,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Pad_01",
+            "verts": 25,
+            "edges": 48,
+            "faces": 25,
+            "tris": 46,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Pad_02",
+            "verts": 25,
+            "edges": 48,
+            "faces": 25,
+            "tris": 46,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Pad_03",
+            "verts": 25,
+            "edges": 48,
+            "faces": 25,
+            "tris": 46,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Ripple_01",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Ripple_02",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Ripple_03",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Ripple_04",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Paddy_Water",
+            "verts": 146,
+            "edges": 306,
+            "faces": 162,
+            "tris": 288,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Stem_01",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Stem_02",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Stem_03",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Stem_04",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Stem_05",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Unripe_Stem_06",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          }
+        ],
+        "bbox_min_m": [
+          -0.211747,
+          -0.237967,
+          0.0
+        ],
+        "bbox_max_m": [
+          0.238031,
+          0.232771,
+          0.388041
+        ],
+        "size_m": [
+          0.449778,
+          0.470739,
+          0.388041
+        ],
+        "materials_used": [
+          "MAT_Rice_Pad",
+          "MAT_Rice_PaddyBowl",
+          "MAT_Rice_PaddyMud",
+          "MAT_Rice_PaddyMudtop",
+          "MAT_Rice_PaddyRim",
+          "MAT_Rice_PaddySide",
+          "MAT_Rice_Ripple",
+          "MAT_Rice_UnripeDeep",
+          "MAT_Rice_UnripeFresh",
+          "MAT_Rice_UnripeLime",
+          "MAT_Rice_UnripeStem",
+          "MAT_Rice_Water"
+        ],
+        "min_z_is_zero": true,
+        "root_transform_in_source": [
+          -0.27,
+          0.0,
+          0.0
+        ]
+      },
+      "Mature": {
+        "stage": "Mature",
+        "totals": {
+          "objects": 45,
+          "verts": 8791,
+          "tris": 16654,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "loose_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "shells": 232,
+          "inward_shells": 0,
+          "zero_area_tris": 0,
+          "nonfinite_verts": 0
+        },
+        "pass": true,
+        "parts": [
+          {
+            "name": "GEO_Rice_Mature_Leaf_01_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_02_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_03_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_04_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_05_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_06_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_07_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_08_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_09_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_10_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_11_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_12_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_13_Mid",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_14_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_15_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_16_Flag",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Leaf_17_Low",
+            "verts": 89,
+            "edges": 176,
+            "faces": 89,
+            "tris": 174,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Bank",
+            "verts": 180,
+            "edges": 342,
+            "faces": 164,
+            "tris": 356,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Mound",
+            "verts": 109,
+            "edges": 216,
+            "faces": 109,
+            "tris": 214,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Pad_01",
+            "verts": 25,
+            "edges": 48,
+            "faces": 25,
+            "tris": 46,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Pad_02",
+            "verts": 25,
+            "edges": 48,
+            "faces": 25,
+            "tris": 46,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Pad_03",
+            "verts": 25,
+            "edges": 48,
+            "faces": 25,
+            "tris": 46,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Ripple_01",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Ripple_02",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Ripple_03",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Ripple_04",
+            "verts": 36,
+            "edges": 68,
+            "faces": 34,
+            "tris": 68,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Paddy_Water",
+            "verts": 146,
+            "edges": 306,
+            "faces": 162,
+            "tris": 288,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_01_Grains",
+            "verts": 768,
+            "edges": 1584,
+            "faces": 864,
+            "tris": 1440,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 24,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_01_Stalk",
+            "verts": 325,
+            "edges": 608,
+            "faces": 305,
+            "tris": 606,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 11,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_02_Grains",
+            "verts": 928,
+            "edges": 1914,
+            "faces": 1044,
+            "tris": 1740,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 29,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_02_Stalk",
+            "verts": 349,
+            "edges": 652,
+            "faces": 327,
+            "tris": 650,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 12,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_03_Grains",
+            "verts": 864,
+            "edges": 1782,
+            "faces": 972,
+            "tris": 1620,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 27,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_03_Stalk",
+            "verts": 349,
+            "edges": 652,
+            "faces": 327,
+            "tris": 650,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 12,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_04_Grains",
+            "verts": 640,
+            "edges": 1320,
+            "faces": 720,
+            "tris": 1200,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 20,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_04_Stalk",
+            "verts": 301,
+            "edges": 564,
+            "faces": 283,
+            "tris": 562,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 10,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_05_Grains",
+            "verts": 672,
+            "edges": 1386,
+            "faces": 756,
+            "tris": 1260,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 21,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_05_Stalk",
+            "verts": 301,
+            "edges": 564,
+            "faces": 283,
+            "tris": 562,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 10,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_06_Grains",
+            "verts": 448,
+            "edges": 924,
+            "faces": 504,
+            "tris": 840,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 14,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Panicle_06_Stalk",
+            "verts": 277,
+            "edges": 520,
+            "faces": 261,
+            "tris": 518,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 9,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Stem_01",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Stem_02",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Stem_03",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Stem_04",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Stem_05",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          },
+          {
+            "name": "GEO_Rice_Mature_Stem_06",
+            "verts": 67,
+            "edges": 132,
+            "faces": 67,
+            "tris": 130,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "loose_edges": 0,
+            "loose_verts": 0,
+            "degenerate_faces": 0,
+            "shells": 1,
+            "inward_shells": 0,
+            "zero_area_tris": 0,
+            "nonfinite_verts": 0
+          }
+        ],
+        "bbox_min_m": [
+          -0.274017,
+          -0.232655,
+          0.0
+        ],
+        "bbox_max_m": [
+          0.276557,
+          0.257787,
+          0.525837
+        ],
+        "size_m": [
+          0.550574,
+          0.490442,
+          0.525837
+        ],
+        "materials_used": [
+          "MAT_Rice_Pad",
+          "MAT_Rice_PaddyBowl",
+          "MAT_Rice_PaddyMud",
+          "MAT_Rice_PaddyMudtop",
+          "MAT_Rice_PaddyRim",
+          "MAT_Rice_PaddySide",
+          "MAT_Rice_RipeAmber",
+          "MAT_Rice_RipeDeep",
+          "MAT_Rice_RipeFresh",
+          "MAT_Rice_RipeFresh2",
+          "MAT_Rice_RipeGold",
+          "MAT_Rice_RipeLight",
+          "MAT_Rice_RipeLime",
+          "MAT_Rice_RipeOlive",
+          "MAT_Rice_RipeStem",
+          "MAT_Rice_RipeStraw",
+          "MAT_Rice_Ripple",
+          "MAT_Rice_Water"
+        ],
+        "min_z_is_zero": true,
+        "root_transform_in_source": [
+          0.27,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "collection_members": {
+      "RICE_Unripe": [
+        "GEO_Rice_Unripe_Leaf_01_Flag",
+        "GEO_Rice_Unripe_Leaf_02_Mid",
+        "GEO_Rice_Unripe_Leaf_03_Mid",
+        "GEO_Rice_Unripe_Leaf_04_Flag",
+        "GEO_Rice_Unripe_Leaf_05_Mid",
+        "GEO_Rice_Unripe_Leaf_06_Low",
+        "GEO_Rice_Unripe_Leaf_07_Flag",
+        "GEO_Rice_Unripe_Leaf_08_Mid",
+        "GEO_Rice_Unripe_Leaf_09_Low",
+        "GEO_Rice_Unripe_Leaf_10_Mid",
+        "GEO_Rice_Unripe_Leaf_11_Low",
+        "GEO_Rice_Unripe_Leaf_12_Flag",
+        "GEO_Rice_Unripe_Leaf_13_Mid",
+        "GEO_Rice_Unripe_Leaf_14_Low",
+        "GEO_Rice_Unripe_Leaf_15_Flag",
+        "GEO_Rice_Unripe_Leaf_16_Young",
+        "GEO_Rice_Unripe_Leaf_17_Young",
+        "GEO_Rice_Unripe_Leaf_18_Bud",
+        "GEO_Rice_Unripe_Paddy_Bank",
+        "GEO_Rice_Unripe_Paddy_Mound",
+        "GEO_Rice_Unripe_Paddy_Pad_01",
+        "GEO_Rice_Unripe_Paddy_Pad_02",
+        "GEO_Rice_Unripe_Paddy_Pad_03",
+        "GEO_Rice_Unripe_Paddy_Ripple_01",
+        "GEO_Rice_Unripe_Paddy_Ripple_02",
+        "GEO_Rice_Unripe_Paddy_Ripple_03",
+        "GEO_Rice_Unripe_Paddy_Ripple_04",
+        "GEO_Rice_Unripe_Paddy_Water",
+        "GEO_Rice_Unripe_Stem_01",
+        "GEO_Rice_Unripe_Stem_02",
+        "GEO_Rice_Unripe_Stem_03",
+        "GEO_Rice_Unripe_Stem_04",
+        "GEO_Rice_Unripe_Stem_05",
+        "GEO_Rice_Unripe_Stem_06",
+        "RICE_Unripe_Root"
+      ],
+      "RICE_Mature": [
+        "GEO_Rice_Mature_Leaf_01_Flag",
+        "GEO_Rice_Mature_Leaf_02_Mid",
+        "GEO_Rice_Mature_Leaf_03_Low",
+        "GEO_Rice_Mature_Leaf_04_Flag",
+        "GEO_Rice_Mature_Leaf_05_Mid",
+        "GEO_Rice_Mature_Leaf_06_Low",
+        "GEO_Rice_Mature_Leaf_07_Flag",
+        "GEO_Rice_Mature_Leaf_08_Mid",
+        "GEO_Rice_Mature_Leaf_09_Low",
+        "GEO_Rice_Mature_Leaf_10_Mid",
+        "GEO_Rice_Mature_Leaf_11_Low",
+        "GEO_Rice_Mature_Leaf_12_Flag",
+        "GEO_Rice_Mature_Leaf_13_Mid",
+        "GEO_Rice_Mature_Leaf_14_Low",
+        "GEO_Rice_Mature_Leaf_15_Flag",
+        "GEO_Rice_Mature_Leaf_16_Flag",
+        "GEO_Rice_Mature_Leaf_17_Low",
+        "GEO_Rice_Mature_Paddy_Bank",
+        "GEO_Rice_Mature_Paddy_Mound",
+        "GEO_Rice_Mature_Paddy_Pad_01",
+        "GEO_Rice_Mature_Paddy_Pad_02",
+        "GEO_Rice_Mature_Paddy_Pad_03",
+        "GEO_Rice_Mature_Paddy_Ripple_01",
+        "GEO_Rice_Mature_Paddy_Ripple_02",
+        "GEO_Rice_Mature_Paddy_Ripple_03",
+        "GEO_Rice_Mature_Paddy_Ripple_04",
+        "GEO_Rice_Mature_Paddy_Water",
+        "GEO_Rice_Mature_Panicle_01_Grains",
+        "GEO_Rice_Mature_Panicle_01_Stalk",
+        "GEO_Rice_Mature_Panicle_02_Grains",
+        "GEO_Rice_Mature_Panicle_02_Stalk",
+        "GEO_Rice_Mature_Panicle_03_Grains",
+        "GEO_Rice_Mature_Panicle_03_Stalk",
+        "GEO_Rice_Mature_Panicle_04_Grains",
+        "GEO_Rice_Mature_Panicle_04_Stalk",
+        "GEO_Rice_Mature_Panicle_05_Grains",
+        "GEO_Rice_Mature_Panicle_05_Stalk",
+        "GEO_Rice_Mature_Panicle_06_Grains",
+        "GEO_Rice_Mature_Panicle_06_Stalk",
+        "GEO_Rice_Mature_Stem_01",
+        "GEO_Rice_Mature_Stem_02",
+        "GEO_Rice_Mature_Stem_03",
+        "GEO_Rice_Mature_Stem_04",
+        "GEO_Rice_Mature_Stem_05",
+        "GEO_Rice_Mature_Stem_06",
+        "RICE_Mature_Root"
+      ],
+      "STUDIO": [
+        "STUDIO_Camera",
+        "STUDIO_Cyclorama",
+        "STUDIO_Fill_Area",
+        "STUDIO_Key_Sun",
+        "STUDIO_Rim_Area"
+      ]
+    },
+    "material_node_audit": [
+      {
+        "name": "MAT_Rice_Pad",
+        "base_color_linear": [
+          0.12214,
+          0.55834,
+          0.2384
+        ],
+        "srgb_hex": "#62C586",
+        "roughness": 0.46,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:3",
+          "Mature:3"
+        ]
+      },
+      {
+        "name": "MAT_Rice_PaddyBowl",
+        "base_color_linear": [
+          0.14703,
+          0.05781,
+          0.02217
+        ],
+        "srgb_hex": "#6B4429",
+        "roughness": 0.86,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:1",
+          "Mature:1"
+        ]
+      },
+      {
+        "name": "MAT_Rice_PaddyMud",
+        "base_color_linear": [
+          0.15593,
+          0.06301,
+          0.02416
+        ],
+        "srgb_hex": "#6E472B",
+        "roughness": 0.74,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:1",
+          "Mature:1"
+        ]
+      },
+      {
+        "name": "MAT_Rice_PaddyMudtop",
+        "base_color_linear": [
+          0.26636,
+          0.10946,
+          0.04092
+        ],
+        "srgb_hex": "#8D5D39",
+        "roughness": 0.72,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:1",
+          "Mature:1"
+        ]
+      },
+      {
+        "name": "MAT_Rice_PaddyRim",
+        "base_color_linear": [
+          0.47353,
+          0.20508,
+          0.07036
+        ],
+        "srgb_hex": "#B77D4B",
+        "roughness": 0.72,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:1",
+          "Mature:1"
+        ]
+      },
+      {
+        "name": "MAT_Rice_PaddySide",
+        "base_color_linear": [
+          0.25415,
+          0.09759,
+          0.0382
+        ],
+        "srgb_hex": "#8A5837",
+        "roughness": 0.78,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:1",
+          "Mature:1"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeAmber",
+        "base_color_linear": [
+          0.81485,
+          0.30499,
+          0.01764
+        ],
+        "srgb_hex": "#E99624",
+        "roughness": 0.38,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:6"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeDeep",
+        "base_color_linear": [
+          0.00857,
+          0.27468,
+          0.08866
+        ],
+        "srgb_hex": "#178F54",
+        "roughness": 0.56,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:1"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeFresh",
+        "base_color_linear": [
+          0.02843,
+          0.45641,
+          0.08866
+        ],
+        "srgb_hex": "#2FB454",
+        "roughness": 0.55,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:6"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeFresh2",
+        "base_color_linear": [
+          0.01298,
+          0.33716,
+          0.12214
+        ],
+        "srgb_hex": "#1E9D62",
+        "roughness": 0.55,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:4"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeGold",
+        "base_color_linear": [
+          0.98225,
+          0.52712,
+          0.04231
+        ],
+        "srgb_hex": "#FDC03A",
+        "roughness": 0.36,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:6"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeLight",
+        "base_color_linear": [
+          1.0,
+          0.67954,
+          0.13014
+        ],
+        "srgb_hex": "#FFD765",
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:6"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeLime",
+        "base_color_linear": [
+          0.27468,
+          0.63076,
+          0.08438
+        ],
+        "srgb_hex": "#8FD052",
+        "roughness": 0.52,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:3"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeOlive",
+        "base_color_linear": [
+          0.55201,
+          0.42327,
+          0.05613
+        ],
+        "srgb_hex": "#C4AE43",
+        "roughness": 0.56,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:3"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeStem",
+        "base_color_linear": [
+          0.2384,
+          0.53948,
+          0.10462
+        ],
+        "srgb_hex": "#86C25B",
+        "roughness": 0.52,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:6"
+        ]
+      },
+      {
+        "name": "MAT_Rice_RipeStraw",
+        "base_color_linear": [
+          0.80695,
+          0.49693,
+          0.07227
+        ],
+        "srgb_hex": "#E8BB4C",
+        "roughness": 0.48,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:0",
+          "Mature:6"
+        ]
+      },
+      {
+        "name": "MAT_Rice_Ripple",
+        "base_color_linear": [
+          0.521,
+          0.88792,
+          0.85499
+        ],
+        "srgb_hex": "#BFF2EE",
+        "roughness": 0.22,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:4",
+          "Mature:4"
+        ]
+      },
+      {
+        "name": "MAT_Rice_UnripeDeep",
+        "base_color_linear": [
+          0.01096,
+          0.30054,
+          0.09531
+        ],
+        "srgb_hex": "#1B9557",
+        "roughness": 0.56,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:5",
+          "Mature:0"
+        ]
+      },
+      {
+        "name": "MAT_Rice_UnripeFresh",
+        "base_color_linear": [
+          0.0356,
+          0.521,
+          0.09759
+        ],
+        "srgb_hex": "#35BF58",
+        "roughness": 0.54,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:5",
+          "Mature:0"
+        ]
+      },
+      {
+        "name": "MAT_Rice_UnripeLime",
+        "base_color_linear": [
+          0.31399,
+          0.7011,
+          0.09084
+        ],
+        "srgb_hex": "#98DA55",
+        "roughness": 0.52,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:8",
+          "Mature:0"
+        ]
+      },
+      {
+        "name": "MAT_Rice_UnripeStem",
+        "base_color_linear": [
+          0.1912,
+          0.5972,
+          0.13843
+        ],
+        "srgb_hex": "#79CB68",
+        "roughness": 0.52,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:6",
+          "Mature:0"
+        ]
+      },
+      {
+        "name": "MAT_Rice_Water",
+        "base_color_linear": [
+          0.0185,
+          0.45641,
+          0.56471
+        ],
+        "srgb_hex": "#25B4C6",
+        "roughness": 0.1,
+        "metallic": 0.0,
+        "image_texture_nodes": 0,
+        "used_by": [
+          "Unripe:1",
+          "Mature:1"
+        ]
+      }
+    ],
+    "image_datablocks_in_blend": [],
+    "all_stage_audits_pass": true
+  },
+  "glb_reimport_blender": {
+    "SM_Rice_Unripe_Paddy.glb": {
+      "objects": [
+        "SM_Rice_Unripe_Paddy"
+      ],
+      "scene_mesh_count": 1,
+      "verts": 10480,
+      "triangles": 5180,
+      "materials": [
+        "MAT_Rice_Pad",
+        "MAT_Rice_PaddyBowl",
+        "MAT_Rice_PaddyMud",
+        "MAT_Rice_PaddyMudtop",
+        "MAT_Rice_PaddyRim",
+        "MAT_Rice_PaddySide",
+        "MAT_Rice_Ripple",
+        "MAT_Rice_UnripeDeep",
+        "MAT_Rice_UnripeFresh",
+        "MAT_Rice_UnripeLime",
+        "MAT_Rice_UnripeStem",
+        "MAT_Rice_Water"
+      ],
+      "bbox_min_m": [
+        -0.21175,
+        -0.23797,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.23803,
+        0.23277,
+        0.38804
+      ],
+      "triangles_match": true,
+      "bbox_matches_gltf_json": true,
+      "note": "glTF carries per-corner hard normals; the importer may mark polygons smooth while preserving flat facet normals"
+    },
+    "SM_Rice_Unripe_Clump.glb": {
+      "objects": [
+        "SM_Rice_Unripe_Clump"
+      ],
+      "scene_mesh_count": 1,
+      "verts": 7920,
+      "triangles": 3912,
+      "materials": [
+        "MAT_Rice_UnripeDeep",
+        "MAT_Rice_UnripeFresh",
+        "MAT_Rice_UnripeLime",
+        "MAT_Rice_UnripeStem"
+      ],
+      "bbox_min_m": [
+        -0.20844,
+        -0.23797,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.23803,
+        0.23277,
+        0.35873
+      ],
+      "triangles_match": true,
+      "bbox_matches_gltf_json": true,
+      "note": "glTF carries per-corner hard normals; the importer may mark polygons smooth while preserving flat facet normals"
+    },
+    "SM_Rice_Mature_Paddy.glb": {
+      "objects": [
+        "SM_Rice_Mature_Paddy"
+      ],
+      "scene_mesh_count": 1,
+      "verts": 35068,
+      "triangles": 16654,
+      "materials": [
+        "MAT_Rice_Pad",
+        "MAT_Rice_PaddyBowl",
+        "MAT_Rice_PaddyMud",
+        "MAT_Rice_PaddyMudtop",
+        "MAT_Rice_PaddyRim",
+        "MAT_Rice_PaddySide",
+        "MAT_Rice_RipeAmber",
+        "MAT_Rice_RipeDeep",
+        "MAT_Rice_RipeFresh",
+        "MAT_Rice_RipeFresh2",
+        "MAT_Rice_RipeGold",
+        "MAT_Rice_RipeLight",
+        "MAT_Rice_RipeLime",
+        "MAT_Rice_RipeOlive",
+        "MAT_Rice_RipeStem",
+        "MAT_Rice_RipeStraw",
+        "MAT_Rice_Ripple",
+        "MAT_Rice_Water"
+      ],
+      "bbox_min_m": [
+        -0.27402,
+        -0.23266,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.27656,
+        0.25779,
+        0.52584
+      ],
+      "triangles_match": true,
+      "bbox_matches_gltf_json": true,
+      "note": "glTF carries per-corner hard normals; the importer may mark polygons smooth while preserving flat facet normals"
+    },
+    "SM_Rice_Mature_Clump.glb": {
+      "objects": [
+        "SM_Rice_Mature_Clump"
+      ],
+      "scene_mesh_count": 1,
+      "verts": 32508,
+      "triangles": 15386,
+      "materials": [
+        "MAT_Rice_RipeAmber",
+        "MAT_Rice_RipeDeep",
+        "MAT_Rice_RipeFresh",
+        "MAT_Rice_RipeFresh2",
+        "MAT_Rice_RipeGold",
+        "MAT_Rice_RipeLight",
+        "MAT_Rice_RipeLime",
+        "MAT_Rice_RipeOlive",
+        "MAT_Rice_RipeStem",
+        "MAT_Rice_RipeStraw"
+      ],
+      "bbox_min_m": [
+        -0.27402,
+        -0.23266,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.27656,
+        0.25779,
+        0.49627
+      ],
+      "triangles_match": true,
+      "bbox_matches_gltf_json": true,
+      "note": "glTF carries per-corner hard normals; the importer may mark polygons smooth while preserving flat facet normals"
+    }
+  },
+  "png_audit_qc": {
+    "QC_Sheet_Rice_Mature.png": {
+      "width": 2376,
+      "height": 1800,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 2894665,
+      "sha256": "08dcf60eada8367b85d2f1cf1a09915ddd92c8b4ad564cdad17741e3c543b0c0"
+    },
+    "QC_Sheet_Rice_Unripe.png": {
+      "width": 2376,
+      "height": 1800,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 2660054,
+      "sha256": "50a444de100a170a83a4c95393632f2add13067d98d4ecd7a1b5d9caae7e27c2"
+    },
+    "mature_back.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1135989,
+      "sha256": "94fc50abbcbd7042fd8af49f996cd1184b59ce1c81b9096abd0fc318cc519110"
+    },
+    "mature_front.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1030371,
+      "sha256": "99010ab8bf3cd901240eeeb688c76b3838bd10b08781cd1bd07cecc43084e8b0"
+    },
+    "mature_right.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1099055,
+      "sha256": "919cdc69fcae06301d5a2f653104ba09be4f8f6b3f7729285998d32ee2fb73f1"
+    },
+    "mature_threequarter.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1100730,
+      "sha256": "e7a5309d52e768384a5c76f1fce096ad6f246eb5f594bd873513dfc77c331559"
+    },
+    "mature_top.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1088026,
+      "sha256": "7cf5f55ca9340cded363a5822f2b79e61df39d7beaf5e55e7b30a8e14970dce0"
+    },
+    "unripe_back.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1064250,
+      "sha256": "4eeada438b2a0e0418a768a48404da23303eabd04eb2d912cb889b1c070b2d8e"
+    },
+    "unripe_front.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 962595,
+      "sha256": "0f964be18f016109c76db01ba4f3dc786f14b27a9d6318c07fbf14568cfb555f"
+    },
+    "unripe_right.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1035740,
+      "sha256": "086e181bde3eeba2c7569453f2d23cb41c349d0bd230ee0fd463289597af91c8"
+    },
+    "unripe_threequarter.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 1031387,
+      "sha256": "d0e95d0d6c6f68148dd2901609af9c2ff5302b542e2286c618e395e1590c2cb3"
+    },
+    "unripe_top.png": {
+      "width": 1000,
+      "height": 1000,
+      "bit_depth": 8,
+      "color_type": 2,
+      "bytes": 982321,
+      "sha256": "e5bf078d450cf480655536a5a4d39e860f2bdabe9d81a80c7df1452a647e48b3"
+    }
+  },
+  "files": {
+    "Rice.blend": {
+      "bytes": 297993,
+      "sha256": "e81c1e05173e3db7c188cb19cacc8853ae390d91554995319526b6fc99f2a89c",
+      "md5": "386a458914e97e098fc40ba15f0d997e"
+    },
+    "SM_Rice_Mature_Clump.glb": {
+      "bytes": 880948,
+      "sha256": "4ce532bd5312eec31ca7271514a8c9be1b5848e6d7eac28a2cd32a042b86c546",
+      "md5": "8324b741c0cb6cd2d837c4aa0e1832a6"
+    },
+    "SM_Rice_Mature_Paddy.glb": {
+      "bytes": 956492,
+      "sha256": "0f3104b06e63a35c25a9cc1518fcec114b7bb151c16331a0de062c664a210902",
+      "md5": "d83def4be929946a1f24d727df919c81"
+    },
+    "SM_Rice_Unripe_Clump.glb": {
+      "bytes": 217128,
+      "sha256": "1233b7f1d54c3ee496ea88550fbacd4f30bf91ff6013bcba49235d9d92310d9e",
+      "md5": "a1de2b403214056b483fc1f46bc2dad8"
+    },
+    "SM_Rice_Unripe_Paddy.glb": {
+      "bytes": 292660,
+      "sha256": "a0aacaa4c8eea5b124a48ab314f5296272b4f0368bcbb06d69fe8a6eba25f2f1",
+      "md5": "9cf5216ae02e2e88949df17d90e569db"
+    }
+  },
+  "all_glb_pass": true
+}

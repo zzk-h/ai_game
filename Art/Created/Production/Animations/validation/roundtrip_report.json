@@ -1,0 +1,351 @@
+{
+ "files": {
+  "Planting.glb": {
+   "kind": "glb",
+   "file": "Planting.glb",
+   "bytes": 405152,
+   "armatures": [
+    "Rig"
+   ],
+   "meshes": [
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_Body",
+    "Rogue_Head",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape",
+    "Icosphere"
+   ],
+   "bone_count": 41,
+   "bone_names_sample": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "upperarm.l",
+    "lowerarm.l",
+    "wrist.l",
+    "hand.l"
+   ],
+   "has_dots_in_bones": true,
+   "actions_in_file": [
+    "Planting"
+   ],
+   "action": "Planting",
+   "frame_range": [
+    0.0,
+    90.0
+   ],
+   "fps": 30.0,
+   "duration_s": 3.0,
+   "fcurves": 410,
+   "missing_key_bones": [],
+   "pose_compare_samples": 210,
+   "max_joint_head_error_m": 9.215859231988327e-07,
+   "worst_sample": {
+    "error_m": 9.215859231988327e-07,
+    "frame_master": 8,
+    "imported_frame": 8,
+    "bone": "upperarm.r",
+    "expected": [
+     -0.237389,
+     -0.447779,
+     0.807477
+    ],
+    "got": [
+     -0.237389,
+     -0.447778,
+     0.807476
+    ]
+   },
+   "root_matrix_max_drift": 0.0,
+   "loop_first_last_max_joint_gap_m": 0.0,
+   "hips_height_range_m": [
+    0.2876633405685425,
+    0.3456633388996124
+   ],
+   "max_joint_head_displacement_from_first_frame_m": {
+    "root": 0.0,
+    "hips": 0.07007139086499786,
+    "spine": 0.08280022292381635,
+    "chest": 0.1742488569254604,
+    "head": 0.26906303324020747,
+    "upperarm.l": 0.14686123570727996,
+    "lowerarm.l": 0.16076597736443118,
+    "wrist.l": 0.09645850188102058,
+    "hand.l": 0.08072259291899452,
+    "upperarm.r": 0.29505031280527866,
+    "lowerarm.r": 0.47559076263674593,
+    "wrist.r": 0.5252057161361171,
+    "hand.r": 0.540343431648627,
+    "upperleg.l": 0.0696713948423354,
+    "lowerleg.l": 0.06623155380069345,
+    "foot.l": 2.930726651919925e-07,
+    "toes.l": 3.118637625696767e-07,
+    "upperleg.r": 0.08549045322473706,
+    "lowerleg.r": 0.08067090191880312,
+    "foot.r": 2.3253004350628795e-07,
+    "toes.r": 2.7326978646357814e-07
+   },
+   "frames_sampled": 91,
+   "pass": true
+  },
+  "Planting.fbx": {
+   "kind": "fbx",
+   "file": "Planting.fbx",
+   "bytes": 489308,
+   "armatures": [
+    "Rig"
+   ],
+   "meshes": [],
+   "bone_count": 41,
+   "bone_names_sample": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "upperarm_l",
+    "lowerarm_l",
+    "wrist_l",
+    "hand_l"
+   ],
+   "has_dots_in_bones": false,
+   "actions_in_file": [
+    "Rig|Planting"
+   ],
+   "action": "Rig|Planting",
+   "frame_range": [
+    1.0,
+    91.0
+   ],
+   "fps": 30.0,
+   "duration_s": 3.0,
+   "fcurves": 419,
+   "missing_key_bones": [],
+   "pose_compare_samples": 210,
+   "max_joint_head_error_m": 9.578560996048568e-07,
+   "worst_sample": {
+    "error_m": 9.578560996048568e-07,
+    "frame_master": 45,
+    "imported_frame": 46,
+    "bone": "wrist.l",
+    "expected": [
+     0.43992,
+     -0.318723,
+     0.716589
+    ],
+    "got": [
+     0.439919,
+     -0.318723,
+     0.71659
+    ]
+   },
+   "root_matrix_max_drift": 0.0,
+   "loop_first_last_max_joint_gap_m": 0.0,
+   "hips_height_range_m": [
+    0.28766337037086487,
+    0.3456633687019348
+   ],
+   "max_joint_head_displacement_from_first_frame_m": {
+    "root": 0.0,
+    "hips": 0.07007138511505963,
+    "spine": 0.08280021033591536,
+    "chest": 0.17424896415516472,
+    "head": 0.2690631024672911,
+    "upperarm.l": 0.14686131893962692,
+    "lowerarm.l": 0.16076605774274072,
+    "wrist.l": 0.09645870568583641,
+    "hand.l": 0.08072272528261924,
+    "upperarm.r": 0.2950504288061653,
+    "lowerarm.r": 0.47559050806500774,
+    "wrist.r": 0.5252054306423178,
+    "hand.r": 0.5403432041366438,
+    "upperleg.l": 0.0696713668283129,
+    "lowerleg.l": 0.06623158642802522,
+    "foot.l": 2.94443140605908e-07,
+    "toes.l": 3.7260352820306977e-07,
+    "upperleg.r": 0.08549043508600258,
+    "lowerleg.r": 0.08067087522164518,
+    "foot.r": 2.084139991085497e-07,
+    "toes.r": 2.504547881181778e-07
+   },
+   "frames_sampled": 91,
+   "pass": true
+  },
+  "Fishing.glb": {
+   "kind": "glb",
+   "file": "Fishing.glb",
+   "bytes": 405144,
+   "armatures": [
+    "Rig"
+   ],
+   "meshes": [
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_Body",
+    "Rogue_Head",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape",
+    "Icosphere"
+   ],
+   "bone_count": 41,
+   "bone_names_sample": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "upperarm.l",
+    "lowerarm.l",
+    "wrist.l",
+    "hand.l"
+   ],
+   "has_dots_in_bones": true,
+   "actions_in_file": [
+    "Fishing"
+   ],
+   "action": "Fishing",
+   "frame_range": [
+    0.0,
+    90.0
+   ],
+   "fps": 30.0,
+   "duration_s": 3.0,
+   "fcurves": 410,
+   "missing_key_bones": [],
+   "pose_compare_samples": 273,
+   "max_joint_head_error_m": 1.0471445794497702e-06,
+   "worst_sample": {
+    "error_m": 1.0471445794497702e-06,
+    "frame_master": 66,
+    "imported_frame": 66,
+    "bone": "wrist.r",
+    "expected": [
+     -0.098692,
+     -0.292917,
+     0.860921
+    ],
+    "got": [
+     -0.098692,
+     -0.292916,
+     0.86092
+    ]
+   },
+   "root_matrix_max_drift": 0.0,
+   "loop_first_last_max_joint_gap_m": 0.0,
+   "hips_height_range_m": [
+    0.30119001865386963,
+    0.3655383586883545
+   ],
+   "max_joint_head_displacement_from_first_frame_m": {
+    "root": 0.0,
+    "hips": 0.07891552634598523,
+    "spine": 0.09435250339404036,
+    "chest": 0.20881739369869187,
+    "head": 0.3354973380239963,
+    "upperarm.l": 0.17951816569569956,
+    "lowerarm.l": 0.34604014386236825,
+    "wrist.l": 0.47829483154389735,
+    "hand.l": 0.5223052015552383,
+    "upperarm.r": 0.36623646090891127,
+    "lowerarm.r": 0.3473346360606419,
+    "wrist.r": 0.29800450197541906,
+    "hand.r": 0.3001828169967707,
+    "upperleg.l": 0.07232493205360022,
+    "lowerleg.l": 0.07500559484362253,
+    "foot.l": 4.004643753283229e-07,
+    "toes.l": 5.812527369236578e-07,
+    "upperleg.r": 0.1052974795862947,
+    "lowerleg.r": 0.07241511418657245,
+    "foot.r": 2.585254843964796e-07,
+    "toes.r": 3.3506910237325515e-07
+   },
+   "frames_sampled": 91,
+   "pass": true
+  },
+  "Fishing.fbx": {
+   "kind": "fbx",
+   "file": "Fishing.fbx",
+   "bytes": 489404,
+   "armatures": [
+    "Rig"
+   ],
+   "meshes": [],
+   "bone_count": 41,
+   "bone_names_sample": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "upperarm_l",
+    "lowerarm_l",
+    "wrist_l",
+    "hand_l"
+   ],
+   "has_dots_in_bones": false,
+   "actions_in_file": [
+    "Rig|Fishing"
+   ],
+   "action": "Rig|Fishing",
+   "frame_range": [
+    1.0,
+    91.0
+   ],
+   "fps": 30.0,
+   "duration_s": 3.0,
+   "fcurves": 419,
+   "missing_key_bones": [],
+   "pose_compare_samples": 273,
+   "max_joint_head_error_m": 1.031091445207965e-06,
+   "worst_sample": {
+    "error_m": 1.031091445207965e-06,
+    "frame_master": 90,
+    "imported_frame": 91,
+    "bone": "hand.l",
+    "expected": [
+     -0.202445,
+     -0.518671,
+     1.050036
+    ],
+    "got": [
+     -0.202445,
+     -0.518671,
+     1.050037
+    ]
+   },
+   "root_matrix_max_drift": 0.0,
+   "loop_first_last_max_joint_gap_m": 2.4755668231600746e-07,
+   "hips_height_range_m": [
+    0.30118995904922485,
+    0.3655383586883545
+   ],
+   "max_joint_head_displacement_from_first_frame_m": {
+    "root": 0.0,
+    "hips": 0.07891556765126835,
+    "spine": 0.09435256246382216,
+    "chest": 0.20881744429164772,
+    "head": 0.3354975784902533,
+    "upperarm.l": 0.17951825032332408,
+    "lowerarm.l": 0.3460403093816748,
+    "wrist.l": 0.4782946640870273,
+    "hand.l": 0.5223051409298237,
+    "upperarm.r": 0.3662365742292937,
+    "lowerarm.r": 0.3473347349350745,
+    "wrist.r": 0.29800462698324587,
+    "hand.r": 0.3001829969427572,
+    "upperleg.l": 0.07232497229397312,
+    "lowerleg.l": 0.07500566982886112,
+    "foot.l": 1.4975481660844222e-07,
+    "toes.l": 2.7877519926234645e-07,
+    "upperleg.r": 0.10529747060341559,
+    "lowerleg.r": 0.07241517683312988,
+    "foot.r": 1.6726511955740786e-07,
+    "toes.r": 2.617264996506318e-07
+   },
+   "frames_sampled": 91,
+   "pass": true
+  }
+ },
+ "overall_pass": true
+}
