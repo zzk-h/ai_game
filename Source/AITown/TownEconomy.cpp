@@ -23,6 +23,12 @@ namespace
 		case ETownEconomyAction::CollectFish: return TEXT("CollectFish");
 		case ETownEconomyAction::SellRice: return TEXT("SellRice");
 		case ETownEconomyAction::SellPlainFish: return TEXT("SellPlainFish");
+		case ETownEconomyAction::BuyRiceBall: return TEXT("BuyRiceBall");
+		case ETownEconomyAction::BuyBread: return TEXT("BuyBread");
+		case ETownEconomyAction::BuyCornSoup: return TEXT("BuyCornSoup");
+		case ETownEconomyAction::BuyCreamCake: return TEXT("BuyCreamCake");
+		case ETownEconomyAction::BuyHoneyRoastMeat: return TEXT("BuyHoneyRoastMeat");
+		case ETownEconomyAction::BuyPanSearedFishSteak: return TEXT("BuyPanSearedFishSteak");
 		default: return TEXT("Unknown");
 		}
 	}
@@ -280,6 +286,38 @@ FTownEconomyAck UTownEconomy::HandleAction(ATownPlayerController* PC, ETownEcono
 		Record->View.Items[ItemIndex]--; Record->View.Coins += Price; ++Record->View.Revision;
 		Ack = Accept(*Record, TEXT("Sold"), FString::Printf(TEXT("卖出%s ×1，获得%d金币"), TownEconomyRules::Def(Item).Name, Price));
 		Ack.DeltaCoins = Price; Ack.ItemIndex = ItemIndex; Ack.DeltaItem = -1;
+		return Finish(Ack);
+	}
+	case ETownEconomyAction::BuyRiceBall:
+	case ETownEconomyAction::BuyBread:
+	case ETownEconomyAction::BuyCornSoup:
+	case ETownEconomyAction::BuyCreamCake:
+	case ETownEconomyAction::BuyHoneyRoastMeat:
+	case ETownEconomyAction::BuyPanSearedFishSteak:
+	{
+		if (Distance2DTo(PC, TownEconomyRules::GShopPoint) > TownEconomyRules::ShopUseRadiusCm) return Finish(Reject(TEXT("TooFar"), TEXT("请走近中间商店建筑再购买食品"), *Record));
+		ETownItem Item = ETownItem::RiceBall;
+		switch (Action)
+		{
+		case ETownEconomyAction::BuyRiceBall: Item = ETownItem::RiceBall; break;
+		case ETownEconomyAction::BuyBread: Item = ETownItem::Bread; break;
+		case ETownEconomyAction::BuyCornSoup: Item = ETownItem::CornSoup; break;
+		case ETownEconomyAction::BuyCreamCake: Item = ETownItem::CreamCake; break;
+		case ETownEconomyAction::BuyHoneyRoastMeat: Item = ETownItem::HoneyRoastMeat; break;
+		default: Item = ETownItem::PanSearedFishSteak; break;
+		}
+		const TownEconomyRules::FItemDef& ItemDef = TownEconomyRules::Def(Item);
+		if (ItemDef.Category == ETownItemCategory::Produce || ItemDef.BuyPrice <= 0) return Finish(Reject(TEXT("NotForSale"), TEXT("这件商品暂不出售"), *Record));
+		const int32 ItemIndex = TownEconomyRules::Index(Item);
+		if (!Record->View.Items.IsValidIndex(ItemIndex)) return Finish(Reject(TEXT("InvalidInventory"), TEXT("背包数据异常"), *Record));
+		if (Record->View.Coins < ItemDef.BuyPrice) return Finish(Reject(TEXT("InsufficientCoins"), FString::Printf(TEXT("金币不足：%s需要%d金币，当前只有%d金币"), ItemDef.Name, ItemDef.BuyPrice, Record->View.Coins), *Record));
+		Record->View.Coins -= ItemDef.BuyPrice;
+		Record->View.Items[ItemIndex]++;
+		++Record->View.Revision;
+		Ack = Accept(*Record, TEXT("Purchased"), FString::Printf(TEXT("买入%s ×1，花费%d金币"), ItemDef.Name, ItemDef.BuyPrice));
+		Ack.DeltaCoins = -ItemDef.BuyPrice; Ack.ItemIndex = ItemIndex; Ack.DeltaItem = 1;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Economy][Server] event=FOOD_PURCHASED key=%s tick=%d category=%s item=%s price=%d heldAfter=%d unlimitedStock=1"),
+			*Record->AccountKey, LastServerTick, ItemDef.Category == ETownItemCategory::OrdinaryFood ? TEXT("OrdinaryFood") : TEXT("PremiumFood"), ItemDef.Name, ItemDef.BuyPrice, Record->View.Items[ItemIndex]);
 		return Finish(Ack);
 	}
 	default: return Finish(Reject(TEXT("UnknownAction"), TEXT("未知操作"), *Record));

@@ -1,6 +1,7 @@
 #include "TownPlayerController.h"
 #include "Tests/TownEntryTest.h"
 #include "Tests/TownProductionTest.h"
+#include "Tests/TownShopTest.h"
 #include "TownGameModeBase.h"
 #include "TownWalkMap.h"
 #include "TownEconomy.h"
@@ -11,6 +12,10 @@
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
+#include "EngineUtils.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerState.h"
@@ -79,6 +84,7 @@ void ATownPlayerController::BeginPlay()
 #if WITH_DEV_AUTOMATION_TESTS
 	FTownEntryTest::Start(*this);
 	FTownProductionTest::Start(*this);
+	FTownShopTest::Start(*this);
 #endif
 }
 
@@ -258,7 +264,7 @@ void ATownPlayerController::GroundClick()
 		return;
 	}
 	float X, Y;
-	if (GetMousePosition(X,Y)) RouteFromScreen(X,Y);
+	if (GetMousePosition(X,Y) && !TryInteractShopAtScreen(X, Y)) RouteFromScreen(X,Y);
 }
 
 void ATownPlayerController::RouteFromScreen(float X, float Y)
@@ -425,11 +431,70 @@ bool ATownPlayerController::IsNearShop() const
 	return TownPawn && FVector::Dist2D(TownPawn->GetActorLocation(), TownEconomyRules::GShopPoint) <= TownEconomyRules::ShopUseRadiusCm;
 }
 
+void ATownPlayerController::OpenShop()
+{
+	if (!bInTown || !IsNearShop()) return;
+	if (!bShopOpen)
+	{
+		bShopOpen = true;
+		bBagOpen = false;
+		ShopPage = 0; // Building/E/F always opens on the ordinary-food purchase page.
+		++ShopOpenSerial;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Shop][Client] event=OPEN_FROM_BUILDING_OR_INPUT serial=%d page=BuyOrdinary coins=%d"), ShopOpenSerial, EconomyView.Coins);
+	}
+}
+
 void ATownPlayerController::ToggleShop()
 {
 	if (!bInTown || !IsNearShop()) return;
-	bShopOpen = !bShopOpen;
-	if (bShopOpen) bBagOpen = false;
+	if (bShopOpen) { bShopOpen = false; return; }
+	OpenShop();
+}
+
+bool ATownPlayerController::TryInteractShopAtScreen(float ScreenX, float ScreenY)
+{
+	if (!bInTown || !GetWorld()) return false;
+	FVector Origin, Direction;
+	if (!DeprojectScreenPositionToWorld(ScreenX, ScreenY, Origin, Direction)) return false;
+	FBox BuildingBox(EForceInit::ForceInit);
+	for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
+	{
+		const UStaticMeshComponent* MeshComp = It->GetStaticMeshComponent();
+		const UStaticMesh* Mesh = MeshComp ? MeshComp->GetStaticMesh() : nullptr;
+		if (Mesh && Mesh->GetName().Equals(TEXT("building_tavern_red"), ESearchCase::IgnoreCase))
+		{
+			BuildingBox += It->GetComponentsBoundingBox(true);
+		}
+	}
+	if (!BuildingBox.IsValid) return false;
+	BuildingBox = BuildingBox.ExpandBy(FVector(8.0, 8.0, 8.0));
+	double TMin = 0.0, TMax = 1000000.0;
+	bool bHit = true;
+	for (int32 Axis = 0; Axis < 3 && bHit; ++Axis)
+	{
+		if (FMath::Abs(Direction[Axis]) < KINDA_SMALL_NUMBER)
+		{
+			bHit = Origin[Axis] >= BuildingBox.Min[Axis] && Origin[Axis] <= BuildingBox.Max[Axis];
+			continue;
+		}
+		double T1 = (BuildingBox.Min[Axis] - Origin[Axis]) / Direction[Axis];
+		double T2 = (BuildingBox.Max[Axis] - Origin[Axis]) / Direction[Axis];
+		if (T1 > T2) Swap(T1, T2);
+		TMin = FMath::Max(TMin, T1);
+		TMax = FMath::Min(TMax, T2);
+		bHit = TMin <= TMax;
+	}
+	if (!bHit || TMax < 0.0) return false;
+	if (!IsNearShop())
+	{
+		EconomyNotice = TEXT("先走近中间商店建筑，再点击交互购买");
+		bEconomyNoticeSuccess = false;
+		EconomyNoticeUntil = FPlatformTime::Seconds() + 2.6;
+		UE_LOG(LogTemp, Display, TEXT("[Town][Shop][Client] event=BUILDING_CLICK_REJECTED reason=TooFar"));
+		return true; // Consume the click on the building: do not walk or open remotely.
+	}
+	OpenShop();
+	return true;
 }
 
 void ATownPlayerController::PrimaryEconomyInteract()

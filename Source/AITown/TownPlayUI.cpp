@@ -282,7 +282,7 @@ namespace TownPlay
 				if (NowTick < F.ReadyTick) return FString::Printf(TEXT("你的普通鱼浮在水面，尚未可收 · 约剩 %.1f 秒"), (F.ReadyTick - static_cast<float>(NowTick)) / 20.0f);
 				return FString::Printf(TEXT("你钓到的普通鱼可以收取了！到%s按 E 即时收取"), Name);
 			}
-			if (Player->IsNearShop()) return FString(TEXT("中心商店 · 按 F 或点“商店”出售水稻和普通鱼"));
+			if (Player->IsNearShop()) return FString(TEXT("中心商店 · 点击中间商店建筑，或按 E / F 打开购买与出售"));
 			return FString(TEXT("左键点击地面移动 · 去水稻田、湖岸或中心商店"));
 		}
 
@@ -379,7 +379,7 @@ namespace TownPlay
 				+SHorizontalBox::Slot().AutoWidth().Padding(4,0)
 				[
 					Dyn([this, WorkActive] { return Player.IsValid() && Player->IsNearShop() && !WorkActive() ? EVisibility::Visible : EVisibility::Collapsed; },
-						[this] { return Player.IsValid() && Player->IsShopOpen() ? FString(TEXT("收起商店 · F")) : FString(TEXT("打开商店 · F")); },
+						[this] { return Player.IsValid() && Player->IsShopOpen() ? FString(TEXT("收起商店 · F")) : FString(TEXT("打开商店 · 点击建筑 / E / F")); },
 						[this] { if (Player.IsValid()) Player->ToggleShop(); })
 				];
 		}
@@ -390,7 +390,7 @@ namespace TownPlay
 			for (int32 i = 0; i < TownEconomyRules::NumItems; ++i)
 			{
 				const ETownItem Item = static_cast<ETownItem>(i);
-				Rows->AddSlot().AutoHeight().Padding(0,2)
+				Rows->AddSlot().AutoHeight().Padding(0,1)
 				[
 					SNew(SHorizontalBox)
 					+SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Text(TownEconomyRules::Def(Item).Name,13)]
@@ -404,20 +404,47 @@ namespace TownPlay
 			.Visibility_Lambda([this] { return Player.IsValid() && Player->IsBagOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
 			.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 			[
-				SNew(SBox).WidthOverride(292)
+				SNew(SBox).WidthOverride(308)
 				[
 					SNew(SVerticalBox)
 					+SVerticalBox::Slot().AutoHeight().Padding(4,0,3,8)
 					[
 						SNew(SHorizontalBox)
-						+SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Text(TEXT("我的背包"),15)]
+						+SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Text(TEXT("我的背包 · 农渔获与食品"),15)]
 						+SHorizontalBox::Slot().AutoWidth()
 						[SNew(SButton).ButtonStyle(&Action).OnClicked_Lambda([this] { if (Player.IsValid()) Player->ToggleBag(); return FReply::Handled(); }).ContentPadding(FMargin(8,2))[Text(TEXT("×"),14)]]
 					]
 					+SVerticalBox::Slot().AutoHeight()[Rows]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,9,0,0)[Text(TEXT("水稻可直接种植无需种子；水稻与普通鱼可到商店出售"),11)]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,8,0,0)[Text(TEXT("水稻、普通鱼可在商店出售；食品仅可购买持有，暂不可食用"),11)]
 				]
 			];
+		}
+
+		TSharedRef<SWidget> ShopTabButton(const FString& Caption, int32 Page)
+		{
+			return SNew(SButton).ButtonStyle(&Action).ContentPadding(FMargin(14,6))
+				.OnClicked_Lambda([this, Page] { if (Player.IsValid()) Player->SetShopPage(Page); return FReply::Handled(); })
+				[
+					SNew(STextBlock).Font(Font(13)).ColorAndOpacity(Pine).Text_Lambda([this, Caption, Page] {
+						if (!Player.IsValid()) return FText::FromString(Caption);
+						return FText::FromString((Player->GetShopPage() == Page ? FString(TEXT("● ")) : FString()) + Caption);
+					})
+				];
+		}
+
+		TSharedRef<SWidget> BuyRow(ETownItem Item, ETownEconomyAction BuyAction)
+		{
+			return SNew(SHorizontalBox)
+				+SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+				[
+					SNew(STextBlock).Font(Font(13)).ColorAndOpacity(Pine).Text_Lambda([this, Item] {
+						return FText::FromString(FString::Printf(TEXT("%s  %d金  ·  持有 ×%d"), TownEconomyRules::Def(Item).Name, TownEconomyRules::Def(Item).BuyPrice, ItemCount(Item)));
+					})
+				]
+				+SHorizontalBox::Slot().AutoWidth()
+				[
+					ActionButton(FString::Printf(TEXT("买1 · %d金"), TownEconomyRules::Def(Item).BuyPrice), [this, BuyAction] { if (Player.IsValid()) Player->BeginEconomyAction(BuyAction); }, 12)
+				];
 		}
 
 		TSharedRef<SWidget> SellRow(ETownItem Item, ETownEconomyAction SellAction)
@@ -426,36 +453,98 @@ namespace TownPlay
 				+SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
 				[
 					SNew(STextBlock).Font(Font(13)).ColorAndOpacity(Pine).Text_Lambda([this, Item] {
-						return FText::FromString(FString::Printf(TEXT("%s ×%d"), TownEconomyRules::Def(Item).Name, ItemCount(Item)));
+						return FText::FromString(FString::Printf(TEXT("%s  ×%d  ·  收购价 %d金"), TownEconomyRules::Def(Item).Name, ItemCount(Item), TownEconomyRules::Def(Item).SellPrice));
 					})
 				]
 				+SHorizontalBox::Slot().AutoWidth()
 				[
-					ActionButton(FString::Printf(TEXT("卖1 +%d金"), TownEconomyRules::Def(Item).SellPrice), [this, SellAction] { if (Player.IsValid()) Player->BeginEconomyAction(SellAction); }, 12)
+					ActionButton(FString::Printf(TEXT("卖1 · +%d金"), TownEconomyRules::Def(Item).SellPrice), [this, SellAction] { if (Player.IsValid()) Player->BeginEconomyAction(SellAction); }, 12)
 				];
 		}
 
 		TSharedRef<SWidget> ShopPanel()
 		{
-			return SNew(SBorder).BorderImage(&Plate).Padding(15)
+			const FLinearColor SubInk = FColor::FromHex(TEXT("8A5B20"));
+			auto PageVisible = [this](int32 Page) { return Player.IsValid() && Player->IsShopOpen() && Player->GetShopPage() == Page ? EVisibility::Visible : EVisibility::Collapsed; };
+			return SNew(SBorder).BorderImage(&Plate).Padding(16)
 			.Visibility_Lambda([this] { return Player.IsValid() && Player->IsShopOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
 			.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 			[
-				SNew(SBox).WidthOverride(340)
+				SNew(SBox).WidthOverride(425)
 				[
 					SNew(SVerticalBox)
-					+SVerticalBox::Slot().AutoHeight().Padding(4,0,3,6)
+					+SVerticalBox::Slot().AutoHeight().Padding(4,0,3,4)
 					[
 						SNew(SHorizontalBox)
-						+SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Text(TEXT("中心商店 · 丰饶铺"),15)]
+						+SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Text(TEXT("中心商店 · 丰饶铺"),17)]
+						+SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,10,0)
+						[
+							SNew(STextBlock).Font(Font(13)).ColorAndOpacity(Pine).Text_Lambda([this] { return FText::FromString(FString::Printf(TEXT("金币 %d"), Player.IsValid() ? Player->GetEconomyView().Coins : 0)); })
+						]
 						+SHorizontalBox::Slot().AutoWidth()
 						[SNew(SButton).ButtonStyle(&Action).OnClicked_Lambda([this] { if (Player.IsValid()) Player->ToggleShop(); return FReply::Handled(); }).ContentPadding(FMargin(8,2))[Text(TEXT("×"),14)]]
 					]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,2)[Text(TEXT("收购水稻与普通鱼 · 每次出售1份 · 不出售种子"),12,Toast)]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,7,0,2)[Text(TEXT("农渔获"),12,Toast)]
-					+SVerticalBox::Slot().AutoHeight()[SellRow(ETownItem::Rice, ETownEconomyAction::SellRice)]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,4,0,4)[SellRow(ETownItem::PlainFish, ETownEconomyAction::SellPlainFish)]
-					+SVerticalBox::Slot().AutoHeight().Padding(0,7,0,0)[Text(TEXT("水稻 6金/份 · 普通鱼 5金/条 · 本店不收种子"),11)]
+					// Top-level page switch: purchase (ordinary + premium) versus selling produce.
+					+SVerticalBox::Slot().AutoHeight().Padding(0,2,0,3)
+					[
+						SNew(SHorizontalBox)
+						+SHorizontalBox::Slot().FillWidth(1).Padding(0,0,4,0)
+						[
+							SNew(SButton).ButtonStyle(&Action).ContentPadding(FMargin(16,7))
+							.OnClicked_Lambda([this] { if (Player.IsValid() && Player->GetShopPage() == 2) Player->SetShopPage(0); return FReply::Handled(); })
+							[
+								SNew(STextBlock).Font(Font(15)).ColorAndOpacity(Pine).Text_Lambda([this] {
+									return FText::FromString(Player.IsValid() && Player->GetShopPage() != 2 ? FString(TEXT("● 购买")) : FString(TEXT("购买")));
+								})
+							]
+						]
+						+SHorizontalBox::Slot().FillWidth(1).Padding(4,0,0,0)
+						[
+							SNew(SButton).ButtonStyle(&Action).ContentPadding(FMargin(16,7))
+							.OnClicked_Lambda([this] { if (Player.IsValid()) Player->SetShopPage(2); return FReply::Handled(); })
+							[
+								SNew(STextBlock).Font(Font(15)).ColorAndOpacity(Pine).Text_Lambda([this] {
+									return FText::FromString(Player.IsValid() && Player->GetShopPage() == 2 ? FString(TEXT("● 出售")) : FString(TEXT("出售")));
+								})
+							]
+						]
+					]
+					+SVerticalBox::Slot().AutoHeight().Padding(0,1,0,3)
+					[
+						SNew(SHorizontalBox)
+						.Visibility_Lambda([this] { return Player.IsValid() && Player->GetShopPage() < 2 ? EVisibility::Visible : EVisibility::Collapsed; })
+						+SHorizontalBox::Slot().FillWidth(1).Padding(0,0,4,0)[ShopTabButton(TEXT("普通食品"), 0)]
+						+SHorizontalBox::Slot().FillWidth(1).Padding(4,0,0,0)[ShopTabButton(TEXT("高级食品"), 1)]
+					]
+					// Purchase page: ordinary foods.
+					+SVerticalBox::Slot().AutoHeight()
+					[
+						SNew(SVerticalBox).Visibility_Lambda([this, PageVisible] { return PageVisible(0); })
+						+SVerticalBox::Slot().AutoHeight().Padding(2,4,0,2)[Text(TEXT("普通食品 · 每次购买1份 · 无限供应"),12,SubInk)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[BuyRow(ETownItem::RiceBall, ETownEconomyAction::BuyRiceBall)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[BuyRow(ETownItem::Bread, ETownEconomyAction::BuyBread)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[BuyRow(ETownItem::CornSoup, ETownEconomyAction::BuyCornSoup)]
+						+SVerticalBox::Slot().AutoHeight().Padding(2,6,0,0)[Text(TEXT("饭团6金 · 面包8金 · 玉米浓汤10金　｜　仅持有，暂不可食用"),11)]
+					]
+					// Purchase page: premium foods.
+					+SVerticalBox::Slot().AutoHeight()
+					[
+						SNew(SVerticalBox).Visibility_Lambda([this, PageVisible] { return PageVisible(1); })
+						+SVerticalBox::Slot().AutoHeight().Padding(2,4,0,2)[Text(TEXT("高级食品 · 每次购买1份 · 无限供应"),12,SubInk)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[BuyRow(ETownItem::CreamCake, ETownEconomyAction::BuyCreamCake)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[BuyRow(ETownItem::HoneyRoastMeat, ETownEconomyAction::BuyHoneyRoastMeat)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[BuyRow(ETownItem::PanSearedFishSteak, ETownEconomyAction::BuyPanSearedFishSteak)]
+						+SVerticalBox::Slot().AutoHeight().Padding(2,6,0,0)[Text(TEXT("奶油蛋糕24 · 蜂蜜烤肉32 · 香煎鱼排40金　｜　仅持有，不可食用"),11)]
+					]
+					// Selling page: only the two player-produced goods convert to coins.
+					+SVerticalBox::Slot().AutoHeight()
+					[
+						SNew(SVerticalBox).Visibility_Lambda([this, PageVisible] { return PageVisible(2); })
+						+SVerticalBox::Slot().AutoHeight().Padding(2,4,0,2)[Text(TEXT("出售农渔获 · 每次出售1份 · 不限收购量"),12,SubInk)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[SellRow(ETownItem::Rice, ETownEconomyAction::SellRice)]
+						+SVerticalBox::Slot().AutoHeight().Padding(0,2)[SellRow(ETownItem::PlainFish, ETownEconomyAction::SellPlainFish)]
+						+SVerticalBox::Slot().AutoHeight().Padding(2,6,0,0)[Text(TEXT("水稻6金/份 · 普通鱼5金/条　｜　食品不回收；出售即时到账"),11)]
+					]
 				]
 			];
 		}
@@ -495,7 +584,7 @@ namespace TownPlay
 				[
 					SNew(SButton).ButtonStyle(&Action).ContentPadding(FMargin(14,7)).OnClicked_Lambda([this] { if (Player.IsValid()) Player->ToggleShop(); return FReply::Handled(); })
 					.Visibility_Lambda([this] { return Player.IsValid() && Player->IsNearShop() ? EVisibility::Visible : EVisibility::Collapsed; })
-					.ToolTipText(FText::FromString(TEXT("中心商店：按 F 打开或关闭")))
+					.ToolTipText(FText::FromString(TEXT("中心商店：走近后点击建筑，或按 E/F 打开；分页购买食品或出售农渔获")))
 					[
 						SNew(SVerticalBox)
 						+SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0,8,0,4)[Text(TEXT("商"),26,Toast)]

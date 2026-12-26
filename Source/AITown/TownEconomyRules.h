@@ -7,7 +7,9 @@
 namespace TownEconomyRules
 {
 	inline constexpr int32 StartingCoins = 120;
-	inline constexpr int32 NumItems = 2;
+	inline constexpr int32 NumItems = 8;
+	inline constexpr int32 NumOrdinaryFoods = 3;
+	inline constexpr int32 NumPremiumFoods = 3;
 	inline constexpr int32 NumPlots = 6;
 	inline constexpr int32 NumFishingSpots = 2;
 
@@ -25,11 +27,19 @@ namespace TownEconomyRules
 	{
 		ETownItem Item;
 		const TCHAR* Name;
+		ETownItemCategory Category;
+		int32 BuyPrice;
 		int32 SellPrice;
 	};
 	inline const FItemDef GItems[NumItems] = {
-		{ETownItem::Rice, TEXT("水稻"), 6},
-		{ETownItem::PlainFish, TEXT("普通鱼"), 5},
+		{ETownItem::Rice, TEXT("水稻"), ETownItemCategory::Produce, 0, 6},
+		{ETownItem::PlainFish, TEXT("普通鱼"), ETownItemCategory::Produce, 0, 5},
+		{ETownItem::RiceBall, TEXT("饭团"), ETownItemCategory::OrdinaryFood, 6, 0},
+		{ETownItem::Bread, TEXT("面包"), ETownItemCategory::OrdinaryFood, 8, 0},
+		{ETownItem::CornSoup, TEXT("玉米浓汤"), ETownItemCategory::OrdinaryFood, 10, 0},
+		{ETownItem::CreamCake, TEXT("奶油蛋糕"), ETownItemCategory::PremiumFood, 24, 0},
+		{ETownItem::HoneyRoastMeat, TEXT("蜂蜜烤肉"), ETownItemCategory::PremiumFood, 32, 0},
+		{ETownItem::PanSearedFishSteak, TEXT("香煎鱼排"), ETownItemCategory::PremiumFood, 40, 0},
 	};
 	inline int32 Index(ETownItem Item) { return static_cast<int32>(Item); }
 	inline const FItemDef& Def(ETownItem Item) { return GItems[Index(Item)]; }

@@ -35,6 +35,11 @@ public:
 	const FTownVitals& GetVitals() const { return Vitals; }
 	bool IsBagOpen() const { return bBagOpen; }
 	bool IsShopOpen() const { return bShopOpen; }
+	int32 GetShopPage() const { return ShopPage; }
+	void SetShopPage(int32 Page) { ShopPage = FMath::Clamp(Page, 0, 2); }
+	int32 GetShopOpenSerial() const { return ShopOpenSerial; }
+	void OpenShop();
+	bool TryInteractShopAtScreen(float ScreenX, float ScreenY);
 	const FTownPlayerEconomyView& GetEconomyView() const { return EconomyView; }
 	void ServerApplyEconomyView(const FTownPlayerEconomyView& InView);
 	UFUNCTION(Client, Reliable)
@@ -67,6 +72,7 @@ private:
 	void RouteFromScreen(float X, float Y);
 	friend struct FTownEntryTest;
 	friend struct FTownProductionTest;
+	friend struct FTownShopTest;
 	void Submit();
 
 	TSharedPtr<SWidget> Panel;
@@ -79,6 +85,8 @@ private:
 	bool bInTown = false;
 	bool bBagOpen = false;
 	bool bShopOpen = false;
+	int32 ShopPage = 0;
+	int32 ShopOpenSerial = 0;
 	FString EconomyNotice;
 	bool bEconomyNoticeSuccess = false;
 	double EconomyNoticeUntil = 0.0;

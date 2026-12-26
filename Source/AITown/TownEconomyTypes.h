@@ -9,7 +9,22 @@ enum class ETownItem : uint8
 {
 	Rice,
 	PlainFish,
+	RiceBall,
+	Bread,
+	CornSoup,
+	CreamCake,
+	HoneyRoastMeat,
+	PanSearedFishSteak,
 	Count
+};
+
+/** Shop catalog grouping. Produce is sold to the shop; food is purchase-only in this slice. */
+UENUM()
+enum class ETownItemCategory : uint8
+{
+	Produce,
+	OrdinaryFood,
+	PremiumFood
 };
 
 UENUM()
@@ -38,10 +53,16 @@ enum class ETownEconomyAction : uint8
 	HarvestRice,
 	CollectFish,
 	SellRice,
-	SellPlainFish
+	SellPlainFish,
+	BuyRiceBall,
+	BuyBread,
+	BuyCornSoup,
+	BuyCreamCake,
+	BuyHoneyRoastMeat,
+	BuyPanSearedFishSteak
 };
 
-/** Owner-only replicated wallet, 2-slot inventory and current timed work state. */
+/** Owner-only replicated wallet, 8-slot inventory (2 produce + 6 foods) and current timed work state. */
 USTRUCT()
 struct FTownPlayerEconomyView
 {
