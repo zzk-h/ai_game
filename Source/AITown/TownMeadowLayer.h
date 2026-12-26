@@ -7,6 +7,7 @@
 class UHierarchicalInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class UStaticMeshComponent;
+class STownMeadowStudioPanel;
 
 /**
  * P12 client-only decorative meadow layer (no collision, no navigation, no replication, never authoritative).
@@ -60,8 +61,49 @@ public:
 	/** Logs measured imported vertex channels (UV0 / COLOR_0) of every species static mesh - evidence for the material backup design. */
 	void AuditImportedChannels() const;
 
+	// ---------------------------------------------------------------------------------------------------------------
+	// P12 Art Studio: client-local PCG-style art tuning debug overlay, created only by the `-TownArtStudio` flag.
+	// All setters are in-memory debug overrides: they rebuild the local HISM deterministically (debounced) and never
+	// touch the saved tuning file, the map, gameplay or the server. F8 collapses / expands the panel.
+	// ---------------------------------------------------------------------------------------------------------------
+	bool IsStudioActive() const { return bStudioRequested && bMeadowEnabled; }
+	bool IsStudioBrushActive() const { return IsStudioActive() && StudioBrushMode != 0; }
+	void ToggleStudioPanel();
+	float GetWindStrength() const;
+	float GetWindSpeed() const;
+	float GetWindDirectionDeg() const;
+	float GetBrightness() const;
+	void StudioSetSpacingCm(float Value);
+	float StudioGetSpacingCm() const;
+	void StudioSetHeightJitter(float Value);
+	float StudioGetHeightJitter() const;
+	void StudioSetWidthJitter(float Value);
+	float StudioGetWidthJitter() const;
+	void StudioSetFlowerFrequency(float Value);
+	float StudioGetFlowerFrequency() const;
+	void StudioSetSetbackCm(float Value);
+	float StudioGetSetbackCm() const { return StudioSetbackCm; }
+	void StudioSetPaletteMix(const FString& Palette, float Value);
+	float StudioGetPaletteMix(const FString& Palette) const;
+	void StudioSelectPalette(int32 Index);
+	int32 StudioGetSelectedPalette() const { return StudioSelectedPalette; }
+	float StudioGetGroupWeight(int32 PaletteIndex, int32 Group) const;
+	void StudioSetGroupWeight(int32 PaletteIndex, int32 Group, float TargetWeight);
+	void StudioSetBrushMode(int32 Mode);
+	int32 StudioGetBrushMode() const { return StudioBrushMode; }
+	void StudioSetBrushRadius(float Cm);
+	float StudioGetBrushRadius() const { return StudioBrushRadiusCm; }
+	int32 StudioGetBrushCellCount() const;
+	void StudioClearBrush();
+	/** World-space brush dab (debug/test API; same code path as holding LMB in the viewport). Coordinates are cm, Z is ground. */
+	bool StudioPaintWorld(float X, float Y, float RadiusCm, bool bAdd);
+	void StudioResetDefaults();
+	void StudioExportPreset();
+	FString GetStudioStatusText() const;
+
 private:
 	void LoadTuning();
+	void ApplyTuningCVarDefaults();
 	void CollectObstacles();
 	bool IsBlocked(float X, float Y) const;
 	bool IsOpenGround(float X, float Y) const;
@@ -74,6 +116,10 @@ private:
 	void SyncFromConsoleVariables();
 	UMaterialInstanceDynamic* MakeMid(const FString& MaterialAssetName, const FString& ColorKey, int32 SlotIndex);
 	void LogState(const TCHAR* Event) const;
+	void CreateStudio();
+	void StudioTick(float DeltaSeconds);
+	void MarkStudioRebuild();
+	bool StudioPaintAt(float X, float Y, float RadiusCm, uint8 Mode);
 
 	UPROPERTY()
 	TObjectPtr<USceneComponent> SceneRoot;
@@ -104,4 +150,15 @@ private:
 	FString ActiveTier;
 	FString ActivePreset;
 	double LastStateLogTime = 0.0;
+
+	// --- P12 Art Studio debug state (session only; not saved, not replicated) ---
+	bool bStudioRequested = false;
+	int32 StudioBrushMode = 0;            // 0 off, 1 add grass, 2 erase grass
+	float StudioBrushRadiusCm = 30.0f;
+	float StudioSetbackCm = 10.0f;        // required clearance from dirt paths / hex rims (10 cm = JSON mask level 1)
+	int32 StudioSelectedPalette = 0;
+	bool bStudioDirty = false;
+	double StudioDirtyAt = 0.0;
+	FString StudioMessage;
+	TSharedPtr<STownMeadowStudioPanel> StudioPanel;
 };

@@ -56,6 +56,8 @@ public:
 	bool IsEconomyActionPending() const;
 	FString GetEconomyNotice() const;
 	void InitTestVitals();
+	/** P12 Art Studio: F8 collapses/expands the client-local PCG debug overlay (only exists with -TownArtStudio). */
+	void ToggleMeadowStudio();
 
 private:
 	UFUNCTION(Server, Reliable)

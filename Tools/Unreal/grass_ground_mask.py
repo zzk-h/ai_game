@@ -189,6 +189,16 @@ class WorldMask:
                     raw[iy, ix] = grids[t["variant"]][ixx, izz] == 0
         self.raw = raw
         self.safe = erode(raw, erosion_cells)
+        # Clearance levels for the Art Studio "路缘退让" slider: 255 = never green, k = raw green survives k erosions
+        # (k * step_cm clearance from dirt paths / hex rims). bits above == (clearance >= 1).
+        cur = raw.copy()
+        level = np.zeros((self.rows, self.cols), dtype=np.uint8)
+        for k in range(0, 10):
+            if k > 0:
+                cur = erode(cur, 1)
+            level[cur] = k
+        level[~raw] = 255
+        self.clearance = level
 
 
 if __name__ == "__main__":

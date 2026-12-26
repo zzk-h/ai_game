@@ -1,12 +1,19 @@
 #include "TownMeadowLayer.h"
+#include "TownMeadowStudio.h"
 
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/Actor.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/PlatformFileManager.h"
 #include "HAL/IConsoleManager.h"
+#include "InputCoreTypes.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Math/Box2D.h"
@@ -17,6 +24,7 @@
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
 #include "Dom/JsonObject.h"
 #include "UObject/StrongObjectPtr.h"
 #include "StaticMeshResources.h"
@@ -143,6 +151,10 @@ struct FTownMeadowTuningData
 	float MaskOriginX = 0, MaskOriginY = 0, MaskCell = 10.0f;
 	int32 MaskCols = 0, MaskRows = 0;
 	TArray<uint8> Mask;
+	/** Per-cell open-lawn clearance level for the Art Studio road-setback slider: 255 = never green, 0..9 = survives N 10cm erosion steps. */
+	TArray<uint8> Clearance;
+	/** Session-only Art Studio brush bitmap: 0 untouched, 1 forced tuft, 2 erased. Never serialized by the runtime. */
+	TArray<uint8> StudioBrush;
 
 	// sample region ellipse
 	float RegionCX = 150, RegionCY = 360, RegionRX = 560, RegionRY = 430;
@@ -250,17 +262,37 @@ void ATownMeadowLayer::BeginPlay()
 		return;
 	}
 
+	ApplyTuningCVarDefaults();
+
+	CollectObstacles();
+	bMeadowEnabled = true;
+	Impl->AppliedDensityIndex = -1;
+	Impl->AppliedPresetIndex = -1;
+	Impl->AppliedWindStrength = -999;
+	SyncFromConsoleVariables();
+	UE_LOG(LogTemp, Display, TEXT("[Town][Meadow][Client] event=READY species=%d obstaclesRects=%d obstaclesTrees=%d seed=%d"), Impl->Species.Num(), Impl->Rects.Num(), Impl->Circles.Num(), Impl->Seed);
+	// P12 Art Studio: opt-in client-local PCG-style art tuning overlay (never in normal play unless the flag is passed).
+	if (FParse::Param(FCommandLine::Get(), TEXT("TownArtStudio")))
+	{
+		bStudioRequested = true;
+		CreateStudio();
+	}
+}
+
+
+void ATownMeadowLayer::ApplyTuningCVarDefaults()
+{
 	// Seed the client console variables from the external tuning JSON (dev overrides only; no gameplay exposure).
-	CVarMeadowWindStrength.AsVariable()->Set(Impl->WindStrength, IConsoleVariable::FSetContext(ECVF_SetByCode, NAME_None));
-	CVarMeadowWindSpeed.AsVariable()->Set(Impl->WindSpeed, IConsoleVariable::FSetContext(ECVF_SetByCode, NAME_None));
-	CVarMeadowWindDir.AsVariable()->Set(Impl->WindDirDeg, IConsoleVariable::FSetContext(ECVF_SetByCode, NAME_None));
-	CVarMeadowBrightness.AsVariable()->Set(1.0f, IConsoleVariable::FSetContext(ECVF_SetByCode, NAME_None));
+	CVarMeadowWindStrength.AsVariable()->Set(Impl->WindStrength, IConsoleVariable::FSetContext(ECVF_SetByConsole, NAME_None));
+	CVarMeadowWindSpeed.AsVariable()->Set(Impl->WindSpeed, IConsoleVariable::FSetContext(ECVF_SetByConsole, NAME_None));
+	CVarMeadowWindDir.AsVariable()->Set(Impl->WindDirDeg, IConsoleVariable::FSetContext(ECVF_SetByConsole, NAME_None));
+	CVarMeadowBrightness.AsVariable()->Set(1.0f, IConsoleVariable::FSetContext(ECVF_SetByConsole, NAME_None));
 	int32 DensityIdx = Impl->Tiers.IndexOfByPredicate([this](const FMeadowTuning::FTier& T) { return T.Name == Impl->DefaultTier; });
 	if (DensityIdx == INDEX_NONE) DensityIdx = FMath::Clamp(1, 0, FMath::Max(Impl->Tiers.Num() - 1, 0));
 	int32 PresetIdx = Impl->Presets.IndexOfByPredicate([this](const FMeadowTuning::FPreset& P) { return P.Name == Impl->DefaultPreset; });
 	if (PresetIdx == INDEX_NONE) PresetIdx = 0;
-	CVarMeadowDensity.AsVariable()->Set(DensityIdx, IConsoleVariable::FSetContext(ECVF_SetByCode, NAME_None));
-	CVarMeadowPalette.AsVariable()->Set(PresetIdx, IConsoleVariable::FSetContext(ECVF_SetByCode, NAME_None));
+	CVarMeadowDensity.AsVariable()->Set(DensityIdx, IConsoleVariable::FSetContext(ECVF_SetByConsole, NAME_None));
+	CVarMeadowPalette.AsVariable()->Set(PresetIdx, IConsoleVariable::FSetContext(ECVF_SetByConsole, NAME_None));
 
 	// Optional command-line overrides for A/B review runs.
 	FString TierArg;
@@ -276,17 +308,15 @@ void ATownMeadowLayer::BeginPlay()
 		if (Idx != INDEX_NONE) CVarMeadowPalette.AsVariable()->Set(Idx, IConsoleVariable::FSetContext(ECVF_SetByConsole, NAME_None));
 	}
 
-	CollectObstacles();
-	bMeadowEnabled = true;
-	Impl->AppliedDensityIndex = -1;
-	Impl->AppliedPresetIndex = -1;
-	Impl->AppliedWindStrength = -999;
-	SyncFromConsoleVariables();
-	UE_LOG(LogTemp, Display, TEXT("[Town][Meadow][Client] event=READY species=%d obstaclesRects=%d obstaclesTrees=%d seed=%d"), Impl->Species.Num(), Impl->Rects.Num(), Impl->Circles.Num(), Impl->Seed);
 }
 
 void ATownMeadowLayer::EndPlay(const EEndPlayReason::Type Reason)
 {
+	if (StudioPanel.IsValid() && GEngine && GEngine->GameViewport)
+	{
+		GEngine->GameViewport->RemoveViewportWidgetContent(StudioPanel.ToSharedRef());
+	}
+	StudioPanel.Reset();
 	DestroyInstanceComponents();
 	Super::EndPlay(Reason);
 }
@@ -294,7 +324,11 @@ void ATownMeadowLayer::EndPlay(const EEndPlayReason::Type Reason)
 void ATownMeadowLayer::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if (bMeadowEnabled) SyncFromConsoleVariables();
+	if (bMeadowEnabled)
+	{
+		SyncFromConsoleVariables();
+		StudioTick(DeltaSeconds);
+	}
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -325,6 +359,7 @@ void ATownMeadowLayer::LoadTuning()
 
 	Impl->Seed = static_cast<int32>(JsonNum(Root, TEXT("seed"), 20261226));
 	Impl->GroundZ = JsonNum(Root, TEXT("groundZ"), 0.0f);
+	StudioSetbackCm = FMath::Clamp(JsonNum(Root, TEXT("setbackCm"), 10.0f), 0.0f, 80.0f);
 
 	Impl->MaskOriginX = JsonNum(MaskObj, TEXT("originX"), 0.0f);
 	Impl->MaskOriginY = JsonNum(MaskObj, TEXT("originY"), 0.0f);
@@ -348,6 +383,30 @@ void ATownMeadowLayer::LoadTuning()
 		}
 		for (int32 x = 0; x < Impl->MaskCols; ++x) Impl->Mask[y * Impl->MaskCols + x] = Row[x] == TEXT('1') ? 1 : 0;
 	}
+	// Clearance levels (Art Studio setback slider). 'x' = never green; digit k = open lawn surviving k erosion steps.
+	// Older tuning files without clearanceRows fall back to bits (eroded cells treated as deepest level).
+	const int32 NumMaskCells = Impl->MaskCols * Impl->MaskRows;
+	Impl->Clearance.Init(255, NumMaskCells);
+	const TArray<TSharedPtr<FJsonValue>>* ClearRows = JsonArr(MaskObj, TEXT("clearanceRows"));
+	bool bClearanceOk = ClearRows && ClearRows->Num() == Impl->MaskRows;
+	if (bClearanceOk)
+	{
+		for (int32 y = 0; y < Impl->MaskRows && bClearanceOk; ++y)
+		{
+			const FString Row = (*ClearRows)[y]->AsString();
+			if (Row.Len() != Impl->MaskCols) { bClearanceOk = false; break; }
+			for (int32 x = 0; x < Impl->MaskCols; ++x)
+			{
+				const TCHAR C = Row[x];
+				Impl->Clearance[y * Impl->MaskCols + x] = (C >= TEXT('0') && C <= TEXT('9')) ? static_cast<uint8>(C - TEXT('0')) : 255;
+			}
+		}
+	}
+	if (!bClearanceOk)
+	{
+		for (int32 i = 0; i < NumMaskCells; ++i) Impl->Clearance[i] = Impl->Mask[i] ? 9 : 255;
+	}
+	Impl->StudioBrush.Init(0, NumMaskCells);
 
 	const TSharedPtr<FJsonObject> Region = JsonObj(Root, TEXT("region"));
 	Impl->RegionCX = JsonNum(Region, TEXT("centerX"), 0.0f);
@@ -640,6 +699,10 @@ void ATownMeadowLayer::CollectObstacles()
 	{
 		AActor* Actor = *It;
 		if (!Actor || Actor == this) continue;
+		// Characters (player pawn + replicated NPC actors) are transient, client-interpolated and can appear after this
+		// layer's first build. Never bake their current bounds into the art layout: residents are kept clear deterministically
+		// by the `keepOut` NPC idle pads + the dirt-path mask instead (so Studio reset always reproduces the same sample).
+		if (Actor->IsA<APawn>() || Actor->GetClass()->GetName().Contains(TEXT("Npc"))) continue;
 		const FString Folder = Actor->GetFolderPath().ToString();
 		if (Folder.StartsWith(TEXT("Town/01_Ground")) || Folder.StartsWith(TEXT("Town/Meadow")) || Folder.StartsWith(TEXT("Studio"))) continue;
 		const FString Label = Actor->GetActorNameOrLabel().ToLower();
@@ -684,7 +747,13 @@ bool ATownMeadowLayer::IsOpenGround(float X, float Y) const
 	const int32 IX = FMath::FloorToInt((X - Impl->MaskOriginX) / Impl->MaskCell);
 	const int32 IY = FMath::FloorToInt((Y - Impl->MaskOriginY) / Impl->MaskCell);
 	if (IX < 0 || IY < 0 || IX >= Impl->MaskCols || IY >= Impl->MaskRows) return false;
-	return Impl->Mask[IY * Impl->MaskCols + IX] != 0;
+	const int32 Idx = IY * Impl->MaskCols + IX;
+	if (!Impl->Clearance.IsValidIndex(Idx)) return Impl->Mask[Idx] != 0;
+	const uint8 Level = Impl->Clearance[Idx];
+	if (Level == 255) return false;
+	// Art Studio road-setback slider: 0 cm accepts raw green right next to a dirt path; default 10 cm = JSON mask level 1.
+	const int32 RequiredLevel = FMath::Clamp(FMath::RoundToInt(StudioSetbackCm / FMath::Max(Impl->MaskCell, 1.0f)), 0, 9);
+	return Level >= RequiredLevel;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -836,15 +905,27 @@ void ATownMeadowLayer::ScatterAndCreate()
 	{
 		for (int32 IX = 0; IX < T.MaskCols; ++IX)
 		{
-			if (T.Mask[IY * T.MaskCols + IX] == 0) continue;
+			const int32 CellIdx = IY * T.MaskCols + IX;
+			const uint8 Level = T.Clearance.IsValidIndex(CellIdx) ? T.Clearance[CellIdx] : 0;
+			if (Level == 255) continue; // never green ground (water, dirt path, hex rim)
+			const uint8 Brush = T.StudioBrush.IsValidIndex(CellIdx) ? T.StudioBrush[CellIdx] : 0;
+			if (Brush == 2) continue; // Art Studio erase brush
+			const bool bStudioForced = Brush == 1;
+			const int32 RequiredLevel = FMath::Clamp(FMath::RoundToInt(StudioSetbackCm / FMath::Max(T.MaskCell, 1.0f)), 0, 9);
 			const uint32 H = HashCombineFast(HashCombineFast(static_cast<uint32>(T.Seed), static_cast<uint32>(IY) * 73856093u), static_cast<uint32>(IX) * 19349663u);
 			FRandomStream R(static_cast<int32>(H & 0x7fffffff));
 			const float KeepRoll = R.FRand();
-			if (KeepRoll > AcceptProb) continue; // tier membership is a strict prefix relation: low subset medium subset high
+			// tier membership is a strict prefix relation: low subset medium subset high. Studio-painted cells bypass
+			// density/level/region filters (they are explicit artist input) but still respect water/dirt/obstacle checks.
+			if (!bStudioForced && KeepRoll > AcceptProb) continue;
 			const float PX = T.MaskOriginX + (IX + R.FRand()) * T.MaskCell;
 			const float PY = T.MaskOriginY + (IY + R.FRand()) * T.MaskCell;
-			const float EX = (PX - T.RegionCX) / T.RegionRX, EY = (PY - T.RegionCY) / T.RegionRY;
-			if (EX * EX + EY * EY > 1.0f) continue;
+			if (!bStudioForced)
+			{
+				if (Level < RequiredLevel) continue;
+				const float EX = (PX - T.RegionCX) / T.RegionRX, EY = (PY - T.RegionCY) / T.RegionRY;
+				if (EX * EX + EY * EY > 1.0f) continue;
+			}
 			if (IsBlocked(PX, PY)) continue;
 			FreePoints.Emplace(PX, PY);
 
@@ -1201,4 +1282,342 @@ void ATownMeadowLayer::AuditImportedChannels() const
 		UE_LOG(LogTemp, Warning, TEXT("[Town][Meadow][Client] event=CHANNEL_AUDIT id=%s skipped (non-editor build has no CPU mesh buffers)"), *Sp.Id);
 #endif
 	}
+}
+
+
+// =====================================================================================================================
+// P12 Art Studio - client-local PCG-style art tuning debug overlay (only created with -TownArtStudio).
+// In-memory overrides only: nothing here writes GrassTuning.json, the map, gameplay, the server or any replicated state.
+// =====================================================================================================================
+namespace
+{
+	int32 StudioSpeciesGroup(const FString& Id)
+	{
+		if (Id.StartsWith(TEXT("Short"))) return 0; // short blades
+		if (Id.StartsWith(TEXT("Lush"))) return 1;  // lush blades
+		if (Id.StartsWith(TEXT("Dry"))) return 2;   // dry straw blades
+		return -1;
+	}
+}
+
+float ATownMeadowLayer::GetWindStrength() const { return CVarMeadowWindStrength.GetValueOnGameThread(); }
+float ATownMeadowLayer::GetWindSpeed() const { return CVarMeadowWindSpeed.GetValueOnGameThread(); }
+float ATownMeadowLayer::GetWindDirectionDeg() const { return CVarMeadowWindDir.GetValueOnGameThread(); }
+float ATownMeadowLayer::GetBrightness() const { return CVarMeadowBrightness.GetValueOnGameThread(); }
+
+void ATownMeadowLayer::MarkStudioRebuild()
+{
+	bStudioDirty = true;
+	StudioDirtyAt = FPlatformTime::Seconds();
+}
+
+void ATownMeadowLayer::CreateStudio()
+{
+	if (StudioPanel.IsValid()) return;
+	if (!GEngine || !GEngine->GameViewport)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[Town][Meadow][Studio] event=NO_VIEWPORT -TownArtStudio overlay not created"));
+		return;
+	}
+	StudioPanel = SNew(STownMeadowStudioPanel).Layer(TWeakObjectPtr<ATownMeadowLayer>(this));
+	GEngine->GameViewport->AddViewportWidgetContent(StudioPanel.ToSharedRef(), 90);
+	UE_LOG(LogTemp, Display, TEXT("[Town][Meadow][Studio] event=STUDIO_OPEN flag=-TownArtStudio panel=left F8=toggle client-only=1"));
+}
+
+void ATownMeadowLayer::ToggleStudioPanel()
+{
+	if (!StudioPanel.IsValid()) return;
+	const bool bVisible = StudioPanel->GetVisibility() != EVisibility::Collapsed;
+	StudioPanel->SetVisibility(bVisible ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible);
+	if (bVisible) StudioBrushMode = 0; // never leave a hidden brush active
+	UE_LOG(LogTemp, Display, TEXT("[Town][Meadow][Studio] event=STUDIO_TOGGLE visible=%d"), bVisible ? 0 : 1);
+}
+
+void ATownMeadowLayer::StudioTick(float DeltaSeconds)
+{
+	if (!bStudioRequested || !bMeadowEnabled || !Impl || !Impl->bParsed) return;
+	// Brush: hold left mouse button over the 3D world (right of the fixed 372 px panel) to paint radius cells.
+	if (StudioBrushMode != 0 && GetWorld())
+	{
+		if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+		{
+			float MX = 0.0f, MY = 0.0f;
+			if (PC->IsLocalController() && PC->GetMousePosition(MX, MY) && MX > 392.0f && PC->IsInputKeyDown(EKeys::LeftMouseButton))
+			{
+				FVector Origin, Dir;
+				if (PC->DeprojectScreenPositionToWorld(MX, MY, Origin, Dir) && Dir.Z < -0.001f)
+				{
+					const float T = (Impl->GroundZ - Origin.Z) / Dir.Z;
+					if (T > 0.0f)
+					{
+						const FVector Hit = Origin + Dir * T;
+						StudioPaintWorld(static_cast<float>(Hit.X), static_cast<float>(Hit.Y), StudioBrushRadiusCm, StudioBrushMode == 1);
+					}
+				}
+			}
+		}
+	}
+	if (bStudioDirty)
+	{
+		const double Now = FPlatformTime::Seconds();
+		if (Now - StudioDirtyAt >= 0.07)
+		{
+			bStudioDirty = false;
+			RebuildInstances();
+			LogState(TEXT("STUDIO_REBUILT"));
+		}
+	}
+}
+
+bool ATownMeadowLayer::StudioPaintAt(float X, float Y, float RadiusCm, uint8 Mode)
+{
+	if (!Impl || !Impl->bParsed || !Impl->StudioBrush.IsValidIndex(0)) return false;
+	if (Mode != 1 && Mode != 2) return false;
+	const int32 CR = FMath::CeilToInt(FMath::Max(RadiusCm, 1.0f) / Impl->MaskCell);
+	const int32 CX = FMath::FloorToInt((X - Impl->MaskOriginX) / Impl->MaskCell);
+	const int32 CY = FMath::FloorToInt((Y - Impl->MaskOriginY) / Impl->MaskCell);
+	bool bChanged = false;
+	for (int32 DY = -CR; DY <= CR; ++DY)
+	{
+		for (int32 DX = -CR; DX <= CR; ++DX)
+		{
+			const float EX = static_cast<float>(DX) * Impl->MaskCell, EY = static_cast<float>(DY) * Impl->MaskCell;
+			if (EX * EX + EY * EY > RadiusCm * RadiusCm) continue;
+			const int32 IX = CX + DX, IY = CY + DY;
+			if (IX < 0 || IY < 0 || IX >= Impl->MaskCols || IY >= Impl->MaskRows) continue;
+			const int32 Idx = IY * Impl->MaskCols + IX;
+			// Only raw green ground is paintable: water, dirt roads, hex rims (255) are never turned into lawn.
+			if (!Impl->Clearance.IsValidIndex(Idx) || Impl->Clearance[Idx] == 255) continue;
+			if (Impl->StudioBrush[Idx] != Mode) { Impl->StudioBrush[Idx] = Mode; bChanged = true; }
+		}
+	}
+	return bChanged;
+}
+
+bool ATownMeadowLayer::StudioPaintWorld(float X, float Y, float RadiusCm, bool bAdd)
+{
+	if (!Impl || !Impl->bParsed) return false;
+	const bool bChanged = StudioPaintAt(X, Y, FMath::Clamp(RadiusCm, 1.0f, 200.0f), bAdd ? 1 : 2);
+	if (bChanged) MarkStudioRebuild();
+	return bChanged;
+}
+
+float ATownMeadowLayer::StudioGetSpacingCm() const
+{
+	if (!Impl || !Impl->Tiers.IsValidIndex(Impl->AppliedDensityIndex)) return 17.0f;
+	return Impl->Tiers[Impl->AppliedDensityIndex].SpacingCm;
+}
+
+void ATownMeadowLayer::StudioSetSpacingCm(float Value)
+{
+	if (!Impl || !Impl->bParsed || !Impl->Tiers.IsValidIndex(Impl->AppliedDensityIndex)) return;
+	Impl->Tiers[Impl->AppliedDensityIndex].SpacingCm = FMath::Clamp(Value, 7.0f, 45.0f);
+	MarkStudioRebuild();
+}
+
+float ATownMeadowLayer::StudioGetHeightJitter() const { return Impl ? Impl->HeightJitter : 0.0f; }
+void ATownMeadowLayer::StudioSetHeightJitter(float Value)
+{
+	if (!Impl || !Impl->bParsed) return;
+	Impl->HeightJitter = FMath::Clamp(Value, 0.0f, 0.6f);
+	MarkStudioRebuild();
+}
+
+float ATownMeadowLayer::StudioGetWidthJitter() const { return Impl ? Impl->WidthJitter : 0.0f; }
+void ATownMeadowLayer::StudioSetWidthJitter(float Value)
+{
+	if (!Impl || !Impl->bParsed) return;
+	Impl->WidthJitter = FMath::Clamp(Value, 0.0f, 0.5f);
+	MarkStudioRebuild();
+}
+
+float ATownMeadowLayer::StudioGetFlowerFrequency() const { return Impl ? Impl->FlowerFrequency : 0.0f; }
+void ATownMeadowLayer::StudioSetFlowerFrequency(float Value)
+{
+	if (!Impl || !Impl->bParsed) return;
+	Impl->FlowerFrequency = FMath::Clamp(Value, 0.0f, 0.5f);
+	MarkStudioRebuild();
+}
+
+void ATownMeadowLayer::StudioSetSetbackCm(float Value)
+{
+	StudioSetbackCm = FMath::Clamp(Value, 0.0f, 80.0f);
+	MarkStudioRebuild();
+}
+
+float ATownMeadowLayer::StudioGetPaletteMix(const FString& Palette) const
+{
+	if (!Impl) return 0.0f;
+	const float* V = Impl->PaletteMix.Find(Palette);
+	return V ? *V : 0.0f;
+}
+
+void ATownMeadowLayer::StudioSetPaletteMix(const FString& Palette, float Value)
+{
+	if (!Impl || !Impl->bParsed) return;
+	Impl->PaletteMix.FindOrAdd(Palette) = FMath::Clamp(Value, 0.0f, 1.5f);
+	MarkStudioRebuild();
+}
+
+void ATownMeadowLayer::StudioSelectPalette(int32 Index)
+{
+	if (!Impl || !Impl->bParsed) return;
+	StudioSelectedPalette = FMath::Clamp(Index, 0, FMath::Max(Impl->PaletteOrder.Num() - 1, 0));
+}
+
+float ATownMeadowLayer::StudioGetGroupWeight(int32 PaletteIndex, int32 Group) const
+{
+	if (!Impl || !Impl->PaletteOrder.IsValidIndex(PaletteIndex)) return 0.0f;
+	const TArray<FWeightedId>* List = Impl->Weights.ByPalette.Find(Impl->PaletteOrder[PaletteIndex]);
+	if (!List) return 0.0f;
+	float Sum = 0.0f;
+	for (const FWeightedId& E : *List) if (StudioSpeciesGroup(E.Id) == Group) Sum += E.Weight;
+	return Sum;
+}
+
+void ATownMeadowLayer::StudioSetGroupWeight(int32 PaletteIndex, int32 Group, float TargetWeight)
+{
+	if (!Impl || !Impl->bParsed || !Impl->PaletteOrder.IsValidIndex(PaletteIndex)) return;
+	TArray<FWeightedId>* List = Impl->Weights.ByPalette.Find(Impl->PaletteOrder[PaletteIndex]);
+	if (!List) return;
+	const float Target = FMath::Clamp(TargetWeight, 0.0f, 2.5f);
+	float Sum = 0.0f;
+	TArray<FWeightedId*> Members;
+	for (FWeightedId& E : *List) if (StudioSpeciesGroup(E.Id) == Group) { Sum += E.Weight; Members.Add(&E); }
+	if (Members.Num() == 0) return;
+	if (Sum > 1e-4f)
+	{
+		const float Factor = Target / Sum;
+		for (FWeightedId* E : Members) E->Weight *= Factor;
+	}
+	else
+	{
+		// was zero: restore the group with equal species shares so the slider can bring it back
+		for (FWeightedId* E : Members) E->Weight = Target / Members.Num();
+	}
+	MarkStudioRebuild();
+}
+
+void ATownMeadowLayer::StudioSetBrushMode(int32 Mode) { StudioBrushMode = FMath::Clamp(Mode, 0, 2); }
+void ATownMeadowLayer::StudioSetBrushRadius(float Cm) { StudioBrushRadiusCm = FMath::Clamp(Cm, 5.0f, 120.0f); }
+
+int32 ATownMeadowLayer::StudioGetBrushCellCount() const
+{
+	if (!Impl) return 0;
+	int32 Count = 0;
+	for (uint8 B : Impl->StudioBrush) if (B != 0) ++Count;
+	return Count;
+}
+
+void ATownMeadowLayer::StudioClearBrush()
+{
+	if (!Impl) return;
+	Impl->StudioBrush.Init(0, Impl->StudioBrush.Num());
+	StudioMessage = TEXT("已清空笔触");
+	MarkStudioRebuild();
+}
+
+void ATownMeadowLayer::StudioResetDefaults()
+{
+	if (!bMeadowEnabled) return;
+	DestroyInstanceComponents();
+	delete Impl;
+	Impl = new FImpl();
+	StudioBrushMode = 0;
+	StudioSelectedPalette = 0;
+	bStudioDirty = false;
+	StudioSetbackCm = 10.0f;
+	StudioMessage = TEXT("已还原 JSON 默认");
+	LoadTuning();
+	if (!Impl || !Impl->bParsed)
+	{
+		bMeadowEnabled = false;
+		return;
+	}
+	ApplyTuningCVarDefaults();
+	CollectObstacles();
+	UE_LOG(LogTemp, Display, TEXT("[Town][Meadow][Studio] event=RESET_OBSTACLES rects=%d circles=%d"), Impl->Rects.Num(), Impl->Circles.Num());
+	Impl->AppliedDensityIndex = -1;
+	Impl->AppliedPresetIndex = -1;
+	Impl->AppliedWindStrength = -999.0f;
+	Impl->AppliedWindSpeed = -999.0f;
+	Impl->AppliedWindDir = -9999.0f;
+	Impl->AppliedBrightness = -999.0f;
+	SyncFromConsoleVariables();
+	LogState(TEXT("STUDIO_RESET"));
+}
+
+void ATownMeadowLayer::StudioExportPreset()
+{
+	if (!Impl || !Impl->bParsed) return;
+	TSharedRef<FJsonObject> RootObj = MakeShared<FJsonObject>();
+	RootObj->SetStringField(TEXT("schema"), TEXT("aitown.grass.studio-export.v1"));
+	RootObj->SetStringField(TEXT("note"), TEXT("Art Studio session snapshot (in-memory debug overrides). Nothing was applied to GrassTuning.json. Merge the values you want into Content/AITown/Data/GrassTuning.json and restart."));
+	RootObj->SetStringField(TEXT("exportedAt"), FDateTime::Now().ToString());
+	RootObj->SetStringField(TEXT("densityTier"), ActiveTier);
+	auto R3 = [](float V) { return FMath::RoundToDouble(static_cast<double>(V) * 1000.0) / 1000.0; };
+	RootObj->SetNumberField(TEXT("tuftSpacingCm"), R3(StudioGetSpacingCm()));
+	RootObj->SetNumberField(TEXT("heightJitter"), R3(StudioGetHeightJitter()));
+	RootObj->SetNumberField(TEXT("widthJitter"), R3(StudioGetWidthJitter()));
+	RootObj->SetNumberField(TEXT("flowerFrequency"), R3(StudioGetFlowerFrequency()));
+	RootObj->SetNumberField(TEXT("setbackCm"), R3(StudioSetbackCm));
+	TSharedRef<FJsonObject> PalMix = MakeShared<FJsonObject>();
+	for (const FString& Pal : Impl->PaletteOrder) PalMix->SetNumberField(Pal, R3(StudioGetPaletteMix(Pal)));
+	RootObj->SetObjectField(TEXT("paletteMix"), PalMix);
+	TSharedRef<FJsonObject> Mix = MakeShared<FJsonObject>();
+	for (const auto& KV : Impl->Weights.ByPalette)
+	{
+		TSharedRef<FJsonObject> Sub = MakeShared<FJsonObject>();
+		for (const FWeightedId& E : KV.Value) Sub->SetNumberField(E.Id, R3(E.Weight));
+		Mix->SetObjectField(KV.Key, Sub);
+	}
+	RootObj->SetObjectField(TEXT("mix"), Mix);
+	TSharedRef<FJsonObject> WindObj = MakeShared<FJsonObject>();
+	WindObj->SetNumberField(TEXT("strength"), R3(CVarMeadowWindStrength.GetValueOnGameThread()));
+	WindObj->SetNumberField(TEXT("speed"), R3(CVarMeadowWindSpeed.GetValueOnGameThread()));
+	WindObj->SetNumberField(TEXT("directionDeg"), R3(CVarMeadowWindDir.GetValueOnGameThread()));
+	RootObj->SetObjectField(TEXT("wind"), WindObj);
+	RootObj->SetNumberField(TEXT("brightness"), R3(CVarMeadowBrightness.GetValueOnGameThread()));
+	RootObj->SetNumberField(TEXT("palettePresetIndex"), static_cast<double>(CVarMeadowPalette.GetValueOnGameThread()));
+	RootObj->SetStringField(TEXT("palettePreset"), ActivePreset);
+	// Brush cells as [mask column, mask row] pairs for the 10 cm lawn mask (origin in groundMask of GrassTuning.json).
+	TArray<TSharedPtr<FJsonValue>> AddArr, EraseArr;
+	for (int32 Y = 0; Y < Impl->MaskRows; ++Y)
+	{
+		for (int32 X = 0; X < Impl->MaskCols; ++X)
+		{
+			const uint8 B = Impl->StudioBrush[Y * Impl->MaskCols + X];
+			if (B == 0) continue;
+			TArray<TSharedPtr<FJsonValue>> Pair;
+			Pair.Add(MakeShared<FJsonValueNumber>(X));
+			Pair.Add(MakeShared<FJsonValueNumber>(Y));
+			(B == 1 ? AddArr : EraseArr).Add(MakeShared<FJsonValueArray>(Pair));
+		}
+	}
+	TSharedRef<FJsonObject> BrushObj = MakeShared<FJsonObject>();
+	BrushObj->SetArrayField(TEXT("addCells"), AddArr);
+	BrushObj->SetArrayField(TEXT("eraseCells"), EraseArr);
+	RootObj->SetObjectField(TEXT("brush"), BrushObj);
+
+	FString Out;
+	const TSharedRef<TJsonWriter<TCHAR>> Writer = TJsonWriterFactory<TCHAR>::Create(&Out);
+	if (!FJsonSerializer::Serialize(RootObj, Writer))
+	{
+		StudioMessage = TEXT("导出失败：JSON 序列化错误");
+		return;
+	}
+	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("ArtStudio")));
+	FPlatformFileManager::Get().GetPlatformFile().CreateDirectoryTree(*Dir);
+	const FString Path = FPaths::Combine(Dir, TEXT("grass-studio-export.json"));
+	const bool bSaved = FFileHelper::SaveStringToFile(Out, *Path, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	StudioMessage = bSaved ? FString(TEXT("已导出 Saved/ArtStudio/grass-studio-export.json")) : FString(TEXT("导出失败：无法写入 Saved/ArtStudio/"));
+	UE_LOG(LogTemp, Display, TEXT("[Town][Meadow][Studio] event=STUDIO_EXPORT ok=%d path=%s"), bSaved ? 1 : 0, *Path);
+}
+
+FString ATownMeadowLayer::GetStudioStatusText() const
+{
+	if (!Impl || !Impl->bParsed) return TEXT("草甸层未加载");
+	return FString::Printf(TEXT("实例 %d · 组件 %d · 三角 %d · 色片 %d · 芦苇 %d · 笔触格 %d%s%s"),
+		InstanceCount, MeadowComponents.Num(), TriangleCount, TintComponents.Num(), ReedAccentCount, StudioGetBrushCellCount(),
+		StudioMessage.IsEmpty() ? TEXT("") : TEXT(" · "), *StudioMessage);
 }

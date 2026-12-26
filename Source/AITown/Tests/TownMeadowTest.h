@@ -38,6 +38,7 @@ struct FTownMeadowTest
 		TWeakObjectPtr<ATownPlayerController> PC;
 		TWeakObjectPtr<ATownMeadowLayer> Layer;
 		bool bPerf = false;
+		bool bStudioTest = false;
 		int32 Step = 0;
 		int32 Sub = 0;
 		double Since = 0.0;
@@ -115,15 +116,17 @@ struct FTownMeadowTest
 	{
 		const bool bPlay = FParse::Param(FCommandLine::Get(), TEXT("TownMeadowPlay"));
 		const bool bPerf = FParse::Param(FCommandLine::Get(), TEXT("TownMeadowPerf"));
-		if (!bPlay && !bPerf) return;
+		const bool bStudioTest = FParse::Param(FCommandLine::Get(), TEXT("TownMeadowStudioTest"));
+		if (!bPlay && !bPerf && !bStudioTest) return;
 		if (PC.GetNetMode() != NM_Client || PC.GetWorld()->URL.Host != TEXT("127.0.0.1")) return;
 		TSharedPtr<FState> S = MakeShared<FState>();
 		S->PC = &PC;
 		S->Layer = FindLayer(&PC);
-		S->bPerf = bPerf && !bPlay; // Play takes precedence if both flags are passed
+		S->bStudioTest = bStudioTest && !bPlay && !bPerf;
+		S->bPerf = bPerf && !bPlay && !bStudioTest; // Play, then studio self-test take precedence if flags are combined
 		S->Since = FPlatformTime::Seconds();
 		S->Step = 1;
-		UE_LOG(LogTemp, Display, TEXT("[TownTest][Meadow] event=HARNESS_START mode=%s meadowOffFlag=%d tuningPresent=%d"), S->bPerf ? TEXT("PERF") : TEXT("PLAY"), FParse::Param(FCommandLine::Get(), TEXT("TownMeadowOff")) ? 1 : 0, FPaths::FileExists(FPaths::Combine(FPaths::ProjectContentDir(), TEXT("AITown/Data/GrassTuning.json"))) ? 1 : 0);
+		UE_LOG(LogTemp, Display, TEXT("[TownTest][Meadow] event=HARNESS_START mode=%s meadowOffFlag=%d tuningPresent=%d"), S->bStudioTest ? TEXT("STUDIO_TEST") : (S->bPerf ? TEXT("PERF") : TEXT("PLAY")), FParse::Param(FCommandLine::Get(), TEXT("TownMeadowOff")) ? 1 : 0, FPaths::FileExists(FPaths::Combine(FPaths::ProjectContentDir(), TEXT("AITown/Data/GrassTuning.json"))) ? 1 : 0);
 		PC.ServerEntry(TEXT("草甸验收"), TEXT("2468"), true);
 		S->TickerHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([S](float) -> bool
 		{
@@ -249,6 +252,18 @@ struct FTownMeadowTest
 		State(PC, TEXT("PERF_START"));
 	}
 
+	/** Self-test for the Art Studio debug API: drives the same layer setters as the Slate panel and logs every state. */
+	static void EnterStudioTest(TSharedPtr<FState>& S, double Now)
+	{
+		ATownPlayerController* PC = S->PC.Get();
+		ATownMeadowLayer* L = FindLayer(PC);
+		S->Step = 20;
+		S->Sub = 0;
+		S->Since = Now;
+		State(PC, TEXT("STUDIO_TEST_START"));
+		UE_LOG(LogTemp, Display, TEXT("[TownTest][Meadow] event=STUDIO_TEST_PANEL layer=%d studioActive=%d brushActive=%d"), L ? 1 : 0, L && L->IsStudioActive() ? 1 : 0, L && L->IsStudioBrushActive() ? 1 : 0);
+	}
+
 	static void Finish(TSharedPtr<FState>& S, const TCHAR* Event)
 	{
 		S->bRecording = false;
@@ -298,8 +313,97 @@ struct FTownMeadowTest
 			{
 				UE_LOG(LogTemp, Display, TEXT("[TownTest][Meadow] event=WARM_DONE waited=%.2fs compiling=%d idle=%.2fs"), Now - S->InTownAt, bCompiling ? 1 : 0, IdleFor);
 				State(PC, TEXT("PLAY_OR_PERF_BEGIN"));
-				if (S->bPerf) EnterPerf(S, Now);
+				if (S->bStudioTest) EnterStudioTest(S, Now);
+				else if (S->bPerf) EnterPerf(S, Now);
 				else EnterPlayStep(S, 3, Now);
+			}
+			Arm(S); return;
+		}
+
+		if (S->Step >= 20 && S->Step <= 25 && S->bStudioTest)
+		{
+			// ---------------- Art Studio self-test: same layer setters as the interactive Slate panel ----------------
+			ATownMeadowLayer* SL = FindLayer(PC);
+			const double E = Now - S->Since;
+			switch (S->Step)
+			{
+			case 20:
+				if (S->Sub == 0 && E >= 0.9) { Shot(TEXT("Studio_T01_Default")); S->Sub = 1; }
+				if (E >= 1.7)
+				{
+					if (SL)
+					{
+						SL->StudioSetSpacingCm(11.5f);
+						SL->StudioSetHeightJitter(0.08f);
+						SL->StudioSetFlowerFrequency(0.18f);
+						SL->SetBrightness(1.12f);
+					}
+					S->Step = 21; S->Sub = 0; S->Since = Now;
+				}
+				break;
+			case 21:
+				if (S->Sub == 0 && E >= 1.0) { State(PC, TEXT("STUDIO_T_DENSE_SHORT_FLOWERS")); Shot(TEXT("Studio_T02_DenseShort_Flowers")); S->Sub = 1; }
+				if (E >= 1.9)
+				{
+					if (SL)
+					{
+						SL->StudioSetSetbackCm(0.0f);
+						SL->StudioSetSpacingCm(15.0f);
+						SL->StudioSetPaletteMix(TEXT("dry"), 0.55f);
+						SL->StudioSetGroupWeight(SL->StudioGetSelectedPalette(), 0, 0.15f);
+						SL->SetWindStrength(1.6f);
+					}
+					S->Step = 22; S->Sub = 0; S->Since = Now;
+				}
+				break;
+			case 22:
+				if (S->Sub == 0 && E >= 1.1) { State(PC, TEXT("STUDIO_T_SETBACK0_WARM_DRYGROUP")); Shot(TEXT("Studio_T03_Setback0_Warm")); S->Sub = 1; }
+				if (E >= 2.0)
+				{
+					if (SL) SL->StudioResetDefaults();
+					S->Step = 23; S->Sub = 0; S->Since = Now;
+				}
+				break;
+			case 23:
+				if (S->Sub == 0 && E >= 1.0)
+				{
+					State(PC, TEXT("STUDIO_T_RESET_DEFAULTS"));
+					if (SL)
+					{
+						const bool bOk = SL->StudioPaintWorld(180.0f, 320.0f, 40.0f, true);
+						UE_LOG(LogTemp, Display, TEXT("[TownTest][Meadow] event=STUDIO_TEST_PAINT_ADD ok=%d brushCells=%d"), bOk ? 1 : 0, SL->StudioGetBrushCellCount());
+					}
+					S->Sub = 1;
+				}
+				if (S->Sub == 1 && E >= 2.0) { State(PC, TEXT("STUDIO_T_BRUSH_ADD")); Shot(TEXT("Studio_T04_BrushAdd")); S->Sub = 2; }
+				if (S->Sub == 2 && E >= 2.8)
+				{
+					if (SL)
+					{
+						const bool bOk = SL->StudioPaintWorld(180.0f, 320.0f, 40.0f, false);
+						UE_LOG(LogTemp, Display, TEXT("[TownTest][Meadow] event=STUDIO_TEST_PAINT_ERASE ok=%d brushCells=%d"), bOk ? 1 : 0, SL->StudioGetBrushCellCount());
+					}
+					S->Step = 24; S->Sub = 0; S->Since = Now;
+				}
+				break;
+			case 24:
+				if (S->Sub == 0 && E >= 1.1) { State(PC, TEXT("STUDIO_T_BRUSH_ERASE")); Shot(TEXT("Studio_T05_BrushErase")); S->Sub = 1; }
+				if (E >= 2.0)
+				{
+					if (SL)
+					{
+						SL->StudioClearBrush();
+						SL->StudioExportPreset();
+						State(PC, TEXT("STUDIO_T_EXPORTED_BRUSH_CLEARED"));
+					}
+					S->Step = 25; S->Sub = 0; S->Since = Now;
+				}
+				break;
+			case 25:
+				if (S->Sub == 0 && E >= 1.1) { Shot(TEXT("Studio_T06_Final")); S->Sub = 1; }
+				if (E >= 2.0) { Finish(S, TEXT("STUDIO_TEST_DONE")); return; }
+				break;
+			default: break;
 			}
 			Arm(S); return;
 		}

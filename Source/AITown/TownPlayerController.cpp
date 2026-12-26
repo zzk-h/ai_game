@@ -255,10 +255,18 @@ void ATownPlayerController::SetupInputComponent()
 	InputComponent->BindKey(EKeys::F, IE_Pressed, this, &ATownPlayerController::ToggleShop);
 	InputComponent->BindKey(EKeys::E, IE_Pressed, this, &ATownPlayerController::PrimaryEconomyInteract);
 	InputComponent->BindKey(EKeys::X, IE_Pressed, this, &ATownPlayerController::CancelWork);
+	InputComponent->BindKey(EKeys::F8, IE_Pressed, this, &ATownPlayerController::ToggleMeadowStudio);
+}
+
+void ATownPlayerController::ToggleMeadowStudio()
+{
+	if (MeadowLayer) MeadowLayer->ToggleStudioPanel();
 }
 
 void ATownPlayerController::GroundClick()
 {
+	// P12 Art Studio: while an art brush is selected, left mouse paints grass instead of walking.
+	if (MeadowLayer && MeadowLayer->IsStudioBrushActive()) return;
 	if (IsWorkActive())
 	{
 		BeginEconomyAction(ETownEconomyAction::CancelWork);

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Play','Perf','PerfOff')] [string]$Mode = 'Play',
+    [ValidateSet('Play','Perf','PerfOff','StudioTest')] [string]$Mode = 'Play',
     [string]$Tag = '',
     [string]$ServerExtra = '',
     [string]$ClientExtra = '',
@@ -52,6 +52,7 @@ Start-Sleep -Seconds 3
 $clientArgs = @($proj, '127.0.0.1:7777?Name=GrassObserver', '-game', '-windowed', '-ResX=1280', '-ResY=720', '-nosplash', '-NoSound', '-NoMessaging', '-NoLiveCoding', '-NoSteam', '-log=Grass-Client-window.log', "-log=$clientLogName", '-TownMeadowPlay')
 if ($Mode -eq 'Perf') { $clientArgs = ($clientArgs | Where-Object { $_ -ne '-TownMeadowPlay' }) + '-TownMeadowPerf' }
 if ($Mode -eq 'PerfOff') { $clientArgs = ($clientArgs | Where-Object { $_ -ne '-TownMeadowPlay' }) + @('-TownMeadowPerf', '-TownMeadowOff') }
+if ($Mode -eq 'StudioTest') { $clientArgs = ($clientArgs | Where-Object { $_ -ne '-TownMeadowPlay' }) + @('-TownMeadowStudioTest', '-TownArtStudio') }
 if ($ClientExtra.Trim()) { $clientArgs += ($ClientExtra.Trim() -split '\s+') }
 # keep only one -log= argument: the second (named client log) wins in UE; drop the window shim
 $clientArgs = @($clientArgs | Where-Object { $_ -ne '-log=Grass-Client-window.log' })
@@ -75,16 +76,17 @@ if (-not $client.HasExited) { try { $null = $client.WaitForExit(3000) } catch {}
 
 if (Test-Path $clientLog) {
     Write-Output "---- meadow log milestones ----"
-    Select-String -LiteralPath $clientLog -Pattern '\[Town(Meadow|Test\]\[Meadow)' | Where-Object { $_.Line -match 'event=(HARNESS_|SHOT|FAIL|READY|TUNING_|SCATTER|REBUILT|WIND_APPLIED|COLOR_APPLIED|PERF |CHANNEL_AUDIT|PLAY_|WARM_|IN_TOWN|CLOSE_CAMERA|DISABLED|MI_MISSING|SPECIES_|UNKNOWN|TINT_MI)' } | ForEach-Object {
+    Select-String -LiteralPath $clientLog -Pattern '\[Town(Meadow|Test\]\[Meadow)' | Where-Object { $_.Line -match 'event=(HARNESS_|SHOT|FAIL|READY|TUNING_|SCATTER|REBUILT|WIND_APPLIED|COLOR_APPLIED|PERF |CHANNEL_AUDIT|PLAY_|WARM_|IN_TOWN|CLOSE_CAMERA|DISABLED|MI_MISSING|SPECIES_|UNKNOWN|TINT_MI|STUDIO_)' } | ForEach-Object {
         $s = $_.Line
         if ($s.Length -gt 300) { $s = $s.Substring(0, 300) }
         $s
     }
 }
-if ($Mode -eq 'Play' -and (Test-Path $shotDir)) {
+if (($Mode -eq 'Play' -or $Mode -eq 'StudioTest') -and (Test-Path $shotDir)) {
     $playDir = Join-Path $reviewDir 'Play'
     if (-not (Test-Path $playDir)) { New-Item -ItemType Directory -Force -Path $playDir | Out-Null }
-    $recent = Get-ChildItem $shotDir -Filter 'Grass_*.png' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $started.AddSeconds(-5) }
+    $shotPattern = if ($Mode -eq 'StudioTest') { 'Studio_*.png' } else { 'Grass_*.png' }
+    $recent = Get-ChildItem $shotDir -Filter $shotPattern -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $started.AddSeconds(-5) }
     foreach ($f in $recent) {
         $name = $f.Name -replace '-(HighRes|HDR|Sequence|Mask)?_?\d+\.png$', '.png'
         if ($name -match '_\d+\.png$') { $name = $name -replace '_\d+\.png$', '.png' }
