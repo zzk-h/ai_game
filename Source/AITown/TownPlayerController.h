@@ -104,6 +104,9 @@ private:
 	/** P12: client-only decorative meadow layer (never replicated, no collision). */
 	UPROPERTY()
 	TObjectPtr<class ATownMeadowLayer> MeadowLayer;
+	/** Tile-rework slice: client-only, non-destructive tile appearance layer (raw tiles/collision/nav/server untouched). */
+	UPROPERTY()
+	TObjectPtr<class ATownTileReworkLayer> TileReworkLayer;
 
 	UPROPERTY()
 	TObjectPtr<class UTexture2D> IconSheet;

@@ -4,6 +4,7 @@
 #include "Tests/TownShopTest.h"
 #include "Tests/TownMeadowTest.h"
 #include "TownMeadowLayer.h"
+#include "TownTileRework.h"
 #include "TownGameModeBase.h"
 #include "TownWalkMap.h"
 #include "TownEconomy.h"
@@ -83,6 +84,7 @@ void ATownPlayerController::BeginPlay()
 	{
 		EconomyVisuals = GetWorld()->SpawnActor<ATownEconomyVisuals>();
 		MeadowLayer = GetWorld()->SpawnActor<ATownMeadowLayer>(); // P12 client-local decoration; -TownMeadowOff leaves it empty
+		TileReworkLayer = GetWorld()->SpawnActor<ATownTileReworkLayer>(); // client-local tile appearance slice; default on, -TownTileReworkOff = originals
 	}
 #if WITH_DEV_AUTOMATION_TESTS
 	FTownEntryTest::Start(*this);
