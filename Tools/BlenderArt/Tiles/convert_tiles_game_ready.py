@@ -12,7 +12,9 @@ OTH = os.path.join(ROOT, "Saved", "Review", "TileRework", "OtherTiles")
 GR = os.path.join(ROOT, "Saved", "Review", "TileRework", "HexGrass_Rework")
 ITEMS = [
     ("SM_TileRework_Grass", os.path.join(GR, "HexGrass_Rework_v1.blend"), "TILE_HexGrass_Rework_v1", 0.42, "dry"),
+    ("SM_TileRework_RoadA", os.path.join(OTH, "Roads", "HexRoad_A", "HexRoad_A_Rework_v1.blend"), "TILE_Rework_hex_road_A", 0.70, "dry"),
     ("SM_TileRework_RoadB", os.path.join(OTH, "Roads", "HexRoad_B", "HexRoad_B_Rework_v1.blend"), "TILE_Rework_hex_road_B", 0.70, "dry"),
+    ("SM_TileRework_RoadE", os.path.join(OTH, "Roads", "HexRoad_E", "HexRoad_E_Rework_v1.blend"), "TILE_Rework_hex_road_E", 0.70, "dry"),
     ("SM_TileRework_RoadF", os.path.join(OTH, "Roads", "HexRoad_F", "HexRoad_F_Rework_v1.blend"), "TILE_Rework_hex_road_F", 0.70, "dry"),
     ("SM_TileRework_RoadH", os.path.join(OTH, "Roads", "HexRoad_H", "HexRoad_H_Rework_v1.blend"), "TILE_Rework_hex_road_H", 0.70, "dry"),
     ("SM_TileRework_RoadM", os.path.join(OTH, "Roads", "HexRoad_M", "HexRoad_M_Rework_v1.blend"), "TILE_Rework_hex_road_M", 0.70, "dry"),

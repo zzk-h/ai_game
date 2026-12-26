@@ -5,25 +5,26 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Components/StaticMeshComponent.h"
+#include "TownMeadowLayer.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
 // ---- Slice definition: small contiguous foreground region used for the first visible UE sample.
 // These are the only original actors this layer ever touches (render visibility only). All other tiles are left alone.
-static constexpr float TileReworkSliceCX = 150.0f;
-static constexpr float TileReworkSliceCY = 360.0f;
-static constexpr float TileReworkSliceRadius = 430.0f;
+// FULL MAP (2026-12-27, 主理人确认全图更换): all 169 ground tiles. FarmPlot overlays (grain) stay original for now.
 
 // Triangle counts of the converted game-ready GLBs (from convert_tiles_game_ready.py report). Used only for logging.
 namespace
 {
-	enum class ETileReworkKind : uint8 { None, Grass, RoadB, RoadF, RoadH, RoadM, RoadK, Water };
+	enum class ETileReworkKind : uint8 { None, Grass, RoadA, RoadB, RoadE, RoadF, RoadH, RoadM, RoadK, Water };
 
 	struct FKindInfo { ETileReworkKind Kind; const TCHAR* Label; const TCHAR* AssetPath; int32 Tris; };
 
 	const FKindInfo GTileKinds[] = {
 		{ ETileReworkKind::Grass, TEXT("grass"), TEXT("/Game/AITown/Art/Created/Tiles/Rework/SM_TileRework_Grass/StaticMeshes/SM_TileRework_Grass.SM_TileRework_Grass"), 11478 },
+		{ ETileReworkKind::RoadA, TEXT("roadA"), TEXT("/Game/AITown/Art/Created/Tiles/Rework/SM_TileRework_RoadA/StaticMeshes/SM_TileRework_RoadA.SM_TileRework_RoadA"), 5852 },
 		{ ETileReworkKind::RoadB, TEXT("roadB"), TEXT("/Game/AITown/Art/Created/Tiles/Rework/SM_TileRework_RoadB/StaticMeshes/SM_TileRework_RoadB.SM_TileRework_RoadB"), 6024 },
+		{ ETileReworkKind::RoadE, TEXT("roadE"), TEXT("/Game/AITown/Art/Created/Tiles/Rework/SM_TileRework_RoadE/StaticMeshes/SM_TileRework_RoadE.SM_TileRework_RoadE"), 6132 },
 		{ ETileReworkKind::RoadF, TEXT("roadF"), TEXT("/Game/AITown/Art/Created/Tiles/Rework/SM_TileRework_RoadF/StaticMeshes/SM_TileRework_RoadF.SM_TileRework_RoadF"), 6032 },
 		{ ETileReworkKind::RoadH, TEXT("roadH"), TEXT("/Game/AITown/Art/Created/Tiles/Rework/SM_TileRework_RoadH/StaticMeshes/SM_TileRework_RoadH.SM_TileRework_RoadH"), 6140 },
 		{ ETileReworkKind::RoadM, TEXT("roadM"), TEXT("/Game/AITown/Art/Created/Tiles/Rework/SM_TileRework_RoadM/StaticMeshes/SM_TileRework_RoadM.SM_TileRework_RoadM"), 6062 },
@@ -37,18 +38,18 @@ namespace
 		return nullptr;
 	}
 
-	ETileReworkKind ClassifyActor(const FString& Label, float X, float Y)
+	ETileReworkKind ClassifyActor(const FString& Label)
 	{
-		const float DX = X - TileReworkSliceCX, DY = Y - TileReworkSliceCY;
 		if (!Label.StartsWith(TEXT("Base_Grass_")) && !Label.StartsWith(TEXT("Road_hex_road_")) && !Label.StartsWith(TEXT("CenterFoundation_hex_road_K")) && !Label.StartsWith(TEXT("Pond_")))
 		{
 			return ETileReworkKind::None;
 		}
-		if (FMath::Square(DX) + FMath::Square(DY) > FMath::Square(TileReworkSliceRadius)) return ETileReworkKind::None;
 		if (Label.StartsWith(TEXT("Base_Grass_"))) return ETileReworkKind::Grass;
 		if (Label.StartsWith(TEXT("CenterFoundation_hex_road_K"))) return ETileReworkKind::RoadK;
 		if (Label.StartsWith(TEXT("Pond_"))) return ETileReworkKind::Water;
+		if (Label.StartsWith(TEXT("Road_hex_road_A_"))) return ETileReworkKind::RoadA;
 		if (Label.StartsWith(TEXT("Road_hex_road_B_"))) return ETileReworkKind::RoadB;
+		if (Label.StartsWith(TEXT("Road_hex_road_E_"))) return ETileReworkKind::RoadE;
 		if (Label.StartsWith(TEXT("Road_hex_road_F_"))) return ETileReworkKind::RoadF;
 		if (Label.StartsWith(TEXT("Road_hex_road_H_"))) return ETileReworkKind::RoadH;
 		if (Label.StartsWith(TEXT("Road_hex_road_M_"))) return ETileReworkKind::RoadM;
@@ -63,8 +64,10 @@ struct ATownTileReworkLayer::FImpl
 	bool bEnabled = false;
 	int32 Spawned = 0;
 	int32 VisualTris = 0;
-	int32 Counts[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+	int32 Counts[10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+	int32 TotalGround = 0;
 	TArray<TWeakObjectPtr<AActor>> HiddenOriginals;
+	TArray<TWeakObjectPtr<AActor>> ReviewHidden; // -TownTilesOnly: client-local review mode hides non-ground actors (rendering only)
 	TArray<TWeakObjectPtr<AActor>> SpawnedActors;
 	TArray<TObjectPtr<UStaticMesh>> LoadedMeshes;
 	double ElapsedMs = 0.0;
@@ -112,8 +115,7 @@ void ATownTileReworkLayer::BeginPlay()
 	{
 		AStaticMeshActor* Actor = *It;
 		if (!Actor || !Actor->GetStaticMeshComponent()) continue;
-		const FVector Loc = Actor->GetActorLocation();
-		const ETileReworkKind Kind = ClassifyActor(Actor->GetActorLabel(), Loc.X, Loc.Y);
+		const ETileReworkKind Kind = ClassifyActor(Actor->GetActorLabel());
 		if (Kind != ETileReworkKind::None && Meshes.Contains(Kind)) Targets.Add(Actor);
 	}
 	// Stable order (does not matter for appearance; makes logs reproducible).
@@ -122,8 +124,7 @@ void ATownTileReworkLayer::BeginPlay()
 	for (AStaticMeshActor* Orig : Targets)
 	{
 		if (Orig->Tags.Contains(TEXT("TileReworkVisual"))) continue;
-		const FVector Loc = Orig->GetActorLocation();
-		const ETileReworkKind Kind = ClassifyActor(Orig->GetActorLabel(), Loc.X, Loc.Y);
+		const ETileReworkKind Kind = ClassifyActor(Orig->GetActorLabel());
 		const FKindInfo* Info = KindInfo(Kind);
 		UStaticMesh* Mesh = Meshes.FindRef(Kind);
 		if (!Info || !Mesh) continue;
@@ -157,11 +158,29 @@ void ATownTileReworkLayer::BeginPlay()
 		Impl->Counts[static_cast<int32>(Kind)]++;
 	}
 	Impl->bEnabled = Impl->Spawned > 0;
+	// -TownTilesOnly (local review mode, pair with -TownMeadowOff): hide all non-ground map StaticMeshActors (buildings,
+	// props, trees, grains, pond life) on this client only, so the replaced ground tiles can be judged without clutter.
+	const bool bTilesOnly = FParse::Param(FCommandLine::Get(), TEXT("TownTilesOnly"));
+	if (bTilesOnly)
+	{
+		for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
+		{
+			AStaticMeshActor* Actor = *It;
+			if (!Actor || Actor->Tags.Contains(TEXT("TileReworkVisual")) || Actor->IsHidden()) continue;
+			if (ClassifyActor(Actor->GetActorLabel()) != ETileReworkKind::None) continue; // ground originals already handled
+			Actor->SetActorHiddenInGame(true); Impl->ReviewHidden.Add(Actor);
+		}
+		// Hide the decorative grass HISM + tint-patch layer on this client only (rendering only; its actor remains alive).
+		for (TActorIterator<ATownMeadowLayer> It(World); It; ++It)
+		{
+			if (ATownMeadowLayer* Meadow = *It) { Meadow->SetActorHiddenInGame(true); Impl->ReviewHidden.Add(Meadow); }
+		}
+	}
 	Impl->ElapsedMs = (FPlatformTime::Seconds() - T0) * 1000.0;
-	UE_LOG(LogTemp, Display, TEXT("TownTileRework event=%s enabled=%d hiddenOriginals=%d spawned=%d visualTris=%d meshAssets=%d grass=%d roadB=%d roadF=%d roadH=%d roadM=%d roadK=%d water=%d setupMs=%.2f"),
+	UE_LOG(LogTemp, Display, TEXT("TownTileRework event=%s mode=FULL_MAP enabled=%d totalGround=169 hiddenOriginals=%d spawned=%d visualTris=%d meshAssets=%d grass=%d roadA=%d roadB=%d roadE=%d roadF=%d roadH=%d roadM=%d roadK=%d water=%d grainLeftRaw=1 tilesOnly=%d reviewNonGroundHidden=%d setupMs=%.2f"),
 		Impl->bEnabled ? TEXT("READY") : TEXT("EMPTY"), Impl->bEnabled ? 1 : 0, Impl->HiddenOriginals.Num(), Impl->Spawned, Impl->VisualTris, Impl->LoadedMeshes.Num(),
-		Impl->Counts[(int32)ETileReworkKind::Grass], Impl->Counts[(int32)ETileReworkKind::RoadB], Impl->Counts[(int32)ETileReworkKind::RoadF], Impl->Counts[(int32)ETileReworkKind::RoadH],
-		Impl->Counts[(int32)ETileReworkKind::RoadM], Impl->Counts[(int32)ETileReworkKind::RoadK], Impl->Counts[(int32)ETileReworkKind::Water], Impl->ElapsedMs);
+		Impl->Counts[(int32)ETileReworkKind::Grass], Impl->Counts[(int32)ETileReworkKind::RoadA], Impl->Counts[(int32)ETileReworkKind::RoadB], Impl->Counts[(int32)ETileReworkKind::RoadE], Impl->Counts[(int32)ETileReworkKind::RoadF], Impl->Counts[(int32)ETileReworkKind::RoadH],
+		Impl->Counts[(int32)ETileReworkKind::RoadM], Impl->Counts[(int32)ETileReworkKind::RoadK], Impl->Counts[(int32)ETileReworkKind::Water], bTilesOnly ? 1 : 0, Impl->ReviewHidden.Num(), Impl->ElapsedMs);
 }
 
 void ATownTileReworkLayer::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -174,7 +193,11 @@ void ATownTileReworkLayer::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	{
 		if (AActor* A = Weak.Get()) A->Destroy();
 	}
-	Impl->HiddenOriginals.Reset(); Impl->SpawnedActors.Reset(); Impl->LoadedMeshes.Reset(); Impl->bEnabled = false;
+	for (TWeakObjectPtr<AActor>& Weak : Impl->ReviewHidden)
+	{
+		if (AActor* A = Weak.Get()) A->SetActorHiddenInGame(false);
+	}
+	Impl->HiddenOriginals.Reset(); Impl->ReviewHidden.Reset(); Impl->SpawnedActors.Reset(); Impl->LoadedMeshes.Reset(); Impl->bEnabled = false;
 	Super::EndPlay(EndPlayReason);
 }
 

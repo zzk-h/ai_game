@@ -14,7 +14,7 @@ REPORT_PATH = os.path.join(ROOT, "Saved", "Review", "TileRework", "UE_Slice", "u
 MEL = unreal.MaterialEditingLibrary
 EAL = unreal.EditorAssetLibrary
 REPORT = {"dest": DEST, "meshes": [], "materials": [], "errors": []}
-ASSETS = ["SM_TileRework_Grass", "SM_TileRework_RoadB", "SM_TileRework_RoadF", "SM_TileRework_RoadH", "SM_TileRework_RoadM", "SM_TileRework_RoadK", "SM_TileRework_Water"]
+ASSETS = ["SM_TileRework_Grass", "SM_TileRework_RoadA", "SM_TileRework_RoadB", "SM_TileRework_RoadE", "SM_TileRework_RoadF", "SM_TileRework_RoadH", "SM_TileRework_RoadM", "SM_TileRework_RoadK", "SM_TileRework_Water"]
 
 
 def log(msg): unreal.log("[AITownTileReworkImport] " + str(msg))
