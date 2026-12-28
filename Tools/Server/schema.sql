@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS players (
+    login_key VARBINARY(64) PRIMARY KEY,
+    nickname VARCHAR(12) CHARACTER SET utf8mb4 NOT NULL,
+    pin_salt CHAR(32) CHARACTER SET ascii NOT NULL,
+    pin_verifier CHAR(64) CHARACTER SET ascii NOT NULL,
+    profession TINYINT UNSIGNED NOT NULL CHECK (profession < 5),
+    strength TINYINT UNSIGNED NOT NULL CHECK (strength BETWEEN 1 AND 19),
+    skill TINYINT UNSIGNED NOT NULL CHECK (skill BETWEEN 1 AND 19),
+    hearts TINYINT UNSIGNED NOT NULL CHECK (hearts <= 3),
+    stamina TINYINT UNSIGNED NOT NULL DEFAULT 5 CHECK (stamina <= 5),
+    coins INT UNSIGNED NOT NULL CHECK (coins <= 2147483647),
+    inventory JSON NOT NULL,
+    meals JSON NULL,
+    arrested TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    crimes INT UNSIGNED NOT NULL DEFAULT 0,
+    revision BIGINT NOT NULL DEFAULT 1 CHECK (revision > 0),
+    updated_at TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    CHECK (strength + skill = 20),
+    CHECK (JSON_TYPE(inventory) = 'ARRAY' AND JSON_LENGTH(inventory) <= 8)
+) ENGINE=InnoDB;

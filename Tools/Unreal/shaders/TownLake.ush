@@ -1,0 +1,41 @@
+// UE Custom expression. Coordinates in centimetres, horizontal water plane at Z=-20.
+float2 uv=(Place.xy-float2(-2800,600))/float2(4096,3072);
+float depth=Texture2DSample(DepthMap,DepthMapSampler,uv).r;
+float2 along=normalize(Wind.xy+float2(.0001,0));
+float2 across=float2(-along.y,along.x);
+float2 q=float2(dot(Place.xy,along),dot(Place.xy,across));
+float t=Clock*Wind.z;
+float gust=.7+.19*sin(q.x*.011-t*1.4+sin(q.y*.013))+.11*sin(q.x*.025-t*2.1);
+float2 uv1=(q-float2(24,1)*t)/float2(315,430);
+float2 uv2=(q-float2(15,-5)*t)/float2(187,295);
+float3 a=Texture2DSample(Fetch,FetchSampler,uv1).rgb*2-1;
+float3 b=Texture2DSample(Fetch,FetchSampler,uv2+float2(.09*uv2.y,.2*uv2.x)).rgb*2-1;
+float2 slope=(a.xy+.63*b.xy)*gust*float2(.165,.095)*(.36+.64*smoothstep(.03,.4,depth));
+float2 n=along*slope.x+across*slope.y;
+float foam=0;
+float4 taps[4]={Ring0,Ring1,Ring2,Ring3};
+[unroll] for (int i=0; i<4; i++)
+{
+    float4 wave=taps[i];
+    float2 delta=Place.xy-wave.xy;
+    float dist=length(delta);
+    float age=wave.z;
+    float offset=dist-age*90+(a.z+b.z)*1.7;
+    float pulse=wave.w*(1-smoothstep(.13,1.5,age))*smoothstep(0,.065,age);
+    float env=pulse*exp2(-.0075*offset*offset);
+    float arc=offset*.49;
+    n+=delta/max(dist,1)*env*cos(arc)*.26;
+    foam+=env*pow(saturate(sin(arc)),3)*.29;
+}
+LakeNormal=normalize(float3(n,1));
+float2 bed=uv+n*.0022*(.55+.45*smoothstep(.03,.2,depth));
+float3 water=Texture2DSample(Shelf,ShelfSampler,bed).rgb;
+float crest=depth*43-t*1.6+a.z*.44+b.z*.28;
+float lace=pow(saturate(cos(crest)),10)*(1-smoothstep(.03,.265,depth));
+float sunpatch=smoothstep(.052,.18,dot(n,float2(-.87,.49))+.065*a.z);
+float fade=smoothstep(.025,.24,depth);
+float sparkle=pow(sunpatch,4)*fade*(.13+.87*smoothstep(-.25,.58,b.z+sin(q.x*.007+q.y*.011)*.42));
+float light=lace*(.065+.095*gust)+foam;
+float3 paint=water*(1+.135*a.z+.098*b.z+.13*n.y);
+Glint=float3(1,.92,.67)*(sparkle*1.9+light*.65)+float3(.005,.020,.024)*fade;
+return paint+float3(.56,.79,.73)*light;

@@ -9,7 +9,6 @@
 namespace TownGrid
 {
 	constexpr int32 Step = 12;
-	constexpr int32 Limit = 130;
 	FIntPoint Cell(FVector P) { return {FMath::RoundToInt32(P.X / Step), FMath::RoundToInt32(P.Y / Step)}; }
 	FVector Point(FIntPoint C) { return FVector(C.X * Step, C.Y * Step, 0); }
 
@@ -25,7 +24,10 @@ namespace TownGrid
 void UTownWalkMap::OnWorldBeginPlay(UWorld& World)
 {
 	Super::OnWorldBeginPlay(World);
-	if (!World.GetMapName().EndsWith(TEXT("L_ToyTown_Residential_v3"))) return;
+	const FString Map = World.GetMapName();
+	if (!Map.EndsWith(TEXT("L_ToyTown_Residential_v3")) && !Map.EndsWith(TEXT("L_ToyTown_Meadow_v4"))) return;
+	// Expand the authored town and its boundary together. Keep pawn clearance in world units.
+	Scale = Map.EndsWith(TEXT("Avenue_L_ToyTown_Meadow_v4")) ? 2.65 : 1.0;
 	AActor* Surface = World.SpawnActor<AActor>();
 	auto Box = [&](FVector Center, FVector Extent, bool bWall)
 	{
@@ -53,23 +55,36 @@ void UTownWalkMap::OnWorldBeginPlay(UWorld& World)
 			for (int Y = Min.Y; Y <= Max.Y; ++Y)
 				Blocked.Add(FIntPoint(X, Y));
 	};
-	Box(FVector(0,0,-15), FVector(1800,1800,15), false);
+	Box(FVector(0,0,-15), FVector(1800*Scale,1800*Scale,15), false);
 	// A closed ring just outside the 169 authored cells.
 	for (int R = -8; R <= 8; ++R)
 		for (int Q = -8; Q <= 8; ++Q)
 			if (FMath::Max3(FMath::Abs(R), FMath::Abs(Q), FMath::Abs(R+Q)) == 8)
-				Box(FVector(200*Q + 100*R, 173.20508*R, 70), FVector(103,94,72), true);
+				Box(FVector((200*Q + 100*R)*Scale, 173.20508*R*Scale, 70), FVector(103*Scale,94*Scale,72), true);
 
-	int32 Count = 0;
+	int32 Count = 0, WaterStrips = 0;
 	for (TActorIterator<AStaticMeshActor> It(&World); It; ++It)
 	{
 		UStaticMeshComponent* Mesh = It->GetStaticMeshComponent();
 		if (!Mesh || !Mesh->GetStaticMesh()) continue;
 		const FString Id = Mesh->GetStaticMesh()->GetName();
+		if (Scale > 1.0 && Id == TEXT("building_tavern_red"))
+		{
+			// Door and last step from avenue_lanes.py. Use the facade's rotation,
+			// not the differently scaled collision proxy's bounding box.
+			ShopStep = It->GetActorLocation() + It->GetActorRotation().RotateVector(FVector(28,87.72,0)*1.85);
+			UE_LOG(LogTemp,Display,TEXT("[Shop] step=%s"),*ShopStep->ToString());
+		}
 		Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		FVector Center = Mesh->Bounds.Origin;
 		FVector Size = Mesh->Bounds.BoxExtent;
-		if (Id == TEXT("hex_water")) Size = FVector(99,92,0);
+		if (It->ActorHasTag(TEXT("MeadowWaterBlock")))
+		{
+			// v4 water strips come from the same height field as the visible shore.
+			Water.Add(FBox::BuildAABB(FVector(Center.X,Center.Y,0),FVector(Size.X,Size.Y,0)));
+			++WaterStrips;
+		}
+		else if (Id == TEXT("hex_water")) Size = FVector(99,92,0);
 		else if (Id.StartsWith(TEXT("building_")) && Id != TEXT("building_grain")) Size *= 0.77;
 		else if (Id.StartsWith(TEXT("tree")) || Id.StartsWith(TEXT("hills"))) Size *= 0.63;
 		else if (Id.StartsWith(TEXT("crate")) || Id.StartsWith(TEXT("rock")) || Id == TEXT("sack") ||
@@ -80,7 +95,21 @@ void UTownWalkMap::OnWorldBeginPlay(UWorld& World)
 		Box(Center, Size, true);
 		++Count;
 	}
-	UE_LOG(LogTemp, Display, TEXT("[Town] Ground obstacles=%d clientCells=%d"), Count, Blocked.Num());
+	UE_LOG(LogTemp, Display, TEXT("[Town] Ground obstacles=%d waterStrips=%d clientCells=%d"), Count, WaterStrips, Blocked.Num());
+}
+
+bool UTownWalkMap::AtShop(FVector Point) const
+{
+	return ShopStep.IsSet() && FMath::Abs(Point.Z-ShopStep->Z)<75 &&
+		FVector::DistSquared2D(Point,ShopStep.GetValue()) <= FMath::Square(63.);
+}
+
+bool UTownWalkMap::IsNearWater(FVector Position, double Radius) const
+{
+	Position.Z = 0;
+	for (const FBox& Strip : Water)
+		if (Strip.ComputeSquaredDistanceToPoint(Position) <= FMath::Square(Radius)) return true;
+	return false;
 }
 
 bool UTownWalkMap::Clear(FVector A, FVector B) const
@@ -93,6 +122,7 @@ bool UTownWalkMap::Clear(FVector A, FVector B) const
 bool UTownWalkMap::FindRoute(FVector Start, FVector Goal, TArray<FVector>& Out) const
 {
 	using namespace TownGrid;
+	const int32 Limit = FMath::CeilToInt(130.0 * Scale);
 	Out.Reset();
 	Start.Z = Goal.Z = 0;
 	if (Clearance.IsEmpty() || Goal.ContainsNaN() || Goal.GetAbsMax() > Limit * Step) return false;

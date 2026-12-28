@@ -1,0 +1,31 @@
+// The input height is in each mesh instance's space, not the shared ISM component.
+float2 axis=normalize(Wind.xy+float2(.0001,0));
+float2 ortho=float2(-axis.y,axis.x);
+float u=dot(Place.xy,axis);
+float v=dot(Place.xy,ortho);
+float t=Clock*Wind.z;
+float pulse=sin(u*.011-t*1.4+sin(v*.013));
+float gust=.7+.19*pulse+.11*sin(u*.025-t*2.1);
+float arc=sin(u*.025-t*2.4+sin(v*.018)*.8);
+float2 sway=axis*(.36+.55*arc+.48*pulse)+ortho*(.18*sin(t*1.72+v*.031));
+float height=saturate(LocalPoint.z/HEIGHT);
+float bend=height*height;
+float3 delta=float3(sway*gust*bend*FLEX,-bend*gust*abs(arc)*FLEX*.17);
+#if FLOAT_PAD
+    delta=float3(arc*1.7*axis,.67+.56*sin(u*.044-t*2.4+v*.022));
+#endif
+#if PRESS
+    float3 samples[6]={Bend0.xyz,Bend1.xyz,Bend2.xyz,Bend3.xyz,Bend4.xyz,Bend5.xyz};
+    float amount=0;
+    float2 away=0;
+    [unroll] for (int i=0; i<6;i++)
+    {
+        float2 d=Place.xy-samples[i].xy;
+        float weight=samples[i].z*saturate(1-dot(d,d)/1156.);
+        away+=d*weight;
+        amount=max(amount,weight);
+    }
+    float2 dir=away*rsqrt(max(9.,dot(away,away)));
+    delta+=float3(dir*PUSH,-PUSH*.82)*amount*bend;
+#endif
+return delta;

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "previewOnly": true,
+  "goods": [
+    {
+      "itemKey": "bread",
+      "name": "普通面包",
+      "buyPrice": 5,
+      "sellPrice": null,
+      "iconCell": 0
+    },
+    {
+      "itemKey": "brioche",
+      "name": "高级面包",
+      "buyPrice": 10,
+      "sellPrice": null,
+      "iconCell": 1
+    },
+    {
+      "itemKey": "fish",
+      "name": "鲜鱼",
+      "buyPrice": null,
+      "sellPrice": 5,
+      "iconCell": 2
+    },
+    {
+      "itemKey": "wheat",
+      "name": "小麦",
+      "buyPrice": null,
+      "sellPrice": 5,
+      "iconCell": 3
+    }
+  ]
+}

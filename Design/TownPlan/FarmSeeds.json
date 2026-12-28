@@ -1,0 +1,12 @@
+{
+  "seeds": {
+    "wheat": {
+      "name": "小麦种子",
+      "stages": {
+        "sowing": { "name": "播种中", "model": "WheatSown" },
+        "growing": { "name": "生长中", "model": "WheatYoung" },
+        "maturing": { "name": "成熟中", "model": "WheatGold" }
+      }
+    }
+  }
+}

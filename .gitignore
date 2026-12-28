@@ -1,4 +1,6 @@
 # UE 本地生成文件
+__pycache__/
+*.pyc
 Binaries/
 DerivedDataCache/
 Intermediate/
