@@ -1,0 +1,9 @@
+{
+  "Agents": [
+    { "SpawnKey": "resident_001", "Model": "Mock/Meal", "Enabled": false, "Persona": "阿福。重视周转与利润，留足采购资金。" },
+    { "SpawnKey": "resident_002", "Model": "Mock/Meal", "Enabled": false, "Persona": "小满。勤劳谨慎，优先吃饱，再靠种麦储蓄。" },
+    { "SpawnKey": "resident_003", "Model": "Mock/FishFirst", "Enabled": false, "Persona": "阿海。务实随和，偏爱捕鱼，有鲜鱼时优先出售。" },
+    { "SpawnKey": "resident_004", "Model": "Mock/Meal", "Enabled": false, "Persona": "老周。节俭，愿意比较价格，保留余粮。" },
+    { "SpawnKey": "resident_005", "Model": "Mock/Meal", "Enabled": false, "Persona": "阿七。偏爱冒险，重视快速获得收益。" }
+  ]
+}

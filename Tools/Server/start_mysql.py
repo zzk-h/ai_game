@@ -88,12 +88,13 @@ def main():
         cur.execute("CREATE USER IF NOT EXISTS 'town_game'@'127.0.0.1' IDENTIFIED BY %s", (app_key,))
         cur.execute("GRANT SELECT, UPDATE ON aitown.merchants TO 'town_game'@'127.0.0.1'")
         cur.execute("GRANT SELECT, INSERT ON aitown.robberies TO 'town_game'@'127.0.0.1'")
+        from residents import migrate
+        migrate(db)
         if occupied:
-            print("Verified local instance and updated player schema.")
+            print("Verified local instance and resident schema.")
             return
-        cur.execute("GRANT SELECT, INSERT, UPDATE ON aitown.players TO 'town_game'@'127.0.0.1'")
-    with pymysql.connect(**opts, user="town_game", password=app_key, database="aitown") as db, db.cursor() as cur:
-        cur.execute("SELECT COUNT(*) FROM players")
+    with pymysql.connect(**opts, user="town_game", password=app_key, database="aitown_s1") as db, db.cursor() as cur:
+        cur.execute("SELECT COUNT(*) FROM accounts")
         print(f"MySQL ready on {HOST}:{PORT}, players={cur.fetchone()[0]}, pid={proc.pid}")
 
 

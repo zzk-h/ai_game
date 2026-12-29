@@ -1,0 +1,38 @@
+CREATE TABLE IF NOT EXISTS characters (
+ character_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ name VARCHAR(12) NOT NULL, control_type TINYINT NOT NULL CHECK(control_type IN (0,1)),
+ profession TINYINT NOT NULL CHECK(profession BETWEEN 0 AND 4),
+ strength TINYINT NOT NULL CHECK(strength BETWEEN 1 AND 19), skill TINYINT NOT NULL,
+ hearts TINYINT NOT NULL CHECK(hearts BETWEEN 0 AND 3),
+ stamina TINYINT NOT NULL CHECK(stamina BETWEEN 0 AND 5),
+ coins INT NOT NULL CHECK(coins>=0), inventory JSON NOT NULL, meals JSON,
+ arrested TINYINT NOT NULL DEFAULT 0, crimes INT NOT NULL DEFAULT 0, safe_until BIGINT NOT NULL DEFAULT 0,
+ pos_x DOUBLE, pos_y DOUBLE, pos_z DOUBLE, yaw DOUBLE,
+ revision BIGINT NOT NULL DEFAULT 1 CHECK(revision>0),
+ updated_at TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+ CHECK(strength+skill=20), CHECK(JSON_TYPE(inventory)='ARRAY' AND JSON_LENGTH(inventory)<=8)
+) ENGINE=InnoDB AUTO_INCREMENT=10001;
+CREATE TABLE IF NOT EXISTS accounts (
+ account_id BIGINT PRIMARY KEY AUTO_INCREMENT, login_key VARBINARY(64) NOT NULL UNIQUE,
+ pin_salt CHAR(32) CHARACTER SET ascii NOT NULL, pin_verifier CHAR(64) CHARACTER SET ascii NOT NULL,
+ character_id BIGINT NOT NULL UNIQUE, FOREIGN KEY(character_id) REFERENCES characters(character_id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS npc_spawns (
+ spawn_key VARCHAR(48) CHARACTER SET ascii PRIMARY KEY, character_id BIGINT NOT NULL UNIQUE,
+ FOREIGN KEY(character_id) REFERENCES characters(character_id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS town_market (
+ id INT PRIMARY KEY, board VARCHAR(160) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS merchant_orders (
+ character_id BIGINT PRIMARY KEY, delivery VARCHAR(96) NOT NULL,
+ FOREIGN KEY(character_id) REFERENCES characters(character_id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS robberies (
+ battle_id CHAR(32) CHARACTER SET ascii PRIMARY KEY,
+ attacker_id BIGINT NOT NULL, target_id BIGINT NOT NULL, won TINYINT NOT NULL,
+ coins INT NOT NULL, wheat INT NOT NULL, fish INT NOT NULL,
+ created_at TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP(3),
+ FOREIGN KEY(attacker_id) REFERENCES characters(character_id), FOREIGN KEY(target_id) REFERENCES characters(character_id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS migration_state (source_name VARCHAR(64) PRIMARY KEY, completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;

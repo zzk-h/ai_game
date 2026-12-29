@@ -44,8 +44,8 @@ NPC 创建和销毁规则后续另行讨论。
 ### 本地存储与验收
 
 - Windows 开发环境需要 MySQL 8.4 的头文件、导入库和运行库。非默认安装目录通过 `AITOWN_MYSQL_HOME` 指定，编译及启动专服时保持一致。准备好 Python 和 PyMySQL 后在项目根执行 `python Tools/Server/start_mysql.py`。此[脚本](../../../Tools/Server/start_mysql.py)在本机 13308 端口启动独立实例，首次创建[数据表](../../../Tools/Server/schema.sql)。电脑重启后需再次执行。数据及访问凭据仅在忽略目录 PrivateLocal 内，需一并保留，不能随项目发布。
-- [存储层](../../../Source/AITown/TownStore.cpp)在注册时生成随机盐，保存测试码的派生值。游戏数据库用户只对玩家表有查询、新增、更新权限。当前沿用四位测试码，供本机开发验证。未配置存储或读取失败时拒绝进入，不发放默认档案。
-- [个人资料](../../../Source/AITown/TownProfile.cpp)的背包暂用 8 格，每格最多 99 件。开启本机 GM 后按 F2。输入 `coins 7`、`wheat 101`、`fish 4`、`wheat -3`、`hp 2`、`power 13` 依次修改当前角色。前三类接受增减量，后两类设置目标值。每步等到保存成功。按 B 核对背包，退出再登录后检查数据。开发测试指令 `Automation RunTests AITown.Server` 覆盖时钟与[档案规则](../../../Source/AITown/Tests/TownProfileTest.cpp)。
+- [存储层](../../../Source/AITown/Server/Persistence/TownStore.cpp)在注册时生成随机盐，保存测试码的派生值。游戏数据库用户只对玩家表有查询、新增、更新权限。当前沿用四位测试码，供本机开发验证。未配置存储或读取失败时拒绝进入，不发放默认档案。
+- [个人资料](../../../Source/AITown/Shared/Data/TownProfile.cpp)的背包暂用 8 格，每格最多 99 件。开启本机 GM 后按 F2。输入 `coins 7`、`wheat 101`、`fish 4`、`wheat -3`、`hp 2`、`power 13` 依次修改当前角色。前三类接受增减量，后两类设置目标值。每步等到保存成功。按 B 核对背包，退出再登录后检查数据。开发测试指令 `Automation RunTests AITown.Server` 覆盖时钟与[档案规则](../../../Source/AITown/Tests/Server/TownProfileTest.cpp)。
 
 ### 体力与每日恢复
 
@@ -59,7 +59,7 @@ NPC 创建和销毁规则后续另行讨论。
 
 ## 农田第一轮交互
 
-用 `/Game/AITown/Maps/Crops_Breeze_Paved_Avenue_L_ToyTown_Meadow_v4?game=/Script/AITown.TownGameModeBase` 启动专服。保留原有 Breeze 地图和项目默认入口。[农田分区工具](../../../Tools/Unreal/farm_beds.py)从 Breeze 图复制新关卡，沿相邻作物点分配地块，避免同一块田跨过道路。脚本只在做地图时运行。时长、距离、体力和产量集中在 [TownFarm.h](../../../Source/AITown/TownFarm.h)，修改后重编两端。
+用 `/Game/AITown/Maps/Crops_Breeze_Paved_Avenue_L_ToyTown_Meadow_v4?game=/Script/AITown.TownGameModeBase` 启动专服。保留原有 Breeze 地图和项目默认入口。[农田分区工具](../../../Tools/Unreal/farm_beds.py)从 Breeze 图复制新关卡，沿相邻作物点分配地块，避免同一块田跨过道路。脚本只在做地图时运行。时长、距离、体力和产量集中在 [TownFarm.h](../../../Source/AITown/Shared/World/TownFarm.h)，修改后重编两端。
 
 在新版湖区地图上按 FarmPlanting 和 Plot 标签识别 22 块田。每次开服均为空地，原地图种植预览只提供作物根部位置。走近田垄时点击「种植」或按 E，专服核对距离、体力与占用。种植期间停止行走，角色循环弯腰播种，头顶显示进度。10 秒为正常速度下的服务器运行时间，不受 GM 游戏日历倍速影响。未完成就断线释放地块，完成时扣 1 点体力，保存成功后开始生长。
 
@@ -73,7 +73,7 @@ NPC 创建和销毁规则后续另行讨论。
 
 复验时用农田同一张 Crops 地图。靠近岸上的可用网位，观察头顶鱼形进度条与手部动作。网落水后看红白浮漂和水纹，完成时核对体力。按 F2 输入 `speed 5` 可加快等待，收获前恢复 `speed 1`。按 B 核对鲜鱼。收获后网位释放。网位和农田均随本次世界结束清空。
 
-时间和距离配置在 [TownFarm.h](../../../Source/AITown/TownFarm.h) 的 `CastSeconds`、`FishingMinutes`、`ShoreReach`。地图改动后，用[岸线分区工具](../../../Tools/Design/fishing_sites.py)从最新障碍数据生成网位并重编两端。动作资源来自 [sow_clip.py](../../../Tools/Blender/sow_clip.py) 和其 `--cast` 模式。农民、商人的空手版用 [residents.py](../../../Tools/Blender/residents.py) 的 `--working` 模式生成。运行[渔具生成脚本](../../../Tools/Blender/fishing_props.py)后用 [UE 导入脚本](../../../Tools/Unreal/import_fishing.py) 添加缺失资源。
+时间和距离配置在 [TownFarm.h](../../../Source/AITown/Shared/World/TownFarm.h) 的 `CastSeconds`、`FishingMinutes`、`ShoreReach`。地图改动后，用[岸线分区工具](../../../Tools/Design/fishing_sites.py)从最新障碍数据生成网位并重编两端。动作资源来自 [sow_clip.py](../../../Tools/Blender/sow_clip.py) 和其 `--cast` 模式。农民、商人的空手版用 [residents.py](../../../Tools/Blender/residents.py) 的 `--working` 模式生成。运行[渔具生成脚本](../../../Tools/Blender/fishing_props.py)后用 [UE 导入脚本](../../../Tools/Unreal/import_fishing.py) 添加缺失资源。
 
 ## 小镇世界时钟
 
@@ -88,5 +88,5 @@ NPC 创建和销毁规则后续另行讨论。
 ### 复验方式
 
 - 在 `Breeze_Paved_Avenue_L_ToyTown_Meadow_v4?game=/Script/AITown.TownGameModeBase` 开发服使用 `-TownGM`。进入小镇后点左下角 GM 或按 F2。输入 `time 23:59` 后以正常速度观察下一分钟。可用 `speed 0` 暂停，`speed 1` 恢复，另支持 5 倍与 10 倍。服务器只接受上述时间指令。
-- [时钟自动化测试](../../../Source/AITown/Tests/TownClockTest.cpp)用 `Automation RunTests AITown.Server.Clock` 检查长帧、重复推进、跨日、暂停和恢复。开发测试服另加 `-TownTestClock` 后从第 1 天 23:30 开始，本机测试客户端带 `-TownTestWatch -TownTestClock` 在午夜前进镇，自动拍摄跨日与四时段画面并退出。只用于临时测试服。
-- [主循环](../../../Source/AITown/TownGameModeBase.cpp)通过 [FTownClock](../../../Source/AITown/TownClock.h) 计算应走到的分钟。以后吃饭等规则可以监听 `OnTownMinute`。[GameState](../../../Source/AITown/TownGameState.h) 提供当前分钟和速度，客户端 [光照](../../../Source/AITown/TownDaylight.cpp) 与 [界面](../../../Source/AITown/TownPlayUI.cpp) 共用它。
+- [时钟自动化测试](../../../Source/AITown/Tests/Server/TownClockTest.cpp)用 `Automation RunTests AITown.Server.Clock` 检查长帧、重复推进、跨日、暂停和恢复。开发测试服另加 `-TownTestClock` 后从第 1 天 23:30 开始，本机测试客户端带 `-TownTestWatch -TownTestClock` 在午夜前进镇，自动拍摄跨日与四时段画面并退出。只用于临时测试服。
+- [主循环](../../../Source/AITown/Server/Core/TownGameModeBase.cpp)通过 [FTownClock](../../../Source/AITown/Shared/World/TownClock.h) 计算应走到的分钟。以后吃饭等规则可以监听 `OnTownMinute`。[GameState](../../../Source/AITown/Shared/Network/TownGameState.h) 提供当前分钟和速度，客户端 [光照](../../../Source/AITown/Client/Environment/TownDaylight.cpp) 与 [界面](../../../Source/AITown/Client/UI/TownPlayUI.cpp) 共用它。

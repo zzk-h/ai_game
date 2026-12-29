@@ -7,9 +7,11 @@ public class AITown : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		PrivateIncludePaths.Add(ModuleDirectory);
+
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput" });
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore", "RHI", "Json", "ImageCore" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore", "RHI", "Json", "ImageCore", "HTTP" });
 
 		string MySql = System.Environment.GetEnvironmentVariable("AITOWN_MYSQL_HOME") ?? @"C:\Program Files\MySQL\MySQL Server 8.4";
 		bool EnableStore = Target.Platform == UnrealTargetPlatform.Win64 && Target.Type != TargetType.Client

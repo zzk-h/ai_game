@@ -1,0 +1,44 @@
+{
+  "Residents": [
+    {
+      "SpawnKey": "resident_001",
+      "Name": "阿福",
+      "Profession": 2,
+      "X": -83.119,
+      "Y": 288.494,
+      "Yaw": 54
+    },
+    {
+      "SpawnKey": "resident_002",
+      "Name": "小满",
+      "Profession": 0,
+      "X": 795,
+      "Y": -2100,
+      "Yaw": 54
+    },
+    {
+      "SpawnKey": "resident_003",
+      "Name": "阿海",
+      "Profession": 1,
+      "X": -1692,
+      "Y": 684,
+      "Yaw": 54
+    },
+    {
+      "SpawnKey": "resident_004",
+      "Name": "老周",
+      "Profession": 3,
+      "X": 0,
+      "Y": -700,
+      "Yaw": 54
+    },
+    {
+      "SpawnKey": "resident_005",
+      "Name": "阿七",
+      "Profession": 4,
+      "X": 2412,
+      "Y": 576,
+      "Yaw": 54
+    }
+  ]
+}
