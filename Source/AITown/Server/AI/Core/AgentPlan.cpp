@@ -30,17 +30,22 @@ namespace AgentCore
 		return true;
 	}
 
-	bool FAgentPlan::ParseImmediate(const FString& Json,const TArray<FActionDefinition>& Catalog,FStep& Out)
+	bool FAgentPlan::ParseImmediate(const FString& Json,const TArray<FActionDefinition>& Catalog,FStep& Out,
+	                                FString* PublicReason)
 	{
+		if (PublicReason) PublicReason->Reset();
 		TSharedPtr<FJsonObject> Obj;
 		const TSharedPtr<FJsonObject>* Args=nullptr;
-		FString Name;
+		FString Name,Reason;
 		if (Json.IsEmpty() || Json.Len()>1024 || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Obj)
-			|| !Obj || Obj->Values.Num()!=2 || !ReadText(*Obj,TEXT("action"),Name)
+			|| !Obj || !ReadText(*Obj,TEXT("action"),Name)
 			|| !Obj->TryGetObjectField(TEXT("params"),Args)) return false;
+		// Keep explanations out of the action, memory and authoritative parameters.
+		if (Obj->Values.Num()!=2 && (Obj->Values.Num()!=3 || !ReadText(*Obj,TEXT("reason"),Reason))) return false;
 		const auto* Def=Catalog.FindByPredicate([&](const FActionDefinition& D){return D.Name==Name;});
 		if (!Def || !Matches(**Args,*Def)) return false;
 		Out={Name,*Args,false};
+		if (PublicReason) *PublicReason=MoveTemp(Reason);
 		return true;
 	}
 
@@ -75,6 +80,15 @@ namespace AgentCore
 		return true;
 	}
 
+	TSharedRef<FJsonObject> FStep::ToJson() const
+	{
+		auto Data=MakeShared<FJsonObject>();
+		Data->SetStringField(TEXT("action"),Action);
+		Data->SetObjectField(TEXT("params"),Params);
+		if (bReconsiderAfter) Data->SetBoolField(TEXT("reconsiderAfter"),true);
+		return Data;
+	}
+
 	void FAgentMemory::Remember(int64 Minute, const FString& Detail)
 	{
 		if (History.Num()>=32) History.RemoveAt(0,1,EAllowShrinking::No);
@@ -90,7 +104,8 @@ namespace AgentCore
 		Root->SetObjectField(TEXT("environment"),Environment);
 		Root->SetStringField(TEXT("trigger"),Trigger);
 		Root->SetStringField(TEXT("feedback"),Feedback);
-		Root->SetStringField(TEXT("currentGoal"),Current.Goal);
+		Root->SetStringField(TEXT("currentGoal"),Failure ? Failure->GetObjectField(TEXT("originalPlan"))->GetStringField(TEXT("goal")) : Current.Goal);
+		if (Failure) Root->SetObjectField(TEXT("failure"),Failure);
 		TArray<TSharedPtr<FJsonValue>> Past, Remaining;
 		for (const auto& E : History)
 		{
@@ -122,7 +137,7 @@ namespace AgentCore
 		}
 		Root->SetObjectField(TEXT("capabilities"),Definitions);
 		Root->SetStringField(TEXT("decision"),bImmediate ? TEXT("immediate") : TEXT("plan"));
-		Root->SetStringField(TEXT("format"),bImmediate ? TEXT("One JSON object {action:string,params:object}. The plan is suspended.") :
+		Root->SetStringField(TEXT("format"),bImmediate ? TEXT("One JSON object {action:string,params:object,reason?:string}. The plan is suspended.") :
 			TEXT("JSON {goal:string,summary:string,actions:[{action:string,params:object,reconsiderAfter?:bool}]}, 0..8 steps. Only last step may request reconsideration. remaining is pending, not history."));
 		FString Text;
 		FJsonSerializer::Serialize(Root,TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&Text));

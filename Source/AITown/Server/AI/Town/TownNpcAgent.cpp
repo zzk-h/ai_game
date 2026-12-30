@@ -9,15 +9,19 @@ namespace TownAgent
 	{
 		const auto& Meals=R.Survival.MealRules;
 		return FString::Printf(TEXT("每日第 %d、%d、%d 分钟开餐，零点后至早餐前禁食。每餐一次。启用漏餐处罚时连漏三餐死亡。"
-			"播种或撒网耗一点体力，60 游戏分钟后可收获。site=-1 指本轮实际分配的地块。"
-			"可在商店卖麦或鱼、买普通面包。居民收购需询价，每次还价后重新判断，最多两轮，确认后才到账。路程由服务端处理。"
-			"优先完成当前餐次，已吃或未开餐就空计划。缺钱时先卖现有货，有对应收购意愿优先询价，其次商店。"
-			"有货时不要重复生产。无货时优先利用自有田网，必要时生产、等待、收获。"
-			"Inquire 是完整的居民出售步骤，内部自动进入即时议价并成交。Sell 仅用于向商店出售。"
-			"同一份商品只能选一种出售方式，严禁在 Inquire 后再 Sell 同一份货。出售之后的买饭和进食仍应列入原计划。"
-			"议价时用本人的有效报价，offer 是当前单价，limit 是可卖数量，locked 大于零时只能按锁定数量接受或放弃。"
-			"报价不低于商店散卖价时争取成交，不要为无谓还价丢单。"),
-			Meals.Breakfast,Meals.Lunch,Meals.Dinner);
+			"fed 表示本餐已吃，survival 表示启用漏餐处罚，missed 是连续漏餐数。"
+			"hearts 是生命，power 是当前力量，skill 是当前技巧，stamina 是剩余体力。"
+			"canPlant、canFish 分别表示当前是否满足空地、体力和背包空间条件。"
+			"播种和撒网各耗 %d 点体力，均无需背包材料，分别在 %lld、%lld 游戏分钟后可收获。"
+			"site=-1 指本轮实际分配的地块。"
+			"本轮行动仅在餐次开放且尚未进食时可执行。移动由服务端处理，每步执行时校验当前库存和余额。"
+			"coins 是金币余额，wheat、fish、bread、brioche 是小麦、鲜鱼、普通面包、高级面包的库存，breadRoom 是还能装下的普通面包数量。"
+			"sellWheat、sellFish 是商店收购单价，buyBread 是商店出售普通面包的单价。"
+			"buyers 列出收购居民的编号 buyer、姓名 name 和物品 item。询价收到报价时原计划暂停，quote.buyer 是报价人编号。"
+			"offer 是当前单价，limit 是可卖数量。最多还价两轮，买家可更新报价、锁价或拒绝。"
+			"locked 大于零时只能按锁定数量接受或放弃。询价、还价和放弃均不转移资产。"
+			"成交金额为单价乘数量。卖出时减库存、加金币，买入时加库存、减金币。"),
+			Meals.Breakfast,Meals.Lunch,Meals.Dinner,TownFarm::StaminaCost,TownFarm::GrowMinutes,TownFarm::FishingMinutes);
 	}
 
 	static uint8 Goods(const AgentCore::FStep& Step)
@@ -113,8 +117,8 @@ const TArray<AgentCore::FActionDefinition>& FTownNpcAgent::GetActionDefinitions(
 		{TEXT("Fish"),TEXT("自动选空捕鱼点撒网"),{}},
 		{TEXT("WaitUntilReady"),TEXT("等待本人指定地块成熟"),{Goods,Site}},
 		{TEXT("Harvest"),TEXT("前往本人指定地块收获"),{Goods,Site}},
-		{TEXT("Inquire"),TEXT("向 buyers 中对应 buyer 编号的居民出售物资，含询价、议价和收款。成功即扣货，后面直接买饭"),{Goods,{TEXT("buyer"),{},1,MAX_int32}}},
-		{TEXT("Sell"),TEXT("直接向商店散卖已有物资，不能重复出售交给居民的货物"),{{TEXT("item"),{TEXT("Wheat"),TEXT("Fish")}},Count}},
+		{TEXT("Inquire"),TEXT("向 buyers 中对应 buyer 编号的居民询价出售物资，报价由即时动作处理"),{Goods,{TEXT("buyer"),{},1,MAX_int32}}},
+		{TEXT("Sell"),TEXT("向商店按标价出售指定数量的物资"),{{TEXT("item"),{TEXT("Wheat"),TEXT("Fish")}},Count}},
 		{TEXT("BuyFood"),TEXT("前往商店购买普通面包"),{Bread,Count}},
 		{TEXT("Eat"),TEXT("当前餐次吃一份普通面包"),{Bread}}
 	};
@@ -168,7 +172,7 @@ TSharedPtr<FJsonObject> FTownNpcAgent::CollectEnvironment() const
 	Env->SetNumberField(TEXT("sellFish"),Prices.Price(false,TownFarm::Fish));
 	Env->SetNumberField(TEXT("buyBread"),Prices.Price(true,TownMeals::Bread));
 	TArray<TSharedPtr<FJsonValue>> Owned, Nearby, Buyers;
-	// Advertise interest only. Prices, reservation limits and the buyer's purse remain private.
+	// Public NPC identity and interest only. Reservation limits and balances stay private.
 	for (int64 OtherId : R.NPCs.Ids)
 	{
 		const auto* B=R.NPCs.Find(OtherId);
@@ -178,6 +182,7 @@ TSharedPtr<FJsonObject> FTownNpcAgent::CollectEnvironment() const
 			if (!InterestedBuyer(B->Instance(),Item)) continue;
 			auto Entry=MakeShared<FJsonObject>();
 			Entry->SetNumberField(TEXT("buyer"),B->Instance());
+			Entry->SetStringField(TEXT("name"),B->DisplayName());
 			Entry->SetStringField(TEXT("item"),Item==TownFarm::Wheat ? TEXT("Wheat") : TEXT("Fish"));
 			Buyers.Add(MakeShared<FJsonValueObject>(Entry));
 		}
@@ -187,6 +192,7 @@ TSharedPtr<FJsonObject> FTownNpcAgent::CollectEnvironment() const
 	{
 		const auto& Q=R.Trade.Sessions.FindChecked(Instance).Talk.Bid;
 		auto Quote=MakeShared<FJsonObject>();
+		Quote->SetNumberField(TEXT("buyer"),Buyer);
 		Quote->SetStringField(TEXT("item"),Q.Item==TownFarm::Wheat ? TEXT("Wheat") : TEXT("Fish"));
 		Quote->SetNumberField(TEXT("offer"),Q.Offer);
 		Quote->SetNumberField(TEXT("rounds"),Q.Rounds);
@@ -252,7 +258,8 @@ FString FTownNpcAgent::ValidateAction(const AgentCore::FStep& Step) const
 	if (Step.Action==TEXT("Plant") || Step.Action==TEXT("Fish"))
 	{
 		const uint8 Item=Step.Action==TEXT("Plant") ? TownFarm::Wheat : TownFarm::Fish;
-		if (Profile.Stamina<TownFarm::StaminaCost || !Profile.RoomFor(Item)) return TEXT("体力或背包空间不足");
+		if (Profile.Stamina<TownFarm::StaminaCost) return TEXT("体力不足");
+		if (!Profile.RoomFor(Item)) return TEXT("背包空间不足");
 		return {};
 	}
 	if (Step.Action==TEXT("WaitUntilReady") || Step.Action==TEXT("Harvest"))
@@ -265,15 +272,15 @@ FString FTownNpcAgent::ValidateAction(const AgentCore::FStep& Step) const
 		if (Plot.Owner!=Id || Beds[I].bFishing!=(Item==TownFarm::Fish) ||
 			(Plot.State.Stage!=ETownSiteStage::Waiting && Plot.State.Stage!=ETownSiteStage::Ready) ||
 			(I==LastSite && LastReady!=Plot.State.ReadyMinute)) return TEXT("地块或归属已变化");
-		if (Step.Action==TEXT("Harvest") && (Plot.State.Stage!=ETownSiteStage::Ready || !Profile.RoomFor(Item)))
-			return TEXT("尚未成熟或背包已满");
+		if (Step.Action==TEXT("Harvest") && Plot.State.Stage!=ETownSiteStage::Ready) return TEXT("尚未成熟");
+		if (Step.Action==TEXT("Harvest") && !Profile.RoomFor(Item)) return TEXT("背包空间不足");
 		return {};
 	}
 	if (Step.Action==TEXT("Inquire"))
 	{
 		const auto Item=TownAgent::Goods(Step);
-		if (!Profile.CountItem(Item) || !InterestedBuyer(Step.Params->GetIntegerField(TEXT("buyer")),Item))
-			return TEXT("物资或收购意愿已变化");
+		if (!Profile.CountItem(Item)) return TEXT("没有该物资");
+		if (!InterestedBuyer(Step.Params->GetIntegerField(TEXT("buyer")),Item)) return TEXT("收购居民不可用");
 		return {};
 	}
 	if (Step.Action==TEXT("Eat"))
@@ -319,6 +326,15 @@ int64 FTownNpcAgent::ExecuteAction(const AgentCore::FStep& Step)
 	if (Step.Action==TEXT("BuyFood")) return R.Actions.BuyFood(*A,TownMeals::Bread,Count);
 	if (Step.Action==TEXT("Sell")) return R.Actions.Sell(*A,TownAgent::Goods(Step),Count,false);
 	return 0;
+}
+
+FString FTownNpcAgent::DispatchFailure(const AgentCore::FStep& Step) const
+{
+	if (!Actor()) return TEXT("角色已离场");
+	if (Step.Action==TEXT("WaitUntilReady")) return TEXT("等待请求未接取，角色或地块不可用");
+	if (Responding()) return TEXT("报价答复未接取，角色或报价不可用");
+	// Production requests and orders record their synchronous rejection before returning zero.
+	return R.Actions.Describe(Id);
 }
 
 bool FTownNpcAgent::NeedsPlan() const

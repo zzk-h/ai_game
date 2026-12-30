@@ -50,7 +50,8 @@ struct FTownEntryTest
 				PC.Submit();
 			});
 			if (!bResume) Later(2.f, [&PC] { if (!PC.bRegistration && !PC.bPending) PC.Submit(); });
-			if (FParse::Param(FCommandLine::Get(),TEXT("TownAgentPanelQA")) && PC.GetWorld()->URL.Port==17893) return;
+			if ((FParse::Param(FCommandLine::Get(),TEXT("TownAgentPanelQA")) ||
+				FParse::Param(FCommandLine::Get(),TEXT("TownDialogueQA"))) && PC.GetWorld()->URL.Port==17893) return;
 			if (FParse::Param(FCommandLine::Get(),TEXT("TownRaidQA")) && PC.GetWorld()->URL.Port==17893)
 			{
 				auto Do=[&](float At,int32 I,const TCHAR* Pattern){

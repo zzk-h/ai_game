@@ -15,6 +15,7 @@ void ATownNpcPawn::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(ATownNpcPawn, PublicName);
+	DOREPLIFETIME(ATownNpcPawn, DialogueMode);
 	DOREPLIFETIME(ATownNpcPawn, bUnavailable);
 	DOREPLIFETIME(ATownNpcPawn, TradingLine);
 	DOREPLIFETIME(ATownNpcPawn, TradingUntil);

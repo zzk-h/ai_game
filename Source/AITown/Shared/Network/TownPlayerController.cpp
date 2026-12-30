@@ -178,6 +178,7 @@ void ATownPlayerController::Interact()
 
 void ATownPlayerController::CloseShop()
 {
+	if (bTalkOpen) { CloseDialogue(); return; }
 	CloseBarter();
 	DismissRobbery();
 	CloseTownMap();
@@ -253,6 +254,7 @@ void ATownPlayerController::PlayerTick(float DeltaTime)
 	Super::PlayerTick(DeltaTime);
 	if (!IsLocalController() || !GetWorld()->GetGameViewport()) return;
 	if (Breeze) Breeze->Tick(*this, DeltaTime);
+	if (bTalkOpen && (Dead() || IsDueling() || RobModal() || !TalkTarget.IsValid())) CloseDialogue();
 	if (Daylight) Daylight->Tick(*GetWorld(), DeltaTime);
 #if WITH_DEV_AUTOMATION_TESTS
 	if (WeatherTest) WeatherTest->Tick(*this);

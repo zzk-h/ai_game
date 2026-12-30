@@ -1,4 +1,6 @@
 #include "Server/AI/Model/DeepSeekProvider.h"
+#include "Server/AI/Core/AgentTrace.h"
+#include "Misc/Guid.h"
 #include "HttpModule.h"
 #include "Interfaces/IHttpRequest.h"
 #include "Interfaces/IHttpResponse.h"
@@ -11,6 +13,23 @@
 
 namespace AgentCore
 {
+	// Save only the exact chat JSON, never the request handle, headers or response.
+	// The random file ID disambiguates tickets reused by different worlds.
+	static void CapturePrompt(uint64 Id,const FString& Body,bool Local)
+	{
+		if (!Audit::Enabled() || !FParse::Param(FCommandLine::Get(),TEXT("TownAgentPrompts"))) return;
+		const FString Folder=FPaths::ProjectLogDir()/TEXT("AgentPrompts");
+		const FString File=FGuid::NewGuid().ToString(EGuidFormats::Digits)+TEXT(".json");
+		if (!IFileManager::Get().MakeDirectory(*Folder,true) ||
+		    !FFileHelper::SaveStringToFile(Body,*(Folder/File),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
+		{
+			UE_LOG(LogTemp,Warning,TEXT("[AgentPrompt] ticket=%llu capture failed"),Id);
+			return;
+		}
+		UE_LOG(LogTemp,Display,TEXT("[AgentPrompt] ticket=%llu source=%s file=%s"),
+		       Id,Local ? TEXT("Loopback") : TEXT("DeepSeek"),*File);
+	}
+
 	// Neither delegate references the provider, a world, an agent or a pawn.
 	struct FDeepSeekBuffer
 	{
@@ -51,7 +70,7 @@ namespace AgentCore
 #endif
 		}
 
-		FString Begin(uint64 Id,const FString& Body,float Timeout) override
+		FString Begin(uint64 Id,const FString& Body,float Timeout,bool bPrivate) override
 		{
 			if (!IsRunningDedicatedServer()) return TEXT("server-only");
 			FString Key;
@@ -96,6 +115,7 @@ namespace AgentCore
 			});
 			if (!Request->ProcessRequest()) return TEXT("http-start");
 			Pending.Add(Id,FActive{Request,Buffer});
+			if (!bPrivate) CapturePrompt(Id,Body,Local);
 			return {};
 		}
 

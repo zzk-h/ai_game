@@ -31,6 +31,7 @@ protected:
 	bool NeedsPlan() const override;
 	FString ValidateAction(const AgentCore::FStep& Step) const override;
 	int64 ExecuteAction(const AgentCore::FStep& Step) override;
+	FString DispatchFailure(const AgentCore::FStep& Step) const override;
 	void CancelAction(int64 Serial) override;
 	int64 ContextKey() const override;
 	FString InvalidationReason() const override;

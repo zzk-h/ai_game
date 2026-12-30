@@ -36,7 +36,8 @@ namespace TownPlay
 			[SNew(SButton).ButtonStyle(I==2?&Danger:&Action).ContentPadding(0).HAlign(HAlign_Center).VAlign(VAlign_Center)
 				.Visibility_Lambda([this,I]{
 					return Player.IsValid() && Player->Nearby.IsValid() && !Player->RobLocked() &&
-						(I==2 || (Town() && Town()->Duel().Merchant.Get()==Player->Nearby.Get() && Player->NearMerchant()))?EVisibility::Visible:EVisibility::Collapsed;
+						(I==2 || (I==0 && Player->Nearby->DialogueMode) ||
+						 (Town() && Town()->Duel().Merchant.Get()==Player->Nearby.Get() && Player->NearMerchant()))?EVisibility::Visible:EVisibility::Collapsed;
 				}).OnClicked_Lambda([this,I]{if(Player.IsValid()) Player->PickNPC(I);return FReply::Handled();})
 				[Text(I==0?TEXT("对话"):I==1?TEXT("交易"):TEXT("抢劫"),14,I==2?Ivory:Pine)]];
 		}

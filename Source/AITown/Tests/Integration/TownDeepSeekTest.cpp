@@ -17,6 +17,7 @@ namespace TownDeepSeekQA
 		TWeakPtr<FTownServerRuntime,ESPMode::ThreadSafe> Weak;
 		FString Expected;
 		const bool Panel=FParse::Param(FCommandLine::Get(),TEXT("TownAgentPanelQA"));
+		const bool Recovery=FParse::Param(FCommandLine::Get(),TEXT("TownAgentRecoveryQA"));
 		bool ClockHeld=false,WaitForCapture=false;
 		TWeakObjectPtr<ATownPlayerController> Observer;
 		TSet<int64> Seen;
@@ -129,16 +130,27 @@ namespace TownDeepSeekQA
 				if (!Read.IsReady()) return false;
 				const auto Rows=Read.Get();
 				const int32 Requests=Agent.RequestCount()-Start;
-				const int32 Price=A->Stats().Coins+2;
+				const int32 Price=Receipts.Contains(E::Accept) ? 20-B->Stats().Coins : 0;
 				const int32 Accept=Receipts.Find(E::Accept);
 				bool Ordered=Receipts.Num()>=4 && Receipts[0]==E::Inquire && Accept==Receipts.Num()-3 &&
 					Receipts.Last(1)==E::BuyFood && Receipts.Last()==E::Eat;
 				for (int32 I=1;I<Accept;++I) Ordered&=Receipts[I]==E::CounterOffer;
-				const bool Valid=CorrectSource && Ordered && Requests==Accept+1 && Requests>=2 && Requests<=4;
-				const bool Stored=Rows.Num()==2 && Price>=6 && Price<=8 && Rows[0].Profile.Meals.Fed==Meal &&
-					Rows[0].Profile.Bag.IsEmpty() && Rows[0].Profile.Coins==Price-2 &&
+				bool Valid=CorrectSource && Ordered && Requests==Accept+1 && Requests>=2 && Requests<=4;
+				bool Stored=Rows.Num()==2 && Price>=6 && Price<=8 && Rows[0].Profile.Meals.Fed==Meal &&
+					Rows[0].Profile.Bag.IsEmpty() && Rows[0].Profile.Coins==Price-2 && A->Stats().Coins==Price-2 &&
 					Rows[1].Profile.Coins==20-Price && Rows[1].Profile.CountItem(1)==1;
-				Test.TestTrue(TEXT("one remote plan and actual immediate answers without fallback"),Valid);
+				if (Recovery)
+				{
+					const auto& Calls=Agent.Calls();
+					const TArray<E> Route={E::Inquire,E::Decline,E::Sell,E::BuyFood,E::Eat};
+					Valid=CorrectSource && Receipts==Route && Requests==4 && Calls.Num()==4 &&
+						Calls[2].Trigger==TEXT("failure") && Calls[2].Parent==Calls[0].Id &&
+						Calls[3].Trigger==TEXT("failure") && Calls[3].Parent==Calls[2].Id;
+					for (const auto& Call : Calls) Valid&=Call.Source==Expected;
+					Stored=Rows.Num()==2 && Rows[0].Profile.Meals.Fed==Meal && Rows[0].Profile.Bag.IsEmpty() &&
+						Rows[0].Profile.Coins==3 && Rows[1].Profile.Coins==20 && Rows[1].Profile.Bag.IsEmpty();
+				}
+				Test.TestTrue(TEXT("expected action sequence and model calls without fallback"),Valid);
 				Test.TestTrue(TEXT("QA DB confirms both sides and meal"),Stored);
 				UE_LOG(LogTemp,Display,TEXT("[DeepSeekQA] expected=%s source=%s requests=%d receipts=%d valid=%d stored=%d price=%d"),
 					*Expected,*Agent.LastSource(),Requests,Receipts.Num(),Valid,Stored,Price);
@@ -219,6 +231,11 @@ bool FTownDeepSeekTradeTest::RunTest(const FString&)
 {
 	const auto* Line=FCommandLine::Get();
 	const bool Wire=FParse::Param(Line,TEXT("TownDeepSeekWire"));
+	if (!Wire && FParse::Param(Line,TEXT("TownAgentRecoveryQA")))
+	{
+		AddError(TEXT("Recovery fixture requires loopback"));
+		return false;
+	}
 	if (Wire==FParse::Param(Line,TEXT("TownDeepSeekLive")) || !FParse::Param(Line,TEXT("TownMarketTestDB")) ||
 		!FParse::Param(Line,TEXT("TownTestClock")))
 	{

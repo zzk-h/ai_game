@@ -25,6 +25,7 @@ namespace AgentCore
 		FString Action;
 		TSharedPtr<FJsonObject> Params;
 		bool bReconsiderAfter = false;
+		TSharedRef<FJsonObject> ToJson() const;
 	};
 
 	struct FAgentPlan
@@ -32,7 +33,8 @@ namespace AgentCore
 		FString Goal, Summary;
 		TArray<FStep> Steps;
 		static constexpr int32 MaxSteps = 8;
-		static bool ParseImmediate(const FString& Json,const TArray<FActionDefinition>& Catalog,FStep& Out);
+		static bool ParseImmediate(const FString& Json,const TArray<FActionDefinition>& Catalog,FStep& Out,
+		                           FString* PublicReason=nullptr);
 		static bool Parse(const FString& Json, const TArray<FActionDefinition>& Catalog, FAgentPlan& Out);
 	};
 
@@ -40,6 +42,8 @@ namespace AgentCore
 	{
 		FString Rules, Persona;
 		TSharedPtr<FJsonObject> Environment;
+		// Single-use observation for a replacement plan. Never part of the executable queue.
+		TSharedPtr<FJsonObject> Failure;
 		struct FEvent { int64 Minute; FString Detail; };
 		TArray<FEvent> History;
 

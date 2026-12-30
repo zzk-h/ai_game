@@ -10,7 +10,8 @@ namespace TownDeepSeekTest
 		int32 Sent=0, Cancelled=0, Code=200;
 		bool Wait=false;
 		FString Body,Answer=TEXT(R"({"choices":[{"finish_reason":"stop","message":{"content":"{}"}}]})");
-		FString Begin(uint64,const FString& In,float) override {++Sent; Body=In; return {};}
+		bool bPrivate=false;
+		FString Begin(uint64,const FString& In,float,bool Private) override {++Sent; Body=In; bPrivate=Private; return {};}
 		bool Poll(uint64,FDeepSeekResponse& Response) override
 		{
 			Response.Status=Code;
@@ -44,6 +45,10 @@ bool FTownDeepSeekProviderTest::RunTest(const FString&)
 	TestTrue(TEXT("Flash plan body"),Wire.Body.Contains(TEXT("deepseek-flash")) && Wire.Body.Contains(TEXT("json_object")) &&
 		Wire.Body.Contains(TEXT("disabled")) && Wire.Body.Contains(TEXT("900")) && !Wire.Body.Contains(TEXT("Bearer")));
 	TestTrue(TEXT("decoded"),Get(.1)==TEXT("Loopback"));
+	Provider.Request({++Id,TEXT("DeepSeek/Flash"),TEXT("{}"),false,
+		[](const FString& Json){return Json==TEXT("{}");},true},.2);
+	TestTrue(TEXT("private dialogue has separate schema"),Wire.bPrivate && Wire.Body.Contains(TEXT("480")) &&
+		Wire.Body.Contains(TEXT("reply")) && !Wire.Body.Contains(TEXT("reconsiderAfter")) && Get(.3)==TEXT("Loopback"));
 	Send(1,true);
 	TestTrue(TEXT("distinct immediate request"),Wire.Body.Contains(TEXT("160")) && Get(1.1)==TEXT("Loopback"));
 	Wire.Wait=true;
@@ -60,7 +65,7 @@ bool FTownDeepSeekProviderTest::RunTest(const FString&)
 	Send(10);
 	TestTrue(TEXT("invalid business schema"),Get(10.1)==TEXT("Mock/bad-schema"));
 	Send(11);
-	TestTrue(TEXT("circuit opens after three failures"),Get(11.1)==TEXT("Mock/circuit-open") && Wire.Sent==6);
+	TestTrue(TEXT("circuit opens after three failures"),Get(11.1)==TEXT("Mock/circuit-open") && Wire.Sent==7);
 	Wire.Code=429;
 	Send(42);
 	TestTrue(TEXT("rate response"),Get(42.1)==TEXT("Mock/http-429"));

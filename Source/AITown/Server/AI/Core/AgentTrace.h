@@ -5,7 +5,8 @@
 #include "Policies/CondensedJsonPrintPolicy.h"
 #include "Serialization/JsonSerializer.h"
 
-// Opt-in development server audit. Never log transport data, prompts or unvalidated responses.
+// The normal trace contains only game observations and validated results.
+// Prompt capture is a separate opt-in at the HTTP submission boundary.
 namespace AgentCore::Audit
 {
 	inline bool Enabled()
@@ -38,19 +39,17 @@ namespace AgentCore::Audit
 		Row->SetNumberField(TEXT("historyCount"),Memory.History.Num());
 		Row->SetStringField(TEXT("previousResult"),Feedback.Left(256));
 		if (Memory.Environment) Row->SetObjectField(TEXT("environment"),Memory.Environment);
+		if (Memory.Failure) Row->SetObjectField(TEXT("failure"),Memory.Failure);
 		Emit(Label,C.Id,TEXT("request"),Row);
 	}
 
 	inline TSharedPtr<FJsonValue> Step(const FStep& S)
 	{
-		auto Data=MakeShared<FJsonObject>();
-		Data->SetStringField(TEXT("action"),S.Action);
-		Data->SetObjectField(TEXT("params"),S.Params);
-		if (S.bReconsiderAfter) Data->SetBoolField(TEXT("reconsiderAfter"),true);
-		return MakeShared<FJsonValueObject>(Data);
+		return MakeShared<FJsonValueObject>(S.ToJson());
 	}
 
-	inline void Decision(const FString& Label,const FDecisionTrace& C,const FAgentPlan* Accepted=nullptr)
+	inline void Decision(const FString& Label,const FDecisionTrace& C,const FAgentPlan* Accepted=nullptr,
+	                     const FString& PublicReason={})
 	{
 		if (!Enabled()) return;
 		using E=FDecisionTrace::EState;
@@ -73,11 +72,12 @@ namespace AgentCore::Audit
 			Row->SetArrayField(TEXT("actions"),Steps);
 		}
 		if (C.Answer) Row->SetField(TEXT("answer"),Step(C.Answer.GetValue()));
+		if (C.Answer && !PublicReason.IsEmpty()) Row->SetStringField(TEXT("reason"),PublicReason);
 		Emit(Label,C.Id,TEXT("decision"),Row);
 	}
 
 	inline void Result(const FString& Label,uint64 PlanId,uint64 ReplyId,int64 Task,int64 Minute,int32 Cursor,
-	                   EResult Status,const FString& Feedback)
+	                   EResult Status,const FString& Feedback,const TCHAR* Phase)
 	{
 		if (!Enabled()) return;
 		auto Row=MakeShared<FJsonObject>();
@@ -86,7 +86,8 @@ namespace AgentCore::Audit
 		Row->SetNumberField(TEXT("step"),Cursor+1);
 		Row->SetNumberField(TEXT("minute"),Minute);
 		Row->SetNumberField(TEXT("status"),int32(Status));
+		Row->SetStringField(TEXT("phase"),Phase);
 		Row->SetStringField(TEXT("result"),Feedback.Left(256));
-		Emit(Label,ReplyId?ReplyId:PlanId,TEXT("receipt"),Row);
+		Emit(Label,ReplyId?ReplyId:PlanId,Task ? TEXT("receipt") : TEXT("rejection"),Row);
 	}
 }

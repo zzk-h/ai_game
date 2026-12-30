@@ -14,7 +14,7 @@ namespace AgentCore
 	{
 	public:
 		virtual ~IDeepSeekTransport()=default;
-		virtual FString Begin(uint64 Id,const FString& Body,float Timeout)=0;
+		virtual FString Begin(uint64 Id,const FString& Body,float Timeout,bool bPrivate)=0;
 		virtual bool Poll(uint64 Id,FDeepSeekResponse& Response)=0;
 		virtual void Cancel(uint64 Id)=0;
 		virtual bool IsLoopback() const=0;

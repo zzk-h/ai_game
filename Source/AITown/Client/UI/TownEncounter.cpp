@@ -56,6 +56,7 @@ void ATownPlayerController::PickNPC(int32 Option)
 		ServerRob(SelectedInstance,-1,-1);
 		return;
 	}
+	if (!Option && Target->DialogueMode) { OpenDialogue(Target); return; }
 	if (!NearMerchant()) return;
 	if (!Option) FarmText=TEXT("阿福：早晚都要记得吃饭，路上带块面包吧。");
 	else if (Option==1) { bBarter=true; SelectSale(Profile.CountItem(2) || !Profile.CountItem(1)?2:1);return; }

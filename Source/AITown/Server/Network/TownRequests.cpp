@@ -14,6 +14,11 @@ void ATownPlayerController::ServerEntry_Implementation(const FString& Name, cons
 	if (auto* GM = FTownServerRuntime::From(GetWorld())) GM->Sessions.EnterTown(this, Name, Code, bRegister);
 }
 
+void ATownPlayerController::ServerSayToNpc_Implementation(int64 Target,int64 Seq,const FTownDialogueText& Text)
+{
+	if (auto* S=FTownServerRuntime::From(GetWorld())) S->Agents.Say(*this,Target,Seq,Text.Value);
+}
+
 void ATownPlayerController::ServerWatchAgent_Implementation(int64 Id)
 {
 	WatchedAgent=0;

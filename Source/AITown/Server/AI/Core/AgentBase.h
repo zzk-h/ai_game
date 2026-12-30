@@ -43,6 +43,7 @@ namespace AgentCore
 		bool Enabled() const { return Mode!=EMode::Off; }
 		bool Thinking() const { return Ticket!=0; }
 		bool Responding() const { return bImmediate; }
+		void SetDialoguePending(bool Pending) { bDialoguePending=Pending; }
 		bool HasCandidate() const { return Next.IsSet(); }
 		int64 Executing() const { return Task; }
 		int32 RequestCount() const { return Requests; }
@@ -73,6 +74,7 @@ namespace AgentCore
 		virtual bool NeedsPlan() const { return true; }
 		virtual FString ValidateAction(const FStep& Step) const = 0;
 		virtual int64 ExecuteAction(const FStep& Step) = 0;
+		virtual FString DispatchFailure(const FStep&) const { return TEXT("行动未接取"); }
 		virtual void CancelAction(int64 Serial) = 0;
 		// Domain-specific boundary invalidating the entire intent, independent of asset revisions.
 		virtual int64 ContextKey() const { return 0; }
@@ -85,7 +87,8 @@ namespace AgentCore
 		void ResetQueue();
 		void ArchivePlan();
 		void CancelRequest(bool bTimedOut=false);
-		void Retry(double Now);
+		void Retry(double Now,TSharedPtr<FJsonObject> Failure={});
+		void RecordAction(EResult Result,const FString& Message,int64 Minute,const TCHAR* Phase,double Now);
 		void EndPlan(const FString& Reason, double Now, bool bRemember, int64 Minute);
 		void ReceivePlan(FString Json, double Now, int64 Minute);
 
@@ -99,8 +102,9 @@ namespace AgentCore
 		double LastTick=0.;
 		TArray<FDecisionTrace> Traces;
 		TOptional<FAgentPlan> Next;
-		bool bImmediate=false;
+		bool bImmediate=false, bDialoguePending=false;
 		TOptional<FStep> Reply;
+		TArray<TSharedPtr<FJsonValue>> CompletedSteps;
 		int32 Cursor=0, Requests=0, Failures=0;
 		int64 Task=0, IntentKey=0;
 		uint64 Ticket=0, PlanId=0, CandidateId=0;

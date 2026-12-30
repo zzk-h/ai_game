@@ -10,7 +10,7 @@ namespace AgentCore
 	public:
 		explicit FAgentScheduler(TUniquePtr<IAgentModelProvider> InProvider, int32 InLimit=2)
 			: Provider(MoveTemp(InProvider)), Limit(FMath::Max(1,InLimit)) {}
-		uint64 Submit(FString Model, FString Context, bool bImmediate=false, FValidateReply Validate={});
+		uint64 Submit(FString Model, FString Context, bool bImmediate=false, FValidateReply Validate={},bool bDialogue=false);
 		void Tick(double Now);
 		void Cancel(uint64 Id);
 		bool Take(uint64 Id, FString& Json, FString* Source=nullptr, double* ServiceMs=nullptr);

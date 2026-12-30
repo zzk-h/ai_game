@@ -22,6 +22,7 @@
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SEditableText.h"
+#include "Framework/Application/SlateApplication.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScaleBox.h"
@@ -142,6 +143,7 @@ namespace TownPlay
 					+SOverlay::Slot()[TownMapPanel()]
 					+SOverlay::Slot()[ShopPanel()]
 					+SOverlay::Slot()[BarterPanel()]
+					+SOverlay::Slot()[DialoguePanel()]
 				]
 			];
 		}
@@ -152,6 +154,7 @@ namespace TownPlay
 		FSlateBrush Goods[5];
 		TSharedRef<SWidget> TownMapPanel();
 		TSharedRef<SWidget> EncounterPanel();
+#include "Client/UI/TownDialoguePanel.inl"
 		TSharedPtr<SConstraintCanvas> Fights;
 		int32 DisplayedFights=0;
 		void AddFight(int32 Index);
@@ -382,6 +385,7 @@ namespace TownPlay
 			SCompoundWidget::Tick(Geometry,Now,Delta);
 			if (!FoodCanvas || !Player.IsValid() || !Player->GetWorld()) return;
 			SyncAgent();
+			SyncDialogue();
 			if (Fights && Town() && DisplayedFights!=Town()->Duel().Battles.Num())
 			{
 				Fights->ClearChildren();
@@ -391,6 +395,8 @@ namespace TownPlay
 			#if WITH_DEV_AUTOMATION_TESTS
 			if (FParse::Param(FCommandLine::Get(),TEXT("TownAgentPanelQA")) && Player->GetWorld()->URL.Port==17893)
 				TickAgentQA(Now);
+			if (FParse::Param(FCommandLine::Get(),TEXT("TownDialogueQA")) && Player->GetWorld()->URL.Port==17893)
+				TickDialogueQA(Now);
 			if (FParse::Param(FCommandLine::Get(),TEXT("TownTradeQA")) && Player->GetWorld()->URL.Port==17893)
 			{
 				const double Elapsed=Player->GetWorld()->GetTimeSeconds();
@@ -441,6 +447,7 @@ namespace TownPlay
 #include "Client/UI/TownAgentPanel.inl"
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Tests/Integration/TownAgentPanelTest.inl"
+#include "Tests/Integration/TownDialogueTest.inl"
 #endif
 #include "Client/UI/TownGMPanel.inl"
 

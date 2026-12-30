@@ -18,6 +18,7 @@ namespace AgentCore
 		Archived=MoveTemp(Current);
 		ArchivedId=PlanId;
 		ArchivedCursor=Cursor;
+		CompletedSteps.Reset();
 	}
 
 	void FAgentBase::CancelRequest(bool bTimedOut)
@@ -33,6 +34,7 @@ namespace AgentCore
 
 	void FAgentBase::ResetQueue()
 	{
+		Memory.Failure.Reset();
 		ArchivePlan();
 		CancelRequest();
 		Ticket=PlanId=CandidateId=0;
@@ -102,26 +104,71 @@ namespace AgentCore
 		if (Traces.Num()>=12) Traces.RemoveAt(0,1,EAllowShrinking::No);
 		auto& Trace=Traces.AddDefaulted_GetRef();
 		Trace.Id=Ticket;
-		Trace.Parent=PlanId;
+		Trace.Parent=Memory.Failure ? ArchivedId : PlanId;
 		Trace.Model=Chosen;
 		Trace.Trigger=Reason;
 		Trace.Submitted=Now;
 		Audit::Request(Label,Trace,Memory,LastFeedback);
+		Memory.Failure.Reset();
 		++Requests;
 		UE_LOG(LogTemp,Display,TEXT("[Agent] %s request=%llu model=%s trigger=%s history=%d"),
 			*Label,Ticket,*Chosen,*Reason,Memory.History.Num());
 	}
 
-	void FAgentBase::Retry(double Now)
+	void FAgentBase::Retry(double Now,TSharedPtr<FJsonObject> Failure)
 	{
 		ResetQueue();
-		if (Mode!=EMode::Auto) Mode=EMode::Off;
 		Trigger=TEXT("failure");
 		// Two quick attempts per burst. A stable completed plan restores the budget.
 		const bool Cooldown=++Failures>=3;
+		if (Mode!=EMode::Auto && !(Mode==EMode::Once && Failure && !Cooldown))
+		{
+			Mode=EMode::Off;
+			UE_LOG(LogTemp,Display,TEXT("[Agent] %s invalidated stopped %s"),*Label,*LastFeedback);
+			return;
+		}
+		Memory.Failure=MoveTemp(Failure);
 		WakeAt=Now+(Cooldown ? 15. : .25*Failures);
 		if (Cooldown) Failures=0;
 		UE_LOG(LogTemp,Display,TEXT("[Agent] %s invalidated retryIn=%.2f %s"),*Label,WakeAt-Now,*LastFeedback);
+	}
+
+	void FAgentBase::RecordAction(EResult Result,const FString& Message,int64 Minute,const TCHAR* Phase,double Now)
+	{
+		const auto& Step=Reply ? Reply.GetValue() : Current.Steps[Cursor];
+		const bool Success=Result==EResult::Completed;
+		LastFeedback=Step.Action+(Success ? TEXT(" ✓ ") : TEXT(" × "))+Message;
+		Memory.Remember(Minute,LastFeedback);
+		Audit::Result(Label,PlanId,Reply ? Traces.Last().Id : 0,Task,Minute,Cursor,Result,LastFeedback,Phase);
+		UE_LOG(LogTemp,Display,TEXT("[Agent] %s plan=%llu step=%d/%d task=%lld result=%d %s"),
+			*Label,PlanId,Cursor+1,Current.Steps.Num(),Task,int32(Result),*LastFeedback);
+		Task=0;
+
+		auto Record=Step.ToJson();
+		Record->SetNumberField(TEXT("step"),Cursor+1);
+		Record->SetNumberField(TEXT("minute"),Minute);
+		Record->SetBoolField(TEXT("immediate"),Reply.IsSet());
+		if (Success)
+		{
+			Record->SetStringField(TEXT("result"),Message);
+			CompletedSteps.Add(MakeShared<FJsonValueObject>(Record));
+			return;
+		}
+		Record->SetStringField(TEXT("phase"),Phase);
+		Record->SetStringField(TEXT("status"),Result==EResult::Rejected ? TEXT("rejected") :
+			Result==EResult::Interrupted ? TEXT("interrupted") : TEXT("failed"));
+		Record->SetStringField(TEXT("reason"),Message);
+		auto Original=MakeShared<FJsonObject>();
+		Original->SetStringField(TEXT("goal"),Current.Goal);
+		Original->SetStringField(TEXT("summary"),Current.Summary);
+		TArray<TSharedPtr<FJsonValue>> Steps;
+		for (const auto& S : Current.Steps) Steps.Add(MakeShared<FJsonValueObject>(S.ToJson()));
+		Original->SetArrayField(TEXT("actions"),Steps);
+		auto Failure=MakeShared<FJsonObject>();
+		Failure->SetObjectField(TEXT("originalPlan"),Original);
+		Failure->SetArrayField(TEXT("completedActions"),CompletedSteps);
+		Failure->SetObjectField(TEXT("failedAction"),Record);
+		Retry(Now,Failure);
 	}
 
 	void FAgentBase::EndPlan(const FString& Reason, double Now, bool bRemember, int64 Minute)
@@ -147,7 +194,8 @@ namespace AgentCore
 		if (bImmediate)
 		{
 			FStep Answer;
-			if (!FAgentPlan::ParseImmediate(Json,GetImmediateDefinitions(),Answer))
+			FString Reason;
+			if (!FAgentPlan::ParseImmediate(Json,GetImmediateDefinitions(),Answer,&Reason))
 			{
 				Audit::Decision(Label,Call);
 				return EndPlan(TEXT("即时答复无效"),Now,true,Minute);
@@ -156,7 +204,7 @@ namespace AgentCore
 				*Label,Id,PlanId,*Answer.Action,(Now-SubmittedAt)*1000.);
 			Call.State=FDecisionTrace::EState::Valid;
 			Call.Answer=Answer;
-			Audit::Decision(Label,Call);
+			Audit::Decision(Label,Call,nullptr,Reason);
 			Reply=MoveTemp(Answer);
 			return;
 		}
@@ -201,17 +249,10 @@ namespace AgentCore
 		LastTick=Now;
 		if (Completion)
 		{
-			const auto& Done=Completion.GetValue();
-			const auto& Step=Reply ? Reply.GetValue() : Current.Steps[Cursor];
-			const bool Success=Done.Result==EResult::Completed;
-			LastFeedback=Step.Action+(Success ? TEXT(" ✓ ") : TEXT(" × "))+Done.Message;
-			Memory.Remember(Done.Minute,LastFeedback);
-			Audit::Result(Label,PlanId,Reply ? Traces.Last().Id : 0,Task,Done.Minute,Cursor,Done.Result,LastFeedback);
-			UE_LOG(LogTemp,Display,TEXT("[Agent] %s plan=%llu step=%d/%d task=%lld result=%d %s"),
-				*Label,PlanId,Cursor+1,Current.Steps.Num(),Task,int32(Done.Result),*LastFeedback);
-			Task=0;
+			const auto Done=MoveTemp(Completion.GetValue());
 			Completion.Reset();
-			if (!Success) return Retry(Now);
+			RecordAction(Done.Result,Done.Message,Done.Minute,TEXT("execution"),Now);
+			if (Done.Result!=EResult::Completed) return;
 			Reply.Reset();
 			bImmediate=NeedsImmediateDecision();
 			if (bImmediate)
@@ -247,7 +288,7 @@ namespace AgentCore
 		}
 
 		// Accepted actions own their completion. Discard stale requests before consuming their replies.
-		if (!Task && (Ticket || PlanId || Trigger==TEXT("reconsider")))
+		if (!Task && (Ticket || PlanId || Memory.Failure || Trigger==TEXT("reconsider")))
 		{
 			const FString Why=InvalidationReason();
 			if (!Why.IsEmpty()) return EndPlan(Why,Now,true,Minute);
@@ -265,7 +306,7 @@ namespace AgentCore
 			ReceivePlan(MoveTemp(Json),Now,Minute);
 			if (!Enabled()) return;
 		}
-		if (Task || Now<WakeAt || !Available()) return;
+		if (Task || Now<WakeAt || !Available() || bDialoguePending) return;
 		if (bImmediate && !Reply) return RequestDecision(TEXT("immediate"),Now);
 		if (!PlanId)
 		{
@@ -276,9 +317,9 @@ namespace AgentCore
 
 		const auto& Step=Reply ? Reply.GetValue() : Current.Steps[Cursor];
 		const FString Error=ValidateAction(Step);
-		if (!Error.IsEmpty()) return EndPlan(Step.Action+TEXT(" · ")+Error,Now,true,Minute);
+		if (!Error.IsEmpty()) return RecordAction(EResult::Rejected,Error,Minute,TEXT("validation"),Now);
 		Task=ExecuteAction(Step);
-		if (!Task) return EndPlan(Step.Action+TEXT(" · 未接取"),Now,true,Minute);
+		if (!Task) return RecordAction(EResult::Rejected,DispatchFailure(Step),Minute,TEXT("dispatch"),Now);
 		UE_LOG(LogTemp,Display,TEXT("[Agent] %s plan=%llu dispatch=%s task=%lld"),*Label,PlanId,*Step.Action,Task);
 		if (!bImmediate && Mode==EMode::Auto && Cursor+1==Current.Steps.Num() && !Step.bReconsiderAfter && CanPreplan(Step))
 			RequestDecision(TEXT("preplan"),Now);

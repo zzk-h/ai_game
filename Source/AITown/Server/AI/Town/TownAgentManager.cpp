@@ -54,11 +54,12 @@ void FTownAgentManager::Start()
 	R.Actions.OnFinished.AddRaw(this,&FTownAgentManager::Finished);
 }
 
-void FTownAgentManager::Attach(const FString& Key, const ATownNpcPawn& NPC)
+void FTownAgentManager::Attach(const FString& Key, ATownNpcPawn& NPC)
 {
 	const auto* Profile=Profiles.Find(Key);
 	if (!Profile) return;
 	TakeOver(NPC.Id());
+	if (Key==TEXT("resident_002")) Dialogue.Bind(NPC);
 	auto& Agent=Agents.Add(NPC.Id(),MakeUnique<FTownNpcAgent>(R,Scheduler,Key,NPC,*Profile));
 	if (Profile->Enabled && Agent->IsAlive()) Agent->Start(AgentCore::EMode::Auto);
 	UE_LOG(LogTemp,Display,TEXT("[Agent] attached %s instance=%lld model=%s enabled=%d"),
@@ -75,6 +76,7 @@ void FTownAgentManager::Tick()
 	if (Agents.IsEmpty()) return;
 	const double Now=FPlatformTime::Seconds();
 	Scheduler.Tick(Now);
+	Dialogue.Tick(R,Scheduler,Now);
 	for (const auto& Pair : Agents)
 	{
 		auto& Agent=*Pair.Value;
@@ -102,6 +104,7 @@ void FTownAgentManager::Tick()
 void FTownAgentManager::Stop()
 {
 	R.Actions.OnFinished.RemoveAll(this);
+	Dialogue.Cancel(R,Scheduler,0);
 	for (const auto& Pair : Agents) Pair.Value->Stop();
 	Agents.Reset();
 	Profiles.Reset();
@@ -115,6 +118,7 @@ FTownNpcAgent* FTownAgentManager::Find(int64 Id) const
 
 void FTownAgentManager::TakeOver(int64 Id)
 {
+	Dialogue.Cancel(R,Scheduler,Id);
 	if (auto* Agent=Find(Id); Agent && Agent->Enabled()) Agent->Stop();
 }
 
@@ -151,6 +155,7 @@ FString FTownAgentManager::Command(int64 Id, const FString& Op)
 	}
 	if (Op==TEXT("off") || Op==TEXT("cancel"))
 	{
+		Dialogue.Cancel(R,Scheduler,Id);
 		Agent->Stop();
 		return TEXT("决策已停止，已提交的结算仍将完成");
 	}

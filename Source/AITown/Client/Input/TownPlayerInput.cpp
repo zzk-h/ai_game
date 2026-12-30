@@ -26,7 +26,7 @@ void ATownPlayerController::SetupInputComponent()
 
 void ATownPlayerController::CycleLakeView()
 {
-	if (!Breeze || !bInTown || !GetPawn() || bBagOpen || bMapOpen || bShopOpen) return;
+	if (!Breeze || !bInTown || !GetPawn() || bBagOpen || bMapOpen || bShopOpen || DialogueOpen()) return;
 	LakeView=(LakeView+1)%4;
 	if (!LakeView) { SetViewTarget(GetPawn()); return; }
 	if (!LakeCamera.IsValid()) LakeCamera=GetWorld()->SpawnActor<ACameraActor>();
@@ -44,7 +44,7 @@ void ATownPlayerController::ZoomOut() { SetStreetView(StreetArm + 150.f); }
 
 void ATownPlayerController::SetStreetView(float ArmLength)
 {
-	if (!GetPawn() || bBagOpen || bMapOpen || bGMOpen || bShopOpen || GetWorld()->GetSubsystem<UTownWalkMap>()->LayoutScale() <= 1.0) return;
+	if (!GetPawn() || bBagOpen || bMapOpen || bGMOpen || bShopOpen || DialogueOpen() || GetWorld()->GetSubsystem<UTownWalkMap>()->LayoutScale() <= 1.0) return;
 	if (auto* Boom = GetPawn()->FindComponentByClass<USpringArmComponent>())
 	{
 		StreetArm = FMath::Clamp(ArmLength,1120.f,2320.f);

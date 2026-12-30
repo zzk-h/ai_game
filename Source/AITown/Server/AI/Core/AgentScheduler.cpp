@@ -2,11 +2,13 @@
 
 namespace AgentCore
 {
-	uint64 FAgentScheduler::Submit(FString Model, FString Context, bool bImmediate, FValidateReply Validate)
+	uint64 FAgentScheduler::Submit(FString Model, FString Context, bool bImmediate, FValidateReply Validate,bool bDialogue)
 	{
-		FModelRequest Request{++Sequence,MoveTemp(Model),MoveTemp(Context),bImmediate,MoveTemp(Validate)};
+		FModelRequest Request{++Sequence,MoveTemp(Model),MoveTemp(Context),bImmediate,MoveTemp(Validate),bDialogue};
 		// Stable FIFO within each class. Running requests retain their slots.
-		const int32 FirstPlan=bImmediate ? Pending.IndexOfByPredicate([](const FModelRequest& R){return !R.bImmediate;}) : INDEX_NONE;
+		const int32 FirstPlan=Pending.IndexOfByPredicate([bImmediate,bDialogue](const FModelRequest& R){
+			return bImmediate ? !R.bImmediate : (!bDialogue && R.bDialogue);
+		});
 		if (FirstPlan==INDEX_NONE) Pending.Add(MoveTemp(Request));
 		else Pending.Insert(MoveTemp(Request),FirstPlan);
 		return Sequence;

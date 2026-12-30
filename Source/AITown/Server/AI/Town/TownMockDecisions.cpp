@@ -1,4 +1,5 @@
 #include "Server/AI/Town/TownMockDecisions.h"
+#include "Server/AI/Town/TownDialogue.h"
 #include "Serialization/JsonSerializer.h"
 
 namespace TownAgent
@@ -58,6 +59,7 @@ namespace TownAgent
 
 	FString MockDecision(const AgentCore::FModelRequest& Request)
 	{
+		if (Request.bDialogue) return TownTalk::Local(Request.Context);
 		TSharedPtr<FJsonObject> Context;
 		if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Request.Context),Context) || !Context) return {};
 		const TSharedPtr<FJsonObject>* Env=nullptr;

@@ -13,6 +13,7 @@ namespace AgentCore
 		FString Context;
 		bool bImmediate=false;
 		FValidateReply Validate; // Captures the submitted catalog by value.
+		bool bDialogue=false; // Private text. Never capture or route to the action generator.
 	};
 
 	struct FModelReply

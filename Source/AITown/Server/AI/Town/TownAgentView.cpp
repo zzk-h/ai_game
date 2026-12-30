@@ -59,7 +59,7 @@ namespace TownAgentView
 		const TSharedPtr<FJsonObject>* Obj=nullptr;
 		if (!Env.TryGetObjectField(TEXT("quote"),Obj)) return {};
 		const auto& Q=**Obj;
-		return FString::Printf(TEXT("%s %d 金/份   第 %d 轮   可售 %d 份   %s"),
+		return FString::Printf(TEXT("%s %d 金/份   第 %d 轮\n可售 %d 份   %s"),
 			Goods(Q.GetStringField(TEXT("item"))),Q.GetIntegerField(TEXT("offer")),Q.GetIntegerField(TEXT("rounds"))+1,
 			Q.GetIntegerField(TEXT("limit")),Q.GetBoolField(TEXT("canCounter")) ? TEXT("可还价") : TEXT("已锁价"));
 	}

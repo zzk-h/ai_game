@@ -5,6 +5,7 @@
 #include "Shared/Data/TownProfile.h"
 #include "Shared/Rules/TownShop.h"
 #include "Shared/Network/TownAgentView.h"
+#include "Shared/Network/TownDialogueTypes.h"
 #include "TownPlayerController.generated.h"
 
 class ATownCharacter;
@@ -98,7 +99,22 @@ public:
 	void DismissRobbery();
 	bool IsDueling() const;
 	bool RobModal() const { return bWaitingRob || bConfirmRob || !RobReceipt.IsEmpty(); }
-	bool RobLocked() const { return RobModal() || IsDueling() || bBarter || WaitingBid; }
+	bool RobLocked() const { return RobModal() || IsDueling() || bBarter || WaitingBid || bTalkOpen; }
+	UFUNCTION(Server,Reliable)
+	void ServerSayToNpc(int64 Target,int64 Seq,const FTownDialogueText& Text);
+	UFUNCTION(Client,Reliable)
+	void ClientTalkEvent(int64 Target,int64 Seq,int64 Message,ETownTalkStatus Status,const FString& Text);
+	bool OpenDialogue(class ATownNpcPawn* NPC);
+	void CloseDialogue();
+	bool DialogueOpen() const { return bTalkOpen; }
+	bool DialogueInRange() const;
+	bool SendDialogue(const FString& Text);
+	bool TalkPending() const { return PendingSpeech!=0; }
+	FString DialogueStatus() const;
+	bool RemoteDialogue() const { return bRemoteTalk; }
+	struct FChatLine { FString PlayerText, Reply, Notice; };
+	TArray<FChatLine> Chat;
+	uint32 ChatRevision=0;
 	bool Bartering() const {return bBarter;}
 	bool BidPending() const {return WaitingBid!=0;}
 	const FTownBid& Bid() const {return ActiveBid;}
@@ -148,6 +164,11 @@ public:
 	const FString& GetGMReply() const { return GMReply; }
 
 private:
+	bool bTalkOpen=false, bRemoteTalk=false;
+	TWeakObjectPtr<class ATownNpcPawn> TalkTarget;
+	int64 TalkInstance=0, TalkSeq=0, PendingSpeech=0, TalkMessage=0;
+	double TalkSentAt=0.;
+	FString TalkNotice;
 	UFUNCTION(Server,Reliable)
 	void ServerBid(int64 Request,uint8 Item,int32 Count,int32 Ask,int64 Token);
 	UFUNCTION(Client,Reliable)

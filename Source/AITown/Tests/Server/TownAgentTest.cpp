@@ -16,7 +16,9 @@ namespace TownAgentTest
 	{
 		explicit FSender(FAgentScheduler& Owner) : FAgentBase(Owner,TEXT("test"),TEXT("local"),TEXT("careful"),TEXT("rules")) {}
 		int64 Sequence=0, Cancelled=0;
-		bool bAsk=false;
+		bool bAsk=false, bRejectDispatch=false;
+		int64 Context=1;
+		int64 ContextKey() const override {return Context;}
 		bool NeedsImmediateDecision() const override {return bAsk;}
 		const TArray<FActionDefinition>& GetImmediateDefinitions() const override
 		{
@@ -36,7 +38,7 @@ namespace TownAgentTest
 		}
 		bool Available() const override { return true; }
 		FString ValidateAction(const FStep&) const override { return {}; }
-		int64 ExecuteAction(const FStep&) override { return ++Sequence; }
+		int64 ExecuteAction(const FStep&) override { return bRejectDispatch ? 0 : ++Sequence; }
 		void CancelAction(int64 Serial) override { Cancelled=Serial; }
 	};
 
@@ -159,6 +161,61 @@ bool FTownAgentQueueTest::RunTest(const FString&)
 	Agent.Stop();
 	return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownAgentRecoveryTest,"AITown.Server.Agent.Recovery",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FTownAgentRecoveryTest::RunTest(const FString&)
+{
+	using namespace AgentCore;
+	using namespace TownAgentTest;
+	TSharedPtr<FJsonObject> Input;
+	FString Response=One;
+	FAgentScheduler Scheduler(MakeUnique<FMockProvider>([&](const FModelRequest& R) -> FString {
+		FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(R.Context),Input);
+		return Response;
+	},0.));
+	FSender Agent(Scheduler);
+	auto Tick=[&](double T){Scheduler.Tick(T); Agent.Tick(T,100);};
+	auto Run=[&](double T){ Tick(T); Tick(T+.01); Tick(T+.02); };
+	Agent.Start(EMode::Auto);
+	Run(0); Tick(.03); Tick(.04);
+	TestTrue(TEXT("prediction ready"),Agent.HasCandidate());
+	Agent.OnActionFinished(1,EResult::Failed,TEXT("unreachable"),101);
+	Tick(.05);
+	TestTrue(TEXT("failed execution discards prediction"),!Agent.HasCandidate() && !Agent.Executing());
+	TestFalse(TEXT("late success ignored"),Agent.OnActionFinished(1,EResult::Completed,TEXT("late"),101));
+	Agent.Sequence=5; // Environment changes again before the replacement is requested.
+	Response=Node;
+	Run(1);
+	if (!TestTrue(TEXT("replacement receives failure"),Input && Input->HasField(TEXT("failure")))) return false;
+	const auto Failure=Input->GetObjectField(TEXT("failure"));
+	const auto Failed=Failure->GetObjectField(TEXT("failedAction"));
+	TestTrue(TEXT("failed task, original parameters and fresh observation"),
+		Failed->GetStringField(TEXT("phase"))==TEXT("execution") && Failed->GetStringField(TEXT("reason"))==TEXT("unreachable") &&
+		Failed->GetObjectField(TEXT("params"))->GetIntegerField(TEXT("size"))==2 &&
+		Input->GetObjectField(TEXT("environment"))->GetIntegerField(TEXT("sent"))==5 &&
+		Input->GetArrayField(TEXT("remaining")).IsEmpty() && Agent.Executing()==6 && !Agent.Thinking());
+	Agent.Stop();
+	Agent.bRejectDispatch=true;
+	Agent.Start(EMode::Once);
+	const int32 Start=Agent.RequestCount();
+	Run(2); Run(3);
+	TestTrue(TEXT("refused dispatch replans"),Input->HasField(TEXT("failure")) &&
+		Input->GetObjectField(TEXT("failure"))->GetObjectField(TEXT("failedAction"))->GetStringField(TEXT("phase"))==TEXT("dispatch"));
+	Run(4); Run(5);
+	TestTrue(TEXT("once stops after two replacements"),!Agent.Enabled() && Agent.RequestCount()==Start+3);
+	Agent.Start(EMode::Once);
+	Run(6);
+	TestFalse(TEXT("new start has no stale failure"),Input->HasField(TEXT("failure")));
+	++Agent.Context;
+	Run(7);
+	TestTrue(TEXT("expired intent suppresses recovery"),!Agent.Enabled() && Agent.RequestCount()==Start+4);
+	Agent.Start(EMode::Once);
+	Run(8);
+	Agent.Stop(); Run(9);
+	TestTrue(TEXT("stop cancels pending recovery"),!Agent.Enabled() && Agent.RequestCount()==Start+5);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownAgentImmediateTest,"AITown.Server.Agent.Immediate",
 	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::EngineFilter)
 bool FTownAgentImmediateTest::RunTest(const FString&)
@@ -174,6 +231,17 @@ bool FTownAgentImmediateTest::RunTest(const FString&)
 	TestFalse(TEXT("no plan as an immediate answer"),FAgentPlan::ParseImmediate(One,Agent.GetImmediateDefinitions(),Answer));
 	TestFalse(TEXT("no response as a planned action"),FAgentPlan::ParseImmediate(Yes,Agent.GetActionDefinitions(),Answer));
 	TestTrue(TEXT("only one immediate action"),FAgentPlan::ParseImmediate(Yes,Agent.GetImmediateDefinitions(),Answer));
+	FString Reason;
+	auto Parse=[&](const FString& Extra) {
+		return FAgentPlan::ParseImmediate(Yes.LeftChop(1)+Extra+TEXT("}"),Agent.GetImmediateDefinitions(),Answer,&Reason);
+	};
+	TestTrue(TEXT("diagnostic outside parameters"),Parse(TEXT(",\"reason\":\"报价足够买饭\"")) &&
+		Reason==TEXT("报价足够买饭") && Answer.Params->Values.IsEmpty());
+	TestTrue(TEXT("legacy reply clears reason"),Parse(TEXT("")) && Reason.IsEmpty());
+	TestFalse(TEXT("unknown explanation key"),Parse(TEXT(",\"other\":\"x\"")));
+	TestFalse(TEXT("non-text reason"),Parse(TEXT(",\"reason\":3")));
+	TestFalse(TEXT("oversized reason"),Parse(TEXT(",\"reason\":\"")+FString::ChrN(257,TCHAR('a'))+TEXT("\"")));
+	TestFalse(TEXT("additional fields"),Parse(TEXT(",\"reason\":\"x\",\"other\":0")));
 	auto Tick=[&](double T){Scheduler.Tick(T);Agent.Tick(T,123);};
 	Agent.Start(EMode::Auto);
 	Tick(0); Tick(.1); Tick(.5); Tick(.6); Tick(1);
